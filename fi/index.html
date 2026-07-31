@@ -52,9 +52,9 @@ permalink: /fi/index.html
                         <div class="news-carousel-track">
                             {% for item in site.data.news limit:3 %}
                             <a href="blog.html#{{ item.id }}" class="news-card">
-                                {% if item.image %}
+                                {% if item.image or item.image_thumb %}
                                 <div class="news-card-img-container">
-                                    <img src="../{{ item.image }}" alt="{{ item.title }}" class="news-card-img">
+                                    <img src="../{{ item.image_thumb | default: item.image }}" alt="{{ item.title }}" class="news-card-img">
                                     {% if item.badge %}
                                     <span class="news-card-badge">{{ item.badge }}</span>
                                     {% endif %}
