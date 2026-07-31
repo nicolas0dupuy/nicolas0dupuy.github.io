@@ -108,7 +108,7 @@
                     <img src="{{ item.image }}" alt="{{ item.title }}" class="post-image">
                 {% endif %}
                 <div class="post-content">
-                    {% capture post_content %}{% include_relative posts/{{ item.content_file }}.md %}{% endcapture %}
+                    {% capture post_content %}{% include posts/{{ item.content_file }}.md %}{% endcapture %}
                     {{ post_content | markdownify }}
                 </div>
             </article>
