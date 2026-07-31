@@ -1,3 +1,6 @@
+---
+permalink: /et/index.html
+---
 <!DOCTYPE html>
 <html lang="et">
     <head>
@@ -38,6 +41,45 @@
                 </select>
             </div>
             <section id="home">
+                {% if site.data.news and site.data.news.size > 0 %}
+                <div class="news-carousel-container">
+                    <div class="news-carousel-header">
+                        <h3 class="news-carousel-heading">Viimased postitused ja logiraamat</h3>
+                        <a href="blog.html" class="news-carousel-viewall">Vaata kõiki &rarr;</a>
+                    </div>
+                    <div class="news-carousel-wrapper">
+                        <button class="carousel-btn prev-btn" onclick="moveCarousel(-1)" aria-label="Eelmine">&lsaquo;</button>
+                        <div class="news-carousel-track">
+                            {% for item in site.data.news limit:3 %}
+                            <a href="blog.html#{{ item.id }}" class="news-card">
+                                {% if item.image %}
+                                <div class="news-card-img-container">
+                                    <img src="../{{ item.image }}" alt="{{ item.title }}" class="news-card-img">
+                                    {% if item.badge %}
+                                    <span class="news-card-badge">{{ item.badge }}</span>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                                <div class="news-card-content">
+                                    <span class="news-card-date">{{ item.date }}</span>
+                                    <h4 class="news-card-title">{{ item.title }}</h4>
+                                    {% if item.subtitle %}
+                                    <p class="news-card-subtitle">{{ item.subtitle }}</p>
+                                    {% endif %}
+                                </div>
+                            </a>
+                            {% endfor %}
+                        </div>
+                        <button class="carousel-btn next-btn" onclick="moveCarousel(1)" aria-label="Järgmine">&rsaquo;</button>
+                    </div>
+                    <div class="carousel-indicators">
+                        {% for item in site.data.news limit:3 %}
+                        <span class="indicator-dot {% if forloop.first %}active{% endif %}" onclick="goToCarouselSlide({{ forloop.index0 }})"></span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
                 <div class="translation-notice">
                     Need lehed eesti keeles on automaattõlge inglise keelest. Olen kirglik keelehuviline ja olen õppinud eesti keelt juba 7 aastat. Loodan siiralt leida partnereid Eestis – riigis, mida külastan regulaarselt, kuna armastan selle kultuuri ning imetlen selle uuenduslikke idufirmasid, inkubaatoreid ja institutsioone. Minu edusammud eesti keeles on väga aeglased, mistõttu pean praegu usaldama masintõlget. Kuid loodan, et ühel päeval, kui me koos töötame, saan seda teha vähemalt osaliselt eesti keeles. Olen plaaninud lasta selle töö hiljem üle kontrollida, kuid teie tagasiside on mulle väga väärtuslik – nii minu teenuste kui ka keelekasutuse kohta.
                 </div>

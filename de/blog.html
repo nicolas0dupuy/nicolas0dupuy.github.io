@@ -92,7 +92,7 @@ permalink: /de/blog.html
             <a href="index.html" class="back-link">&larr; Zurück zur Hauptseite</a>
 
             {% for item in site.data.news %}
-            <article class="intro-cadre">
+            <article class="intro-cadre" id="{{ item.id }}">
                 {% if item.badge %}
                     <span class="post-badge">{{ item.badge }}</span>
                 {% endif %}

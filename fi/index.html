@@ -1,3 +1,6 @@
+---
+permalink: /fi/index.html
+---
 <!DOCTYPE html>
 <html lang="fi">
     <head>
@@ -38,6 +41,45 @@
                 </select>
             </div>
             <section id="home">
+                {% if site.data.news and site.data.news.size > 0 %}
+                <div class="news-carousel-container">
+                    <div class="news-carousel-header">
+                        <h3 class="news-carousel-heading">Uusimmat julkaisut ja lokikirja</h3>
+                        <a href="blog.html" class="news-carousel-viewall">Näytä kaikki &rarr;</a>
+                    </div>
+                    <div class="news-carousel-wrapper">
+                        <button class="carousel-btn prev-btn" onclick="moveCarousel(-1)" aria-label="Edellinen">&lsaquo;</button>
+                        <div class="news-carousel-track">
+                            {% for item in site.data.news limit:3 %}
+                            <a href="blog.html#{{ item.id }}" class="news-card">
+                                {% if item.image %}
+                                <div class="news-card-img-container">
+                                    <img src="../{{ item.image }}" alt="{{ item.title }}" class="news-card-img">
+                                    {% if item.badge %}
+                                    <span class="news-card-badge">{{ item.badge }}</span>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                                <div class="news-card-content">
+                                    <span class="news-card-date">{{ item.date }}</span>
+                                    <h4 class="news-card-title">{{ item.title }}</h4>
+                                    {% if item.subtitle %}
+                                    <p class="news-card-subtitle">{{ item.subtitle }}</p>
+                                    {% endif %}
+                                </div>
+                            </a>
+                            {% endfor %}
+                        </div>
+                        <button class="carousel-btn next-btn" onclick="moveCarousel(1)" aria-label="Seuraava">&rsaquo;</button>
+                    </div>
+                    <div class="carousel-indicators">
+                        {% for item in site.data.news limit:3 %}
+                        <span class="indicator-dot {% if forloop.first %}active{% endif %}" onclick="goToCarouselSlide({{ forloop.index0 }})"></span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
                 <div class="translation-notice">
                     Nämä suomenkieliset sivut ovat automaattinen käännös englannista. Olen intohimoinen kielten harrastaja. Opiskelen ennen kaikkea viroa, jota olen opiskellut jo 7 vuotta, mutta pidän todella paljon myös suomen kielestä, vaikka opiskelenkin sitä satunnaisemmin – kahden näin samankaltaisen kielen opiskelu samanaikaisesti on nimittäin haastavaa. Toivon kuitenkin siirtymistä yhteistyöhön kumppaneiden kanssa Suomessa, maassa, jossa vierailen usein, sillä rakastan sen kulttuuria ja ihailen sen teknologista dynamiikkaa. Joudun toistaiseksi luottamaan konekäännökseen, mutta aion luetuttaa nämä tekstit myöhemmin kielenammattilaisella. Sillä välin palautteenne on minulle erittäin arvokasta – niin palvelujeni kuin kielenkin osalta.
                 </div>

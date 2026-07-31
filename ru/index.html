@@ -1,3 +1,6 @@
+---
+permalink: /ru/index.html
+---
 <!DOCTYPE html>
 <html lang="ru">
     <head>
@@ -38,6 +41,45 @@
                 </select>
             </div>
             <section id="home">
+                {% if site.data.news and site.data.news.size > 0 %}
+                <div class="news-carousel-container">
+                    <div class="news-carousel-header">
+                        <h3 class="news-carousel-heading">Последние записи и дневник</h3>
+                        <a href="blog.html" class="news-carousel-viewall">Смотреть все &rarr;</a>
+                    </div>
+                    <div class="news-carousel-wrapper">
+                        <button class="carousel-btn prev-btn" onclick="moveCarousel(-1)" aria-label="Назад">&lsaquo;</button>
+                        <div class="news-carousel-track">
+                            {% for item in site.data.news limit:3 %}
+                            <a href="blog.html#{{ item.id }}" class="news-card">
+                                {% if item.image %}
+                                <div class="news-card-img-container">
+                                    <img src="../{{ item.image }}" alt="{{ item.title }}" class="news-card-img">
+                                    {% if item.badge %}
+                                    <span class="news-card-badge">{{ item.badge }}</span>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                                <div class="news-card-content">
+                                    <span class="news-card-date">{{ item.date }}</span>
+                                    <h4 class="news-card-title">{{ item.title }}</h4>
+                                    {% if item.subtitle %}
+                                    <p class="news-card-subtitle">{{ item.subtitle }}</p>
+                                    {% endif %}
+                                </div>
+                            </a>
+                            {% endfor %}
+                        </div>
+                        <button class="carousel-btn next-btn" onclick="moveCarousel(1)" aria-label="Вперед">&rsaquo;</button>
+                    </div>
+                    <div class="carousel-indicators">
+                        {% for item in site.data.news limit:3 %}
+                        <span class="indicator-dot {% if forloop.first %}active{% endif %}" onclick="goToCarouselSlide({{ forloop.index0 }})"></span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
                 <div class="translation-notice">
                     Эти страницы на русском языке являются автоматическим переводом с английского. Я увлечён языками. Я изучал русский язык в INALCO в Париже в течение 2 лет, но, несмотря на увлечённость, остаюсь любителем. Тем не менее, мне хотелось создать русскоязычную версию своего сайта для русскоязычного сообщества Европы. Поэтому я доверился машинному переводу для своих страниц и планирую отдавать эту работу на проверку специалисту в будущем. А пока ваши отзывы будут для меня очень ценны — как относительно моих услуг, так и с лингвистической точки зрения.
                 </div>

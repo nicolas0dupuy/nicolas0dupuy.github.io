@@ -319,3 +319,39 @@ function filterByTag(selectedTag) {
         applyFilters();
     }
 }
+
+// ==========================================================================
+// News Carousel Interactive Controls
+// ==========================================================================
+function moveCarousel(direction) {
+    const track = document.querySelector('.news-carousel-track');
+    if (!track) return;
+    const cardWidth = track.querySelector('.news-card')?.offsetWidth || 300;
+    track.scrollBy({ left: direction * (cardWidth + 20), behavior: 'smooth' });
+}
+
+function goToCarouselSlide(index) {
+    const track = document.querySelector('.news-carousel-track');
+    if (!track) return;
+    const cardWidth = track.querySelector('.news-card')?.offsetWidth || 300;
+    track.scrollTo({ left: index * (cardWidth + 20), behavior: 'smooth' });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const track = document.querySelector('.news-carousel-track');
+    const dots = document.querySelectorAll('.indicator-dot');
+    if (track && dots.length > 0) {
+        track.addEventListener('scroll', () => {
+            const cardWidth = track.querySelector('.news-card')?.offsetWidth || 300;
+            const activeIndex = Math.round(track.scrollLeft / (cardWidth + 20));
+            dots.forEach((dot, idx) => {
+                if (idx === activeIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        });
+    }
+});
+

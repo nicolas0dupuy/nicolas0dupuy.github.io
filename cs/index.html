@@ -1,3 +1,6 @@
+---
+permalink: /cs/index.html
+---
 <!DOCTYPE html>
 <html lang="cs">
     <head>
@@ -38,6 +41,45 @@
                 </select>
             </div>
             <section id="home">
+                {% if site.data.news and site.data.news.size > 0 %}
+                <div class="news-carousel-container">
+                    <div class="news-carousel-header">
+                        <h3 class="news-carousel-heading">Nejnovější příspěvky a deník</h3>
+                        <a href="blog.html" class="news-carousel-viewall">Zobrazit vše &rarr;</a>
+                    </div>
+                    <div class="news-carousel-wrapper">
+                        <button class="carousel-btn prev-btn" onclick="moveCarousel(-1)" aria-label="Předchozí">&lsaquo;</button>
+                        <div class="news-carousel-track">
+                            {% for item in site.data.news limit:3 %}
+                            <a href="blog.html#{{ item.id }}" class="news-card">
+                                {% if item.image %}
+                                <div class="news-card-img-container">
+                                    <img src="../{{ item.image }}" alt="{{ item.title }}" class="news-card-img">
+                                    {% if item.badge %}
+                                    <span class="news-card-badge">{{ item.badge }}</span>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                                <div class="news-card-content">
+                                    <span class="news-card-date">{{ item.date }}</span>
+                                    <h4 class="news-card-title">{{ item.title }}</h4>
+                                    {% if item.subtitle %}
+                                    <p class="news-card-subtitle">{{ item.subtitle }}</p>
+                                    {% endif %}
+                                </div>
+                            </a>
+                            {% endfor %}
+                        </div>
+                        <button class="carousel-btn next-btn" onclick="moveCarousel(1)" aria-label="Další">&rsaquo;</button>
+                    </div>
+                    <div class="carousel-indicators">
+                        {% for item in site.data.news limit:3 %}
+                        <span class="indicator-dot {% if forloop.first %}active{% endif %}" onclick="goToCarouselSlide({{ forloop.index0 }})"></span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
                 <div class="translation-notice">
                     Tyto stránky v češtině jsou automatickým překladem z angličtiny. Jsem nadšenec do jazyků, a zejména do slovanských. V letech 2005 až 2007 jsem studoval ruštinu na univerzitě (v čemž pokračuji sám) a poté jsem se sám učil česky. Před několika měsíci jsem také začal s ukrajinštinou. Má úroveň byla dostatečná pro přátelskou konverzaci před několika lety, kdy jsem často navštěvoval Prahu, ale zdaleka nestačí na překlad mé anglické verze webu. Spoléhám se tedy na strojový překlad svých stránek, ale plánuji nechat tuto práci v budoucnu zkontrolovat. Moc rád bych spolupracoval s odborníky z České republiky a vaše zpětná vazba pro mě bude velmi cenná, ať už ohledně mých služeb, nebo z lingvistického hlediska.
                 </div>

@@ -1,3 +1,6 @@
+---
+permalink: /index.html
+---
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -39,6 +42,45 @@
                 </select>
             </div>
             <section id="home">
+                {% if site.data.news and site.data.news.size > 0 %}
+                <div class="news-carousel-container">
+                    <div class="news-carousel-header">
+                        <h3 class="news-carousel-heading">Latest Logs & News</h3>
+                        <a href="blog.html" class="news-carousel-viewall">View all &rarr;</a>
+                    </div>
+                    <div class="news-carousel-wrapper">
+                        <button class="carousel-btn prev-btn" onclick="moveCarousel(-1)" aria-label="Previous">&lsaquo;</button>
+                        <div class="news-carousel-track">
+                            {% for item in site.data.news limit:3 %}
+                            <a href="blog.html#{{ item.id }}" class="news-card">
+                                {% if item.image %}
+                                <div class="news-card-img-container">
+                                    <img src="{{ item.image }}" alt="{{ item.title }}" class="news-card-img">
+                                    {% if item.badge %}
+                                    <span class="news-card-badge">{{ item.badge }}</span>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                                <div class="news-card-content">
+                                    <span class="news-card-date">{{ item.date }}</span>
+                                    <h4 class="news-card-title">{{ item.title }}</h4>
+                                    {% if item.subtitle %}
+                                    <p class="news-card-subtitle">{{ item.subtitle }}</p>
+                                    {% endif %}
+                                </div>
+                            </a>
+                            {% endfor %}
+                        </div>
+                        <button class="carousel-btn next-btn" onclick="moveCarousel(1)" aria-label="Next">&rsaquo;</button>
+                    </div>
+                    <div class="carousel-indicators">
+                        {% for item in site.data.news limit:3 %}
+                        <span class="indicator-dot {% if forloop.first %}active{% endif %}" onclick="goToCarouselSlide({{ forloop.index0 }})"></span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
                 <div class="intro-cadre">
                     <p><strong>Welcome!</strong></p>
                     <p>I am Nicolas, the <strong>independent researcher</strong> behind these digital R&D services. I am a <strong>PhD in Physics</strong> and a <strong>data science lecturer</strong>, and there is more in my bio.</p>
