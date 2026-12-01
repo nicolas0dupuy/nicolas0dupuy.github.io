@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sudoku 3D · 8×8×8</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="slate">
+  <div class="app">
+    <main class="stage">
+      <canvas id="cubeCanvas" aria-label="Grille de Sudoku 3D 8 par 8 par 8"></canvas>
+
+      <div class="hud-top">
+        <div class="pill-group">
+          <a href="../index.html" class="pill" style="text-decoration:none;" onclick="if(document.referrer && new URL(document.referrer).origin === location.origin){history.back();return false;}">&larr; Retour au site</a>
+        </div>
+        <div class="pill-group" role="group" aria-label="Mode de vue">
+          <button type="button" class="pill active" id="allViewBtn" data-view="all">Volume 3D</button>
+          <button type="button" class="pill" id="slabViewBtn" data-view="slab">Bloc 2×2×2 (Z)</button>
+          <button type="button" class="pill" data-view="slice">Tranche Z</button>
+        </div>
+
+        <div class="z-control" id="zControl" hidden>
+          <button type="button" class="icon-btn" id="zPrev" title="Couche précédente ([)">‹</button>
+          <span id="zLabel">Z = 1–2</span>
+          <button type="button" class="icon-btn" id="zNext" title="Couche suivante (])">›</button>
+        </div>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="pill-group" role="group" aria-label="Angles prédéfinis">
+          <button type="button" class="pill subtle" data-angle="iso">Isométrique</button>
+          <button type="button" class="pill subtle" data-angle="front">Face Z</button>
+          <button type="button" class="pill subtle" data-angle="top">Dessus Y</button>
+          <button type="button" class="pill subtle" data-angle="side">Côté X</button>
+        </div>
+
+        <div class="pill-group" role="group" aria-label="Zoom">
+          <button type="button" class="pill subtle" id="zoomOutBtn" title="Dézoomer">−</button>
+          <button type="button" class="pill subtle" id="zoomResetBtn" title="Réinitialiser à 100%">100%</button>
+          <button type="button" class="pill subtle" id="zoomInBtn" title="Zoomer">+</button>
+        </div>
+
+        <span class="hint-text">Glisser pour pivoter · Molette pour zoomer · Cliquer une case</span>
+      </div>
+    </main>
+
+    <aside class="panel">
+      <header class="panel-header">
+        <div>
+          <h1>Sudoku 3D</h1>
+          <p class="subtitle" id="variantSubtitle">8×8×8 · Corps fini 𝔽₈</p>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" title="Changer de thème">◐</button>
+      </header>
+
+      <div class="variant-grid" role="radiogroup" aria-label="Variante de Sudoku">
+        <button type="button" class="variant-card active" data-variant="cube8" aria-pressed="true">
+          <svg class="variant-icon" viewBox="0 0 28 28" aria-hidden="true">
+            <rect x="5" y="5" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <rect x="9" y="9" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
+          </svg>
+          <span class="variant-title">Cube 8×8×8</span>
+          <span class="variant-desc">512 cases · Blocs 2³ · 1–8</span>
+        </button>
+
+        <button type="button" class="variant-card" data-variant="crystal5" aria-pressed="false">
+          <svg class="variant-icon" viewBox="0 0 28 28" aria-hidden="true">
+            <polygon points="14,3 24,9 24,19 14,25 4,19 4,9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <line x1="14" y1="3" x2="14" y2="14" stroke="currentColor" stroke-width="1.4" opacity="0.6"/>
+            <line x1="24" y1="19" x2="14" y2="14" stroke="currentColor" stroke-width="1.4" opacity="0.6"/>
+            <line x1="4" y1="19" x2="14" y2="14" stroke="currentColor" stroke-width="1.4" opacity="0.6"/>
+          </svg>
+          <span class="variant-title">Cristal 5×5×5</span>
+          <span class="variant-desc">125 cases · 60° · 1–5</span>
+        </button>
+      </div>
+
+      <section class="card">
+        <div class="row">
+          <label for="difficulty">Difficulté</label>
+          <select id="difficulty">
+            <option value="200">Découverte (~200)</option>
+            <option value="135" selected>Équilibrée (~135)</option>
+            <option value="0">Maximale (~90)</option>
+          </select>
+        </div>
+        <button type="button" class="btn primary" id="newGameBtn">Nouvelle grille</button>
+        <div class="stats-row">
+          <span id="progressText">0 / 512</span>
+          <span id="statusText" class="status">Prêt</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="cell-meta">
+          <span id="cellCoord">Aucune case sélectionnée</span>
+          <span id="cellState" class="badge"></span>
+        </div>
+
+        <div class="keypad" id="keypad">
+          <button type="button" class="key" data-val="1">1</button>
+          <button type="button" class="key" data-val="2">2</button>
+          <button type="button" class="key" data-val="3">3</button>
+          <button type="button" class="key" data-val="4">4</button>
+          <button type="button" class="key" data-val="5">5</button>
+          <button type="button" class="key" data-val="6">6</button>
+          <button type="button" class="key" data-val="7">7</button>
+          <button type="button" class="key" data-val="8">8</button>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" class="btn ghost" id="clearBtn">Effacer</button>
+          <button type="button" class="btn ghost" id="hintBtn">Indice</button>
+          <button type="button" class="btn ghost" id="verifyBtn">Vérifier</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="cell-meta">
+          <span>Sauvegarde</span>
+          <span class="badge fixed" id="saveStatus">Locale</span>
+        </div>
+        <div class="actions-row">
+          <button type="button" class="btn ghost" id="saveLocalBtn">Enregistrer</button>
+          <button type="button" class="btn ghost" id="loadLocalBtn">Reprendre</button>
+        </div>
+        <div class="actions-row">
+          <button type="button" class="btn ghost" id="exportFileBtn">Exporter .json</button>
+          <button type="button" class="btn ghost" id="importFileBtn">Importer .json</button>
+          <input type="file" id="importFileInput" accept=".json,application/json" hidden>
+        </div>
+        <p class="tiny-note">Stockage local sur cet appareil uniquement (sans cookie ni envoi réseau).</p>
+      </section>
+
+      <footer class="panel-footer">
+        <p>Raccourcis : <code>1–8</code> saisir · <code>Suppr</code> effacer · <code>Flèches</code> et <code>[ ]</code> naviguer.</p>
+      </footer>
+    </aside>
+  </div>
+
+  <script src="sudoku3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

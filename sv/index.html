@@ -1,34 +1,29 @@
----
-permalink: /sv/index.html
----
 <!DOCTYPE html>
 <html lang="sv">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Nicolas Dupuy</title>
-        <link rel="stylesheet" href="../style.css">
-    </head>
-    <body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nicolas Dupuy</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <img src="../profile.webp" alt="Nicolas Dupuy" class="profile-pic">
+        <h1 class="sidebar-name">Nicolas Dupuy</h1>
+        <p class="sidebar-title">Independent Researcher | PhD Computational Physics</p>
+        <ul class="nav-links">
+            <li><a href="#home">Hem</a></li>
+            <li><a href="#work">Hur vi arbetar</a></li>
+            <li><a href="#news">Nyheter</a></li>
+            <li><a href="../sudoku-3d/index.html">Sudoku 3D</a></li>
+            <li class="nav-contact-item"><a href="mailto:nicolas0dupuy@gmail.com" class="email-link">nicolas0dupuy@gmail.com</a></li>
+        </ul>
+    </nav>
 
-        <nav class="sidebar">
-            <img src="../profile.webp" alt="Nicolas Dupuy" class="profile-pic">
-            <h1 class="sidebar-name">Nicolas Dupuy</h1>
-            <p class="sidebar-title">Oberoende forskare | PhD i beräkningsfysik</p>
-            <ul class="nav-links">
-                <li><a href="#home">Hem</a></li>
-                <li><a href="#section1">Filosofi bakom mitt initiativ</a></li>
-                <li><a href="#section2">Tjänster</a></li>
-                <li><a href="#section3">Kort biografi</a></li>
-                <li><a href="blog.html">Blogg & Loggbok</a></li>
-                <li class="nav-contact-item"><a href="mailto:nicolas0dupuy@gmail.com" class="email-link">nicolas0dupuy@gmail.com</a></li>
-            </ul>
-        </nav>
-
-        <main class="content">
-            <div class="lang-selector-container">
-                <select class="lang-select" onchange="if(this.value) window.location.href=this.value;">
-                    <option value="../index.html">English</option>
+    <main class="content">
+        <div class="lang-selector-container">
+            <select class="lang-select" onchange="if(this.value) window.location.href=this.value;">
+                <option value="../index.html">English</option>
                     <option value="../fr/index.html">Français</option>
                     <option value="../de/index.html">Deutsch</option>
                     <option value="" selected>Svenska</option>
@@ -38,727 +33,100 @@ permalink: /sv/index.html
                     <option value="../uk/index.html">Українська</option>
                     <option value="../cs/index.html">Čeština</option>
                     <option value="../hu/index.html">Magyar</option>
-                </select>
+            </select>
+        </div>
+
+        <aside class="lang-note">
+            Nicolas är passionerad för språk och har studerat många av dem i över 20 år. Han ville översätta sina sidor till de språk han älskar. Han använder främst lokala språkmodeller för att minska sitt koldioxidavtryck, granskar så mycket han kan, fortsätter att lära sig, och anlitar mänskliga översättare när det är möjligt, eftersom de förtjänar en blomstrande ekonomi.
+        </aside>
+
+        <section id="home" class="active-section">
+            <div class="news-carousel-container">
+                <div class="news-carousel-header">
+                    <h3 class="news-carousel-heading">Senaste Nyheter</h3>
+                    <a href="#news" class="news-carousel-viewall" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">Visa alla →</a>
+                </div>
+                <div class="news-carousel-wrapper">
+                    <button class="carousel-btn prev-btn" onclick="moveCarousel(-1)" aria-label="Prev">&lsaquo;</button>
+                    <div class="news-carousel-track">
+                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                            <div class="news-card-img-container">
+                                <img src="../images/kansallismuseo_travaux.webp" alt="Eftersom det nationalmuseum i Helsingfors avslutar sina renoveringar..." class="news-card-img">
+                                <span class="news-card-badge">Under konstruktion</span>
+                            </div>
+                            <div class="news-card-content">
+                                <span class="news-card-date">2026-12-01</span>
+                                <h4 class="news-card-title">Eftersom det nationalmuseum i Helsingfors avslutar sina renoveringar...</h4>
+                                <p class="news-card-subtitle">...börjar jag arbetet med min webbplats.</p>
+                            </div>
+                        </a>
+                    </div>
+                    <button class="carousel-btn next-btn" onclick="moveCarousel(1)" aria-label="Next">&rsaquo;</button>
+                </div>
+                <div class="carousel-indicators">
+                    <span class="indicator-dot active" onclick="goToCarouselSlide(0)"></span>
+                </div>
             </div>
-            <section id="home">
-                {% if site.data.news and site.data.news.size > 0 %}
-                <div class="news-carousel-container">
-                    <div class="news-carousel-header">
-                        <h3 class="news-carousel-heading">Senaste inlägg & loggbok</h3>
-                        <a href="blog.html" class="news-carousel-viewall">Visa alla &rarr;</a>
-                    </div>
-                    <div class="news-carousel-wrapper">
-                        <button class="carousel-btn prev-btn" onclick="moveCarousel(-1)" aria-label="Föregående">&lsaquo;</button>
-                        <div class="news-carousel-track">
-                            {% for item in site.data.news limit:3 %}
-                            <a href="blog.html#{{ item.id }}" class="news-card">
-                                {% if item.image or item.image_thumb %}
-                                <div class="news-card-img-container">
-                                    <img src="../{{ item.image_thumb | default: item.image }}" alt="{{ item.title }}" class="news-card-img">
-                                    {% if item.badge %}
-                                    <span class="news-card-badge">{{ item.badge }}</span>
-                                    {% endif %}
-                                </div>
-                                {% endif %}
-                                <div class="news-card-content">
-                                    <span class="news-card-date">{{ item.date }}</span>
-                                    <h4 class="news-card-title">{{ item.title }}</h4>
-                                    {% if item.subtitle %}
-                                    <p class="news-card-subtitle">{{ item.subtitle }}</p>
-                                    {% endif %}
-                                </div>
-                            </a>
-                            {% endfor %}
-                        </div>
-                        <button class="carousel-btn next-btn" onclick="moveCarousel(1)" aria-label="Nästa">&rsaquo;</button>
-                    </div>
-                    <div class="carousel-indicators">
-                        {% for item in site.data.news limit:3 %}
-                        <span class="indicator-dot {% if forloop.first %}active{% endif %}" onclick="goToCarouselSlide({{ forloop.index0 }})"></span>
-                        {% endfor %}
-                    </div>
+
+            <div class="intro-cadre">
+                <h2>Välkommen...</h2>
+                <p style="color: #b0b0b0; margin-bottom: 1rem;">...till min webbplats under konstruktion — en presentation av mitt arbete som en oberoende ingenjör och forskare, och av mina personliga projekt.</p>
+                <p>Tack för att du besöker min sida. Här hittar du:</p>
+                <ul style="margin-top: 0.4rem; margin-bottom: 1rem; padding-left: 1.4rem;">
+                    <li>mina tjänster inom data science, vetenskaplig forskning och undervisning/föreläsningar (kommer snart);</li>
+                    <li>mitt professionella och något personliga porträtt (kommer snart);</li>
+                    <li>mina nyheter och projektpresentation.</li>
+                </ul>
+                <p>Den här webbplatsen är byggd med hjälp av Google's Agenter-IDE Antigravity, huvudsakligen med Gemini 4 Hydrogen-modellen, tillsammans med lokala modeller vars författare jag vill ge kredit för, ut ur respekt för deras arbete: TranslateGemma och Gemma 3 (Google), Lapa (lapa-llm, för svenska), och EuroLLM (EuroLLM consortium) för våra europeiska tester.</p>
+                <p>Jag försöker att ha ett miljömässigt ansvarsfullt tillvägagångssätt genom att acceptera en viss grad av ofullkomlighet i mitt arbete, begränsa kosmetiska justeringar för att undvika onödiga tokenförbrukningar, välja lätta modeller, och fortfarande göra ansträngningen att koda mig själv ibland (jag har lärt mig att utveckla i JavaScript, och jag har till och med några minnen av PHP!). Tack för din tålamod — jag hoppas att ditt besök är behagligt och att du hittar det du letar efter.</p>
+                <p style="margin-bottom: 0;"><strong>Njut av ditt besök! Kontakt: nicolas0dupuy@gmail.com</strong></p>
+            </div>
+
+            <h3 style="margin-top: 2rem;">Personliga projekt</h3>
+            <a href="../sudoku-3d/index.html" class="project-card-simple">
+                <div>
+                    <strong>Sudoku 3D</strong>
+                    <div style="font-size: 0.9rem; color: #b0b0b0;">Första projektet kommer snart i detta undermapp.</div>
                 </div>
-                {% endif %}
+                <span>&rarr;</span>
+            </a>
+        </section>
 
-                <div class="translation-notice">
-                    Dessa sidor på svenska är en automatisk översättning från engelska. Jag har ett stort intresse för språk och studerar för närvarande svenska. Jag tycker mycket om språket och hoppas nå en nivå där jag kan arbeta tillsammans med er på svenska i framtiden, men just nu måste jag förlita mig på maskinöversättning. Planen är att låta korrekturläsa texten framöver, men er feedback är mycket värdefull för mig – både när det gäller mina tjänster och språket.
+        <section id="work">
+            <div class="intro-cadre">
+                <h2>Hur vi arbetar</h2>
+                <p>Överväger ett samarbete? Tack för ditt förtroende! Här är grunden för mitt arbete i några rader.</p>
+                <ol style="padding-left: 1.4rem; line-height: 1.65; margin-bottom: 1rem;">
+                    <li style="margin-bottom: 0.55rem;">Jag steg in som extern support för att hjälpa dig att hantera fler uppgifter tillsammans med ditt team, autonomt och asynkront.</li>
+                    <li style="margin-bottom: 0.55rem;">Jag föredrar ett långsamt och minutiöst tempo, och vi prissätter uppdrag efter värde snarare än efter dag. Detta gör att jag kan organisera min tid och mitt arbete bekvämt, utan extra kostnad för dig.</li>
+                    <li style="margin-bottom: 0.55rem;">Jag är glad att ta på mig en mängd olika uppgifter, från de enklaste till de mest komplexa, oavsett område.</li>
+                    <li style="margin-bottom: 0.55rem;">Jag arbetar utan ego, eftersom jag gillar att lära mig av alla och älskar att upptäcka nya domäner.</li>
+                    <li style="margin-bottom: 0.55rem;">Jag arbetar främst på distans, samtidigt som jag tar hand om mina kollegor och överlämnar mitt arbete på ett tydligt, pedagogiskt sätt.</li>
+                    <li style="margin-bottom: 0.55rem;">Jag använder AI-verktyg med fokus på säkerhet och miljömässigt ansvar. Som förväntat verifierar jag noggrant varje utdata—även mer än mitt eget arbete—och överför aldrig (direkt eller indirekt) någon av dina data till modeller som inte är isolerade på min lokala maskin.</li>
+                    <li style="margin-bottom: 0.55rem;">Vi arbetar med full transparens, och håller varandra informerade om alla förseningar eller oväntade händelser.</li>
+                    <li>Vi håller administrativa kostnader nere genom att arbeta genom ett paraplyföretag (portage salarial / EoR), och håller möten till det som verkligen är nödvändigt.</li>
+                </ol>
+                <p style="margin-bottom: 0;"><strong>Du hittar mina huvudsakliga erbjudanden i sektionen 'Tjänster' (kommer snart), men jag är redan redo att hjälpa!</strong></p>
+            </div>
+        </section>
+
+        <section id="news">
+            <h2>Nyheter</h2>
+            <article class="news-article-card">
+                <div class="news-article-header">
+                    <span class="news-card-date">2026-12-01</span>
+                    <h3 style="margin: 0.4rem 0 0 0;">Eftersom det nationalmuseum i Helsingfors avslutar sina renoveringar...</h3>
+                    <p class="news-article-subtitle">...börjar jag arbetet med min webbplats.</p>
                 </div>
-                <div class="intro-cadre">
-                    <p><strong>Välkommen!</strong></p>
-                    <p>Jag är Nicolas, den <strong>oberoende forskaren</strong> bakom dessa digitala FoU-tjänster. Jag har en <strong>doktorsexamen i fysik</strong> och är <strong>föreläsare i datavetenskap (data science)</strong>, och det finns mer i min biografi.</p>
-                    <p>Jag säljer <strong>forskningsassistans och datatjänster</strong>, från juniora till expertuppgifter. På grund av min neuroatypism behövde jag tänka ut en <strong>hållbar arbetsmodell</strong>, eftersom jag vill bedriva forskning på samma sätt som en bagare älskar att baka bröd eller kakor. Eftersom det skulle vara för riskabelt att anställa mig som forskare i ett 9–17-jobb, beslutade jag mig för att prova detta ramverk där jag säljer <strong>delar av forskning som en bagare säljer en tårta</strong>, och där du <strong>betalar när det är klart</strong>.</p>
-                    <p>Det fanns ytterligare en detalj att hantera, vilket var <strong>fokusfluktuationer</strong>. Det är vanligt inom autismspektrumet att ha hög och låg energi, eftersom den omgivande miljön tröttar ut oss på ett sätt som folk inte ser. Min lösning är att <strong>bredda utbudet av uppgifter jag säljer</strong>. För att behålla analogin: en bagare kanske har en specialtårta som de blivit kända för efter års övning, men de kan inte alltid baka den eftersom det kräver speciella ingredienser som inte alltid finns tillgängliga – men de kan fortfarande baka bröd, eller hur? Så jag har inte alltid fokus att bedriva forskning (men tro mig, ibland har jag det – jag är en före detta tävlingsschackspelare som spelat partier upp till 10 timmar i sträck!), men jag har alltid tillräckligt för datavetenskapliga uppgifter som jag är van vid att undervisa i.</p>
-                    <p>Så denna verksamhet är i sin linda, och jag är förväntansfull inför att börja! Jag vet att det förmodligen skiljer sig från hur ni vanligtvis arbetar, och det blir min första utmaning att övertyga er alla. Till de första av er som litar på mig <strong>föreslår jag att vi tar oss tid att anpassa vårt samarbete</strong> genom att ta baby steps och se hur ni kan få ut mesta möjliga av min hjälp. Det blir vårt <strong>beta test</strong>, och om det lyckas kommer ni att ha en <strong>extra lycklig forskare på begäran</strong>!</p>
+                <img src="../images/kansallismuseo_travaux.webp" alt="Eftersom det nationalmuseum i Helsingfors avslutar sina renoveringar..." class="news-article-img">
+                <p class="news-article-caption">Nationalmuseum of Finland (Kansallismuseo), Helsinki. Photo: Mikkoau (Wikimedia Commons, CC BY-SA 4.0).</p>
+                <div class="news-article-body">
+                    <p style="margin: 0;">Jag valde fotografiet av det finska nationalmuseum i Helsingfors eftersom jag har vänt på det under många år, och som jag skriver dessa rader, finns det bara några få månader kvar. För min webbplats kommer arbetet att vara permanent, och jag kommer att vara öppen under hela tiden, och vara någon i evig konstruktion och återkonstruktion. Trots detta vill jag välkomna dig med vänlighet och jag hoppas att du kommer att uppskatta det du hittar här!</p>
                 </div>
-            </section>
-            <section id="section1">
-                <div class="translation-notice">
-                    Dessa sidor på svenska är en automatisk översättning från engelska. Jag har ett stort intresse för språk och studerar för närvarande svenska. Jag tycker mycket om språket och hoppas nå en nivå där jag kan arbeta tillsammans med er på svenska i framtiden, men just nu måste jag förlita mig på maskinöversättning. Planen är att låta korrekturläsa texten framöver, men er feedback är mycket värdefull för mig – både när det gäller mina tjänster och språket.
-                </div>
-                <h2>Filosofin bakom mitt initiativ</h2>
-
-                <!-- Unified Introduction Context Block -->
-                <div class="philosophy-intro-text">
-                    <p><strong>Jag är Nicolas, den oberoende forskaren som driver denna stödtjänst inom forskning och datavetenskap.</strong></p>
-                    <p>Jag erbjuder en modulär meny av tjänster, från vetenskaplig forskning till datavetenskap, som ger externt stöd för uppgifter som ert team behöver avlastas från. Projekten delas upp i (mikro-)milestones för att säkerställa en regelbunden progression.</p>
-                    <p>Jag byggde detta ramverk kring ett biljettbaserat system (tickets) inspirerat av programvaruteknik, utformat för att anpassa sig efter mina fluktuerande arbetsbelastningsgränser som forskare på autismspektrumet. Betalning sker efter leverans av milstolpar via ett egenanställningsföretag, vilket gör hela samarbetet klart att använda (plug-and-play).</p>
-                    <p><strong>Mer i detalj:</strong></p>
-                </div>
-                <div class="tabs-container">
-                    <!-- Barre de navigation à 3 onglets -->
-                    <div class="tab-buttons grid-three">
-                        <button class="tab-btn active" data-target="phil-what">Vad jag gör...</button>
-                        <button class="tab-btn" data-target="phil-why">Varför</button>
-                        <button class="tab-btn" data-target="phil-autism">Profil inom autismspektrumet</button>
-                    </div>
-
-                    <!-- Contenu des onglets -->
-                    <div class="tab-content">
-
-                        <!-- Onglet 1 : What I do -->
-                        <div id="phil-what" class="tab-panel active">
-
-                            <h4 style="margin-top: 1.5rem; color: #ffffff;">Vad jag gör i korta drag:</h4>
-                            <ul style="padding-left: 1.2rem; color: #e0e0e0;">
-                                <li style="margin-bottom: 0.8rem;"><strong>Avlastning av vilande projekt och eftersläpande ingenjörsarbete:</strong> Jag tar ansvar för era ackumulerade forsknings- och datavetenskapliga arbetsbelastningar. Detta inkluderar att utforska sekundära hypoteser som lämnats åt sidan eller att utöka ert teams kapacitet för brådskande beräkningsarbete. Jag verkar som en domänagnostisk forskare.</li>
-                                <li style="margin-bottom: 0.8rem;"><strong>Milstorpar baserade på värde:</strong> Vi bryter ner den tekniska färdplanen i projektbiljetter tillsammans, där varje milstolpe tilldelas ett fast värde och en uppskattad tidslinje. Därefter hanterar jag mitt schema med full autonomi. Vi håller varandra informerade genom asynkrona uppdateringar, vilket eliminerar formella mötesrutiner.</li>
-                                <li style="margin-bottom: 0rem;"><strong>Adaptivt utförande:</strong> Jag hanterar arbetsflöden som sträcker sig från grundläggande dataanalys till specialiserade numeriska simuleringar eller teoretisk utforskning. Mitt arbetsflöde anpassar sig efter min kognitiva tillgänglighet; jag kanaliserar maximalt fokus till komplex matematikforskning medan jag utför linjär databehandling för att bibehålla ett jämnt operativt tempo.</li>
-                            </ul>
-                        </div>
-
-                        <!-- Onglet 2 : Why -->
-                        <div id="phil-why" class="tab-panel">
-                            <ul style="padding-left: 1.2rem; color: #e0e0e0;">
-                                <li style="margin-bottom: 0.8rem;"><p><strong>Forskning som passion:</strong> För många år sedan trodde jag inte att jag kunde bli forskare, trots goda akademiska resultat. Jag stannade kvar på universitetet för att jag älskade att lära mig, och fick slutligen en doktorandmöjlighet. Att stödja tekniska team är mitt sätt att samarbeta med framstående forskare i spännande projekt, vilket gör att jag kan fortsätta lära mig samtidigt som jag bidrar till deras framsteg, och nå bortom mina doktorandstudier.</p></li>
-                                <li style="margin-bottom: 0.8rem;"><p><strong>Nyttja min inlärningsdynamik:</strong> Jag är en akademisk bokmal. Det var främst så jag studerade: jag arbetade som privatlärare, köpte sedan travar av läroböcker och forskningsböcker. Jag har aldrig slutat. Idag, med digitala medier från historiska institutioner som Collège de France eller Stanford, är min studielista längre än ett barns önskelista till tomten (vilket är vad jag kallar den). Det intensiva fokus som förknippas med autism är ingen myt. När jag utvecklar en besatthet gör jag inte saker halvhjärtat. Detta ger mig drivkraften att utföra fokuserat arbete av hög kvalitet under långa perioder.</p></li>
-                                <li style="margin-bottom: 0.8rem;"><p><strong>Tvärvetenskaplig dynamik:</strong> Till skillnad från konventionella forskningsvägar som kräver extrem specialisering inom ett enda område, trivs jag med att utforska flera fält. Medan detta skulle vara en begränsning i en fast akademisk tjänst, gör mitt oberoende ramverk detta behov av variation till en tillgång. Det gör att jag kan tillämpa mina matematiska färdigheter agnostiskt över olika sektorer och flytta analytiska verktyg mellan finans, medicin, teoretisk fysik och tillämpade datapipelines.</p></li>
-                            </ul>
-                        </div>
-
-                        <!-- Onglet 3 : Autism Notes -->
-                        <div id="phil-autism" class="tab-panel">
-                            <p><em>”Autismspektrumtillstånd (AST) är en heterogen grupp av tillstånd. De kännetecknas av viss svårighet med social interaktion och kommunikation. Andra särdrag är atypiska aktivitets- och beteendemönster, såsom svårigheter att gå från en aktivitet till en annan, fokus på detaljer och ovanliga reaktioner på sinnesintryck”,</em> enligt WHO, som uppskattar förekomsten till cirka 1 på 127 i den globala befolkningen.</p>
-                            <p>Hur ser det ut inom akademin? Även om det saknas direkta globala folkräkningsdata om förekomsten inom akademin, Simon Baron-Cohen publicerade en artikel 2001 som mätte den genomsnittliga autismspektrumkvoten (AQ) i olika grupper. På en skala från 0 till 50, där den allmänna befolkningen i genomsnitt har 16,4 (± 6,4) och den kliniskt diagnostiserade autistiska befolkningen i genomsnitt har 35,8 (± 6,5), fick studenter i matematik 21,5 (± 6,5), vilket var något lägre än 16 brittiska olympiadvinnare (24,5 ± 5,7).</p>
-                            <p>När man tittar på autism i arbetslivet visar data från specialiserade organisationer som National Autistic Society och det brittiska statistikorganet ONS att autism uppvisar den lägsta sysselsättningsgraden bland alla funktionsnedsättningskategorier, med endast cirka <strong>21,7 % av autistiska vuxna i meningsfull sysselsättning</strong> (data från 2020), strax under vuxna med svåra inlärningssvårigheter.</p>
-                            <p>Autismspektrumet täcker dock ett brett spektrum av situationer och intellektuella nivåer. Dr. Neil Kenny samlade in värdefulla vittnesmål från akademiker inom irländsk högre utbildning (<em>”Tell me what my job is”: A Qualitative Exploration of the Experiences of Autistic Academic Staff working in Higher Education in Ireland</em>), och jag kan lägga till mitt eget. Om ni läser den, här är några av de teman som tas upp:</p>
-
-                            <ol style="padding-left: 1.2rem; color: #e0e0e0; margin-top: 1rem;">
-                                <li style="margin-bottom: 0.8rem;"><strong>Att få en diagnos lyfter en stor sten från ens axlar:</strong> För mig kändes det som att vara en kanin som av en slump hamnat i en kattfamilj, och att slutligen få veta att även om jag älskar dem, skulle mindre anpassningar som att avstå från att jaga fåglar eller vandra på natten göra mitt liv mycket bättre.</li>
-                                <li style="margin-bottom: 0.8rem;"><strong>Tidsuppfattningen är drastiskt annorlunda</strong> mellan neurodivergenta och neurotypiska personer, och även mellan två autistiska individer. I studien beskriver en deltagare att han kan fokusera på en enda uppgift i timmar utan att inse att tiden går, medan en annan behöver pauser oftare än sina kollegor. Jag är mitt i detta: jag älskade schackturneringar när jag var 17 år, med heldagspartier som började kl. 9 och kunde pågå i upp till 8 timmar. Jag försökte mig på ett av de svåraste antagningsproven till École Normale Supérieure (ENS); eftersom jag inte följde den traditionella vägen fick jag förfärliga resultat, men jag njöt verkligen av utmaningen. Men även för en uppgift jag är utmärkt på, om mitt sinne är grumlat av giftiga tankar, blir min tidsuppfattning helt omvänd.</li>
-                                <li style="margin-bottom: 0.8rem;"><strong>Rutiner och organisation:</strong> Vi har alla våra egna rutiner, och organisationen kan vara rörig. För mig är multitasking som att försöka jonglera med flera käglor samtidigt, och att ha ens två tidsgränser, även mycket avlägsna sådana, kan göra att jag fryser helt.</li>
-                                <li style="margin-bottom: 0.8rem;"><strong>Maskering (masking):</strong> Tillbaka till att vara en kanin mitt i den kattfamilj som adopterade dig. Du älskar dem, du vill spendera tid och göra saker med dem, men de har instinkter som du inte har. Så du försöker göra detsamma genom en omedveten kopieringsmekanism, men ditt sinne skriker av smärta. Det är ofta den främsta orsaken till utmattning, vilket leder till utbrändhet.</li>
-                                <li style="margin-bottom: 0.8rem;"><strong>Sensorisk överbelastning:</strong> Jag lägger till detta som en kritisk orsak till utmattning och utbrändhet. Vid trötthet i trånga offentliga miljöer tvingar upprepade utrot medan man väntar på tåget, avgasslällar eller skannerns pip i snabbköpskassan vår hjärna att arbeta ständigt, som om vi aktivt behandlade data.</li>
-                                <li style="margin-bottom: 0rem;"><strong>Mer tillbaka för våra besvär:</strong> Visst, att vara autistisk gör livet komplicerat, men jag skulle inte vilja vara på något annat sätt. Deltagarna i studien hyllar sin hyperfokus och sin drivkraft att gå djupare in i sina passioner. Inte heller jag skulle någonsin vilja förlora glädjen i att lära mig logiska saker med en sådan intensitet.</li>
-                            </ol>
-                        </div>
-
-                    </div>
-                </div>
-            </section>
-            <section id="section2">
-                <div class="translation-notice">
-                    Dessa sidor på svenska är en automatisk översättning från engelska. Jag har ett stort intresse för språk och studerar för närvarande svenska. Jag tycker mycket om språket och hoppas nå en nivå där jag kan arbeta tillsammans med er på svenska i framtiden, men just nu måste jag förlita mig på maskinöversättning. Planen är att låta korrekturläsa texten framöver, men er feedback är mycket värdefull för mig – både när det gäller mina tjänster och språket.
-                </div>
-                <!-- Services Section Header & Introduction (Ultra-Clean & Pure HTML) -->
-                <div class="services-container">
-                    <div class="services-header">
-                        <h2>Tjänster</h2>
-                        <span class="status-badge">
-                            🌱 <strong>Uppstartsfas:</strong> er feedback är viktig för att bättre matcha era behov
-                        </span>
-                    </div>
-
-                    <div class="services-intro-text">
-                        <p>
-                            Här hittar ni min lista över tjänster, som jag kan komma att utöka över tid när jag börjar studera något nytt. Dessa är i första hand utformade för att ge er färdigheter som jag har utvecklat genom kontinuerligt lärande under årens lopp, genom flera akademiska vägar.
-                        </p>
-                        <p>
-                            Just nu är min prioritet att optimera mitt ramverk kring yrkesmässigt välbefinnande och kontinuerligt lärande, under det strikta villkoret att tillföra ett positivt nettovärde till mina kunder – så att ett samarbete med mig alltid är en tydlig fördel.
-                        </p>
-                        <p>
-                            Mitt mål är att låta denna verksamhet ge en inkomst som under mitt första verksamhetsår gradvis anpassas till nivån för mina föreläsningar, samtidigt som det finns utrymme för läsning och forskning. I en andra fas kommer jag att tillsammans med mina partners ta mig tid att utforska hur vi kan optimera effektiviteten och övergå till högre intäkter.
-                        </p>
-                        <p class="framework-note">
-                            För att säkerställa ett förutsägbart, mycket professionellt och stressfritt samarbete för oss båda, tillämpar jag ett konsekvent ramverk för de flesta av dessa moduler:
-                        </p>
-                    </div>
-
-                    <div class="services-grid">
-                        <div class="feature-card">
-                            <h3>💼 Administrativ enkelhet</h3>
-                            <p>Naturlig användning av ett egenanställningsföretag (EOR) eller fransk portage salarial för att hantera alla kontrakt, fakturor och efterlevnad.</p>
-                        </div>
-                        <div class="feature-card">
-                            <h3>✅ Riskfria milstolpar</h3>
-                            <p>Betalning sker strikt <strong>efter validering av milstolpar</strong>, med inspiration från biljett- och backlog-hantering i moderna IT-företag.</p>
-                        </div>
-                        <div class="feature-card">
-                            <h3>📥 Avlastning av eftersläpningar</h3>
-                            <p>Utformat för att absorbera era eftersläpningar av databehandling och sekundära hypoteser, vilket avlastar uppgifter som ert kärnteam saknar tid att utföra.</p>
-                        </div>
-                        <div class="feature-card">
-                            <h3>🧩 Anpassad kognitiv takt</h3>
-                            <p>Brett spektrum av komplexitet, från juniora uppgifter till djup forskning. Detta gör att jag, som forskare på autismspektrumet, kan hantera min tid och kognitiva belastning beroende på min aktuella koncentrationsförmåga.</p>
-                        </div>
-                        <div class="feature-card">
-                            <h3>🎯 (Mikro-)Milestone-organisering</h3>
-                            <p>För att säkerställa en stadig progression, dela upp ditt projekt i små milestones och skapa sparfiler för dess framsteg.</p>
-                        </div>
-                    </div>
-
-                    <div class="services-footer">
-                        <p>Har ni ett anpassat krav utanför denna standardkatalog?</p>
-                        <a href="mailto:nicolas0dupuy@gmail.com" class="contact-button">✉️ Kontakt: nicolas0dupuy@gmail.com</a>
-                    </div>
-                </div>
-
-                <div id="hashtag-menu" class="hashtag-menu-container"></div>
-
-                <!-- ==================== SERVICE 1 ==================== -->
-                <div class="service-card" data-tags="ComputationalPhysics,AppliedMathematics">
-                    <h3 class="service-title">Numeriska beräkningar & Simulering</h3>
-
-                    <input type="checkbox" id="toggle-service-1" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Tekniskt och teoretiskt stöd för utforskning, kodimplementering, simuleringar av fysiska system och matematisk modellering. Levereras främst på distans, med möjlighet till insatser på plats.</p>
-                            <p>Projekten är strukturerade i oberoende milstolpar med tydliga definitioner och mål, vilket säkerställer att varje leverans enkelt kan följas och integreras av valfri teammedlem.</p>
-                            <p>Milstolpar kan vara en teoretisk utforskning eller en algoritmiimplementering, och utgör grunden för de delar som faktureras vid slutförande, vilket skyddar er budget. Priset avtalas för varje milstolpe och ändras inte om jag behöver extra tid, vilket ger er stabilitet och förutsägbarhet, samtidigt som det ger mig minskad press och möjlighet till kvalitativ studietid.</p>
-                            <p>Denna struktur är utformad för att hjälpa team eller forskare att beta av vilande sidoprojekt och utvärdera alternativa hypoteser medan era huvudsakliga team fokuserar på sina primära projekt.</p>
-                            <p>Långvariga samarbeten kan förutses för att säkra fördelarna med min inlärningskurva, då jag aktivt studerar numeriska metoder på ingångsnivå för forskning.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Personal Note</h4>
-                            <p>Jag upptäckte numeriska beräkningar under min masterpraktik före mina doktorandstudier. Under dessa perioder tillämpade jag flera kvantkemiska metoder (som jag erbjuder i tjänsten Kvantkemi & Materialmodellering), och matematikern i mig ville redan då förstå deras grunder. Jag erbjuder denna tjänst eftersom mitt kontinuerliga lärande inom detta område, i kombination med min erfarenhet, kan finna många användningsområden i både näringsliv och akademi, där praktiskt stöd ofta saknas. Som referens kan nämnas några verk jag använder i min verksamhet: Quarteroni et al.s *Numerical Mathematics*, Grégoire Allaires *Analyse numérique et optimisation* (Éditions de l'École Polytechnique), Mallats böcker och föreläsningar om ondeletter (wavelets) samt Pohjolainens *Mathematical Modeling*.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-1" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('ComputationalPhysics')">#ComputationalPhysics</span>
-                    <span class="tag" onclick="filterByTag('AppliedMathematics')">#AppliedMathematics</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 2 ==================== -->
-                <div class="service-card" data-tags="ComputationalPhysics">
-                    <h3 class="service-title">Kvantkemi & Materialmodellering</h3>
-
-                    <input type="checkbox" id="toggle-service-2" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Molekylmodellering, beräkningar av elektronisk eller geometrisk struktur och kvantsimuleringar för grund- och exciterade tillstånd, inklusive DFT- och Quantum Monte Carlo-arbetsflöden. Levereras främst på distans, med möjlighet till insatser på plats.</p>
-                            <p>Projekten är strukturerade i oberoende milstolpar med tydliga definitioner och mål, vilket säkerställer att varje leverans enkelt kan följas och integreras av valfri teammedlem.</p>
-                            <p>Milstolpar kan helt enkelt vara en DFT-optimering av en elektronisk struktur (i en grupp av molekyler som ska undersökas) eller teoretisk utforskning av alternativa metoder, och utgör grunden för de delar som faktureras vid slutförande, vilket skyddar er budget. Priset avtalas för varje milstolpe och ändras inte om jag behöver extra tid, vilket ger er stabilitet och förutsägbarhet, samtidigt som det ger mig minskad press och möjlighet till kvalitativ studietid.</p>
-                            <p>Denna struktur är utformad för att hjälpa team eller forskare att beta av vilande sidoprojekt och utvärdera alternativa hypoteser medan era huvudsakliga team fokuserar på sina primära projekt.</p>
-                            <p>Långvariga samarbeten kan förutses för att säkra fördelarna med min inlärningskurva, då jag aktivt anpassar mina befintliga beräkningsflöden till era specifika forskningsproblem.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Personal Note</h4>
-                            <p>Jag slutförde min doktorsexamen (2012–2016) i beräkningsfysik med fokus på Quantum Monte Carlo-optimering av grafenliknande molekyler, elektroniska strukturer i grundtillståndet, exciterade singlett-/triplettillstånd och geometrin hos starkt korrelerade system. Även om jag ännu inte har driftsatt pipelines för molekyldynamik eller integrerat maskininlärning i traditionella fysikarbetsflöden, är jag ivrig to lära mig, implementera och anpassa dessa metoder för era projekt. Utöver min passion för fysik utvecklade jag tidigt ett intresse för kvantdatorer. Jag har slutfört certifikatprogrammen 'Quantum Computing Fundamentals' och 'Quantum Computing Realities' från MITxPRO och bidrar gärna till utvecklingen inom detta fält.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-2" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('ComputationalPhysics')">#ComputationalPhysics</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 3 ==================== -->
-                <div class="service-card" data-tags="QuantitativeFinance,AppliedMathematics">
-                    <h3 class="service-title">Numeriska metoder i kvantitativ finans</h3>
-
-                    <input type="checkbox" id="toggle-service-3" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Implementering och validering av numeriska modeller, stokastiska simuleringar och matematiska ramverk för kvantitativ finans. Levereras främst på distans, med möjlighet till insatser på plats.</p>
-                            <p>Projekten är strukturerade i oberoende milstolpar med tydliga definitioner och mål, vilket säkerställer att varje leverans enkelt kan följas och integreras av valfri teammedlem.</p>
-                            <p>Milstolpar kan vara en Value-at-Risk (VaR)-uppskattning, en mängd data som ska förberedas, struktureras eller analyseras, eller en teoretisk modell som ska utforskas, och utgör grunden för de delar som faktureras vid slutförande, vilket skyddar er budget. Priset avtalas för varje milstolpe och ändras inte om jag behöver extra tid, vilket ger er stabilitet och förutsägbarhet, samtidigt som det ger mig minskad press och möjlighet till kvalitativ studietid.</p>
-                            <p>Denna struktur är utformad för att hjälpa team eller forskare att beta av vilande sidoprojekt och utvärdera alternativa hypoteser medan era huvudsakliga team fokuserar på sina primära projekt.</p>
-                            <p>Långvariga samarbeten kan förutses för att säkra fördelarna med min inlärningskurva, då jag aktivt specialiserar mig på kvantitativa finansmetoder och bygger vidare på min bakgrund inom kvantitativ forskning.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Personal Note</h4>
-                            <p>Jag började aktivt specialisera mig på kvantitativa finansmetoder förra året, och bygger vidare på sju års undervisning i Data Science vid Paris School of Business i nära kontakt med finansbranschen. Min nästa personliga milstolpe är att samarbeta med aktiva forskare och praktiker för att lära genom att göra. Genom samarbete kan ni bygga upp en långsiktig partner som kommer att förstå er miljö på djupet. Givet bristen på solid kvantitativ talang på dagens marknad gör detta samarbete att ni kan undvika den svåra sökandet efter sällsynta profiler och säkra en forskare på PhD-nivå med bevisad analytisk mognad. Jag tar gärna emot enklare uppgifter medan jag lär mig grunderna, och som erfaren föreläsare kan jag också bidra till att utbilda era praktikanter med min nyförvärvade kunskap. Jag positionerar mig i gränssnittet mellan forskare och praktiker, så tveka inte att höra av er om ni behöver en länk. Jag fokuserar mina europeiska bidrag till Frankrike, mitt hemland, samt Norden och Baltikum, som är mina favoritregioner.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-3" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('QuantitativeFinance')">#QuantitativeFinance</span>
-                    <span class="tag" onclick="filterByTag('AppliedMathematics')">#AppliedMathematics</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 4 ==================== -->
-                <div class="service-card" data-tags="AppliedMathematics">
-                    <h3 class="service-title">Convex Optimization & Mathematical Programming</h3>
-
-                    <input type="checkbox" id="toggle-service-4" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Formulering och lösning av optimeringsproblem (såsom LP, QP, SOCP, SDP) under fysikaliska eller operativa bivillkor. Levereras främst på distans, med möjlighet till insatser på plats.</p>
-                            <p>Projekten är strukturerade i oberoende milstolpar med tydliga definitioner och mål, vilket säkerställer att varje leverans enkelt kan följas och integreras av valfri teammedlem.</p>
-                            <p>Milstolpar kan vara översättningen av fysikaliska eller operativa bivillkor till en konvex programmeringsmodell, eller en benchmark-svit som jämför olika lösare på ett dataset, och utgör grunden för de delar som faktureras vid slutförande, vilket skyddar er budget. Priset avtalas för varje milstolpe och ändras inte om jag behöver extra tid, vilket ger er stabilitet och förutsägbarhet, samtidigt som det ger mig minskad press och möjlighet till kvalitativ studietid.</p>
-                            <p>Denna struktur är utformad för att hjälpa team eller forskare att beta av vilande sidoprojekt och utvärdera alternativa hypoteser medan era huvudsakliga team fokuserar på sina primära projekt.</p>
-                            <p>Långvariga samarbeten kan förutses för att säkra fördelarna med min inlärningskurva, då jag kontinuerligt förfinar min praktiska behärskning genom Stephen Boyds ramverk.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Personal Note</h4>
-                            <p>Jag började studera konvex optimering först nyligen som en förlängning av mitt intresse för numeriska metoder. Jag utgår från Stephen Boyds offentligt tillgängliga föreläsningar och lärobok, tillsammans med Yang Zhengs algoritmiska föreläsningsanteckningar och det klassiska verket av Ben-Tal och Nemirovski, *Lectures on Modern Convex Optimization*. Ett tidigt samarbete säkrar en alltmer specialiserad optimeringsresurs för att modellera era operativa och fysikaliska flaskhalsar. Om ni behöver expertis jag ännu inte besitter, tveka inte att informera mig så dat vi kan sätta upp mål för kompetensförvärv, så att jag kan hjälpa er att slutföra uppgifter där ni saknar kvalificerad arbetskraft.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-4" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('AppliedMathematics')">#AppliedMathematics</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 5 ==================== -->
-                <div class="service-card" data-tags="ComputerVision,MachineLearning">
-                    <h3 class="service-title">Forskning inom datorseende</h3>
-
-                    <input type="checkbox" id="toggle-service-5" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Tekniskt och teoretiskt stöd för utveckling av datorseendealgoritmer, matematiska grunder och numeriska implementeringar, som spänner över klassiska geometriska metoder, maskininlärningsarkitekturer och generativa modeller. Levereras främst på distans, med möjlighet till insatser på plats.</p>
-                            <p>Projekten är strukturerade i oberoende milstolpar med tydliga definitioner och mål, vilket säkerställer att varje leverans enkelt kan följas och integreras av valfri teammedlem.</p>
-                            <p>Milstolpar kan sträcka sig från en grundläggande bildbehandlingsuppgift eller en algoritmiimplementering av en forskningsartikel, till en matematisk granskning av ett teoretiskt ramverk, och utgör grunden för de delar som faktureras vid slutförande, vilket skyddar er budget. Priset avtalas för varje milstolpe och ändras inte om jag behöver extra tid, vilket ger er stabilitet och förutsägbarhet, samtidigt som det ger mig minskad press och möjlighet till kvalitativ studietid.</p>
-                            <p>Denna struktur är utformad för att hjälpa team eller forskare avhjälpa vilande sidoprojekt och utvärdera alternativa hypoteser medan era huvudsakliga team fokuserar på sina primära projekt.</p>
-                            <p>Långvariga samarbeten kan förutses för att säkra fördelarna med min inlärningskurva, då jag snabbt anpassar mina matematiska färdigheter till era specifika problem inom datorseende.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Personal Note</h4>
-                            <p>Jag upptäckte datorseende efter deep learning-boomen, och dess underliggande matematik fascinerade mig snabbt. Jag följde det första året av masterprogrammet i datorseende vid HSE University online (vilket avbröts av krigsutbrottet i Ukraina) och slutförde Stanfords CS236-kurs om generativa modeller 2021. Jag är lika passionerad av klassiska metoder som drar nytta av grundläggande matematik som av metoder härledda från maskininlärning. Som referens använder jag läroböcker som Szeliskis *Computer Vision: Algorithms and Applications* och Gonzalez & Woods *Digital Image Processing*. Dessutom innehåller min akademiska bakgrund olika niveau av differentialgeometri – inklusive riemannsk geometri, symplektisk geometri och Lie-grupper – vilket ger ett gediget geometriskt perspektiv vid arbete med högdimensionella visuella data eller invarianta arkitekturer.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-5" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('ComputerVision')">#ComputerVision</span>
-                    <span class="tag" onclick="filterByTag('MachineLearning')">#MachineLearning</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 6 ==================== -->
-                <div class="service-card" data-tags="ComputerVision,DataEngineering">
-                    <h3 class="service-title">Tillämpningar av datorseende</h3>
-
-                    <input type="checkbox" id="toggle-service-6" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Praktisk implementering av datorseendeflöden för industriell automation, kvalitetskontroll och dataförbehandling, med hjälp av klassisk bildbehandling och maskininlärningsmodeller. Levereras främst på distans, med möjlighet till insatser på plats.</p>
-                            <p>Projekten är strukturerade i oberoende milstolpar med tydliga definitioner och mål, vilket säkerställer att varje leverans enkelt kan följas och integreras av valfri teammedlem.</p>
-                            <p>Milstolpar kan sträcka sig från att bygga en OpenCV-förbehandlingspipeline for bildfiltrering och justering till att skriva ett anpassat script för matchning av särdrag eller driftsätta en lätt förtränad modell, och utgör grunden för de delar som faktureras vid slutförande, vilket skyddar er budget. Priset avtalas för varje milstolpe och ändras inte om jag behöver extra tid, vilket ger er stabilitet och förutsägbarhet, samtidigt som det ger mig minskad press och möjlighet till kvalitativ studietid.</p>
-                            <p>Denna struktur är utformad för att hjälpa team eller forskare att beta av eftersläpande sidoprojekt och utvärdera alternativa hypoteser medan era huvudsakliga team fokuserar på sina primära projekt.</p>
-                            <p>Långvariga samarbeten kan förutses för att säkra fördelarna med min inlärningskurva, då jag aktivt utökar min praktiska verktygslåda med programvarubibliotek av industristandard.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Personal Note</h4>
-                            <p>Även om jag i grunden är teoretiker har jag under de senaste fem åren aktivt arbetat för att bli praktiker inom datorseende. Jag började med att slutföra grundläggande kurser på plattformar som Coursera, Udacity och LearnOpenCV, innan jag accelererade min utbildning genom att skriva in mig på masterprogrammet online vid HSE University – ett arbete som tyvärr avbröts av invasionen av Ukraina. Jag erbjuder dessa tjänster för att komplettera min teoretiska bakgrund med praktisk erfarenhet, och ramar in mitt bidrag som en stödtjänst för att avhjälpa eftersläpningar där er ekonomiska risk helt elimineras av milstolpebaserad betalning.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-6" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('ComputerVision')">#ComputerVision</span>
-                    <span class="tag" onclick="filterByTag('DataEngineering')">#DataEngineering</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 7 ==================== -->
-                <div class="service-card" data-tags="DataEngineering,DataScience">
-                    <h3 class="service-title">Datateknik & Rapportering</h3>
-
-                    <input type="checkbox" id="toggle-service-7" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Utveckling av datapipelines, dashboards för beslutsstöd och datakvalitetsrevisioner. Levereras främst på distans, med möjlighet till insatser på plats.</p>
-                            <p>Projekten är strukturerade i oberoende milstolpar med tydliga definitioner och mål, vilket säkerställer att varje leverans enkelt kan följas och integreras av valfri teammedlem.</p>
-                            <p>Milstolpar kan sträcka sig från att skriva ett anpassat Python-script för att rensa och förena olika dataset till att skriva SQL-frågor i Google BigQuery eller bygga en automatiserad dashboard, och utgör grunden för de delar som faktureras vid slutförande, vilket skyddar er budget. Priset avtalas för varje milstolpe och ändras inte om jag behöver extra tid, vilket ger er stabilitet och förutsägbarhet, samtidigt som det ger mig minskad press och möjlighet till kvalitativ studietid.</p>
-                            <p>Denna struktur är utformad för att hjälpa data- eller IT-team att beta av eftersläpningar och bygga operativa dashboards medan era kärnteam fokuserar på sina dagliga flöden, men också för att hjälpa icke-specialiserade team att utveckla sin första infrastruktur.</p>
-                            <p>Långvariga samarbeten kan förutses för att säkra fördelarna med min inlärningskurva, då jag gärna bidrar till era projekt tills vi uppnår märkbara och kvantifierbara resultat.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Personal Note</h4>
-                            <p>Jag har undervisat i Data Science och grundläggande databasteknik vid Paris School of Business sedan 2019, samtidigt som jag kontinuerligt har vässat mina färdigheter på plattformar som DataCamp och Coursera since deras tidiga dagar. Jag började så småningom föreläsa vid andra välrenommerade institutioner för att undervisa om data i högst specialiserade sammanhang, såsom cybersäkerhet och finans. Jag erbjuder denna tjänst för to avlasta ert team från liggande eftersläpningar – som dataförberedelse eller grundläggande pipelines – eftersom det ger mig värdelös praktisk erfarenhet som direkt göder min personliga FoU.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-7" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('DataEngineering')">#DataEngineering</span>
-                    <span class="tag" onclick="filterByTag('DataScience')">#DataScience</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 8 ==================== -->
-                <div class="service-card" data-tags="DataScience,AppliedMathematics">
-                    <h3 class="service-title">Tillämpad statistik & Hypotesprövning</h3>
-
-                    <input type="checkbox" id="toggle-service-8" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Formulering av experimentell design, hypotesprövning, statistisk validering och utvinning av underliggande mönster från multivariata eller högdimensionella dataset. Levereras främst på distans, med möjlighet till insatser på plats.</p>
-                            <p>Projekten är strukturerade i oberoende milstolpar med tydliga definitioner och mål, vilket säkerställer att varje leverans enkelt kan följas och integreras av valfri teammedlem.</p>
-                            <p>Milstolpar kan sträcka sig från att utforma det statistiska ramverket för ett kommande experiment till att utföra en valideringsgranskning av antagandena i en befintlig modell, eller genomföra en fullständig hypotesprövning på ett viktigt dataset, och utgör grunden för de delar som faktureras vid slutförande, vilket skyddar er budget. Priset avtalas för varje milstolpe och ändras inte om jag behöver extra tid, vilket ger er stabilitet och förutsägbarhet, samtidigt som det ger mig minskad press och möjlighet till kvalitativ studietid.</p>
-                            <p>Denna struktur är utformad för att hjälpa team som stöter på kvantitativa problem (såsom inom finans, medicinsk forskning eller meteorologi) att validera hypoteser och beta av analyser. Den är särskilt anpassad för företag och team som endast behöver vetenskaplig validering på deltid.</p>
-                            <p>Långvariga samarbeten kan förutses för att säkra fördelarna med min inlärningskurva, då jag för närvarande bygger ut mina grunder i statistik, särskilt genom kvantitativ finans.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Personal Note</h4>
-                            <p>Mina grunder i statistik kommer från fysiken, då jag läste statistisk fysik, och utvecklades särskilt under min doktorstid, där Monte Carlo-metoderna som användes i mina simuleringar krävde noggrann statistisk validering. Att undervisa vid Paris School of Business med studenter på varvade utbildningskontrakt drev mig att förstå hur man tillämpar statistik i olika affärssituationer för att producera mina föreläsningar. Jag vill särskilt gärna hjälpa team att vinna effektivitet genom att förfina sina analyser med en bättre utvärdering av osäkerheten.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-8" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('DataScience')">#DataScience</span>
-                    <span class="tag" onclick="filterByTag('AppliedMathematics')">#AppliedMathematics</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 9 ==================== -->
-                <div class="service-card" data-tags="MachineLearning,DataScience">
-                    <h3 class="service-title">Tillämpad maskininlärning & Prediktiv modellering</h3>
-
-                    <input type="checkbox" id="toggle-service-9" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Träning och jämförelse av prediktiva modeller, organisering av dataset och överföring av maskininlärningsflöden till molnplattformar. Levereras främst på distans, med möjlighet till insatser på plats.</p>
-                            <p>Projekten är strukturerade i oberoende milstolpar med tydliga definitioner och mål, vilket säkerställer att varje leverans enkelt kan följas och integreras av valfri teammedlem.</p>
-                            <p>Milstolpar kan sträcka sig från att köra benchmarks på flera modellarkitekturer (som Scikit-Learn ou XGBoost) på ert dataset, till att förbereda ett dataset i BigQuery, eller flytta ett script för modellträning till en miljö på Google Cloud Platform (GCP), och utgör grunden för de delar som faktureras vid slutförande, vilket skyddar er budget. Priset avtalas för varje milstolpe och ändras inte om jag behöver extra tid, vilket ger er stabilitet och förutsägbarhet, samtidigt som det ger mig minskad press och möjlighet till kvalitativ studietid.</p>
-                            <p>Denna struktur är utformad för att hjälpa FoU- eller datateam att prototypera prediktiva flöden och testa alternativa modellarkitekturer medan era kärningenjörer fokuserar på att underhålla stabila produktionssystem.</p>
-                            <p>Långvariga samarbeten kan förutses för att säkra fördelarna med min inlärningskurva, och de kan effektivt paras ihop med mina övriga data- eller specialiserade tjänster, vilket gör att vi kan diskutera hur jag kan hjälpa er att nå kvantifierbara resultat.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Personal Note</h4>
-                            <p>Jag upptäckte moderna maskininlärningsmetoder inom Scikit-Learn-biblioteket, tillsammans med moderna data science-metoder, efter min doktorsexamen 2016 och specialiserade mig på det, då jag ville vara redo om jag skulle erbjudas en ingenjörstjänst i ett fysiklab, men jag fick undervisningsuppdrag först. Jag blandar en passion för maskininlärning med intresse för numeriska metoder och datavetenskap. Just nu förbereder jag mig för Google Cloud-certifieringen som Machine Learning Engineer för att kunna hjälpa icke-specialiserade team inom valfria domäner (jag tänker personligen mycket på kulturarv, museer och gallerier) att få intuitiva databaserade verktyg som stöd i deras specialitet.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-9" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('MachineLearning')">#MachineLearning</span>
-                    <span class="tag" onclick="filterByTag('DataScience')">#DataScience</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 10 ==================== -->
-                <div class="service-card" data-tags="GenerativeAI,MachineLearning">
-                    <h3 class="service-title">Djup generativ modellering & Matematiska representationer</h3>
-
-                    <input type="checkbox" id="toggle-service-10" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Utveckling av djupa generativa arkitekturer, forskning om deras teoretiska ramverk eller arkitekturutveckling. Kan tillämpas för att analysera högdimensionella signaler, modellera okända sannolikhetsfördelningar eller lösa fysikaliska inversproblem. Levereras främst på distans, med möjlighet till insatser på plats.</p>
-                            <p>Projekten är strukturerade i oberoende milstolpar med tydliga definitioner och mål, vilket säkerställer att varje leverans enkelt kan följas och integreras av valfri teammedlem.</p>
-                            <p>Milstolpar kan sträcka sig från att bygga och testa en djup generativ arkitektur (såsom Variational Autoencoders, Normalizing Flows eller diffusionsmodeller) på era data, granska grunderna (såsom härledning av KL-divergens eller utforska invarianta representationer) för att säkerställa att modellen konvergerar mot önskat mål, eller producera en generativ modell som fångar statistiken i ett dataset (användbart för datasekretess när ett dataset måste raderas, så att ni kan producera en syntetisk version för att analysera trender efter raderingen), och utgör grunden för de delar som faktureras vid slutförande, vilket skyddar er budget. Priset avtalas för varje milstolpe och ändras inte om jag behöver extra tid, vilket ger er stabilitet och förutsägbarhet, samtidigt som det ger mig minskad press och möjlighet till kvalitativ studietid.</p>
-                            <p>Denna struktur är utformad för att hjälpa FoU-team och forskare (inklusive medicinska forskare eller verksamma inom kulturarvsområdet) att validera matematiska hypoteser eller prototypera neuronnätsarkitekturer, utan att behöva anställa personal. Den är också lämplig för yrkesverksamma inom områden där data måste raderas periodiskt av sekretesskäl (medicinska data eller konsumentdata).</p>
-                            <p>Långvariga samarbeten kan förutses för att säkra fördelarna med min inlärningskurva, och de kan effektivt paras ihop med mina övriga data- eller specialiserade tjänster, vilket gör och tillåter oss av diskutera hur jag kan hjälpa er att uppnå kvantifierbara resultat.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Personal Note</h4>
-                            <p>Jag upptäckte generativa modeller 2021 när jag bestämde mig för att läsa Stefano Ermons onlinekurs CS236 (Deep Generative Models) vid Stanford. För protokollet lämnade jag inte in mitt slutprojekt eftersom mina föreläsningar vid PSB och andra skolor inte lämnade mycket tid för det (och jag drog mig undan, då jag idoliserade Stanford-studenterna som jag tycker är imponerande), men jag fick ändå ett C baserat enbart på teorin och kodningsproblemen, vilket jag kände en viss stolthet över med tanke på att nå ett C med endast 75 % av de totala poängen tillgängliga inte var så illa. För en kille från en fransk förort var det att vara Stanford-student en sen revansch som höjde mitt självförtroende (och även min engelska nivå en aning!). Numera har jag börjat titta på och studera Stéphane Mallats lektioner vid Collège de France (samtidigt som jag repeterar de nyaste föreläsningarna i CS236, som nu är offentliga) för att komplettera min teoretiska förståelse av generativa modeller med optimal transport.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-10" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('GenerativeAI')">#GenerativeAI</span>
-                    <span class="tag" onclick="filterByTag('MachineLearning')">#MachineLearning</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 11 ==================== -->
-                <div class="service-card" data-tags="SignalProcessing,ComputerVision,ResearchCollaboration">
-                    <h3 class="service-title">Medicinsk bild & Biologiska data, Idrottsvetenskap & Signalanalys / Forskningsstöd</h3>
-
-                    <input type="checkbox" id="toggle-service-11" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Förbehandling, rensning och explorativ analys av medicinska och biologiska dataset, inklusive bildbehandling såsom MRI-DICOM-filer samt biosignaler såsom EKG & EEG. Levereras främst på distans med möjlighet till insatser på plats.</p>
-                            <p>Projekten är strukturerade i oberoende milstolpar med tydliga definitioner och mål, vilket säkerställer jag varje leverans enkelt kan följas och integreras av valfri teammedlem.</p>
-                            <p>Milstolpar kan sträcka sig från dataförbehandlingsuppgifter till forskningsstöd, såsom att undersöka bild- eller signalextraktionsmetoder, utveckla generativa modeller eller sätta upp integritetsmedveten statistisk datainsamling för att behålla viktiga insikter från dataset som måste raderas av efterlevnadsskäl (se tjänsten Djup generativ modellering & Matematiska representationer). Dessa milstolpar utgör grunden för de delar som faktureras vid slutförande, vilket skyddar er budget. Priset avtalas för varje milstolpe och ändras inte om jag behöver extra tid, vilket ger er stabilitet och förutsägbarhet, samtidigt som det ger mig minskad press och möjlighet till kvalitativ studietid.</p>
-                            <p>Denna struktur är utformad för att hjälpa kliniska FoU-team, medicinska forskare eller nystartade digitala hälsoföretag som behöver specialiserat analytiskt stöd, vilket frigör deras kliniker och seniora forskare.</p>
-                            <p>Långvariga samarbeten kan förutses för att säkra fördelarna med min inlärningskurva, då jag är passionerad av biologi och medicinsk vetenskap och lär mig kontinuerligt genom praktisk erfarenhet.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Personal Note</h4>
-                            <p>Jag är nybörjare i kliniska miljöer, men jag älskar att utforska mänsklig fysiologi. Jag lär mig till och med av att helt enkelt spåra mina egna hjärtdata under löpbandspass med ett Polar H10-bälte, och rapporterar stolt en uppskattad maxpuls runt 180 slag/min, en andra ventilationströskel runt 164 slag/min och en genomsnittlig pulsåterhämtning efter ansträngning på 25 till 30 slag per minut (jag är lika stolt över min fysiska form vid 46 som över hur min förståelse av hjärtat förbättrades genom egna studier och experiment!). Jag är också stolt över att ha varit "försökskanin" i tre studier om autism (en EEG-registrering av reaktionstider for att jämföra autistiska och icke-autistiska personer, en om prosodi och en om perception av konst med en ögonspårare) och jag skulle gärna befinna mig på forskarnas sida för att hjälpa till!</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-11" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('SignalProcessing')">#SignalProcessing</span>
-                    <span class="tag" onclick="filterByTag('ComputerVision')">#ComputerVision</span>
-                    <span class="tag" onclick="filterByTag('ResearchCollaboration')">#ResearchCollaboration</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 12 ==================== -->
-                <div class="service-card" data-tags="ComputerVision,ResearchCollaboration">
-                    <h3 class="service-title">Digital bildbehandling för kulturarv</h3>
-
-                    <input type="checkbox" id="toggle-service-12" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Numeriskt bevarande, spektralanalys och högkvalitativa digitala visningslösningar för konst, gallerier och kulturinstitutioner.</p>
-                            <p>Projekten är strukturerade i oberoende milstolpar med tydliga definitioner och mål, vilket säkerställer att varje leverans enkelt kan följas och integreras av valfri teammedlem.</p>
-                            <p>Milstolpar kan sträcka sig från digitalisering av ett fotografi eller en målning till forskningsstöd, såsom att digitalt återställa en skadad målning genom att sammanfoga historiska fotografier, eller utföra spektralanalys för att upptäcka spår av tidigare konservering. Dessa milstolpar utgör grunden för de delar som faktureras vid slutförande, vilket skyddar er budget. Priset avtalas för varje milstolpe och ändras inte om jag behöver extra tid, vilket ger er stabilitet och förutsägbarhet, samtidigt som det ger mig minskad press och möjlighet till kvalitativ studietid.</p>
-                            <p>Denna struktur är utformad för att hjälpa museiintendenter, konstkonservatorer, privata gallerier och kulturarvsinstitutioner som behöver dedikerat beräkningsstöd för att digitalisera, analysera eller virtuellt visa sina samlingar utan att lägga till långsiktiga tekniska omkostnader.</p>
-                            <p>Långsiktiga samarbeten är särskilt värdefulla, eftersom de ger den tid som behövs för att studera de fysikaliska och matematiska utmaningar som är specifika för era samlingar och konserveringsflöden.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Personal Note</h4>
-                            <p>Jag ger professor Robert Erdmann äran för min önskan att utforska området datorbildbehandling tillämpad på kulturarv. Hans arbete med ultra-högupplöst digitalisering av Rembrandts Nattvakten är extremt imponerande, där man kan zooma in på en en millimeter bred spricka i målningen. Museer och gallerier har speciella atmosfärer som är värdefulla för mig som autistisk person. Jag vill här uttrycka min tacksamhet till mina favoritmuseer och gallerier: Kumu konstmuseum och Fotografiska i Tallinn, Estland, samt Finlands nationalmuseum i Helsingfors.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-12" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('ComputerVision')">#ComputerVision</span>
-                    <span class="tag" onclick="filterByTag('ResearchCollaboration')">#ResearchCollaboration</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 13 ==================== -->
-                <div class="service-card" data-tags="SignalProcessing,QuantitativeFinance">
-                    <h3 class="service-title">Signalbehandling & Tidsserieanalys</h3>
-
-                    <input type="checkbox" id="toggle-service-13" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Matematisk signalanalys, tid-frekvensrepresentationer och algoritmiskt utvinning av mönster från tidsberoende dataset. Levereras främst på distans, med möjlighet till insatser på plats.</p>
-                            <p>Projekten är strukturerade i oberoende milstolpar med tydliga definitioner och mål, vilket säkerställer att varje leverans enkelt kan följas och integreras av valfri teammedlem.</p>
-                            <p>Milstolpar kan sträcka sig från att analysera tidsberoende dataset till att implementera en diskret transform i ondeletter (wavelets) för att brusreducera en givarsignal, konstruera lokaliserade tid-frekvensspektrogram för extraktion av särdrag, eller utforma ramverk för avvikelsedetektering i finansiella tidsserier. Dessa milstolpar utgör grunden för de delar som faktureras vid slutförande, vilket skyddar er budget. Priset avtalas för varje milstolpe och ändras inte om jag behöver extra tid, vilket ger er stabilitet och förutsägbarhet, samtidigt som det ger mig minskad press och möjlighet till kvalitativ studietid.</p>
-                            <p>Denna struktur är utformad för att hjälpa kvantitativa forskningsteam, startups inom medicinteknik eller ingenjörsteam som hanterar brusiga, tidsberoende fysikaliska mätningar och behöver specialiserat matematiskt stöd för att extrahera meningsfulla mönster utan att lägga till permanenta tekniska omkostnader.</p>
-                            <p>Långvariga samarbeten kan förutses för att säkra fördelarna med min inlärningskurva, då jag fördjupar min förståelse av signalbehandling och transformer genom att kombinera studier av bibliotek med praktisk tillämpning.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Personal Note</h4>
-                            <p>Min grundläggande förståelse av signalbehandling kommer främst från min bakgrund i fundamental matematik, genom funktionsanalys och spektraltransformer. Jag utformade denna tjänst så att jag effektivt kan stödja forskningsteam samtidigt som jag utökar mina kunskaper genom att studera verk av forskare som Stéphane Mallat eller Ingrid Daubechies inom området ondelet-transformer eller annan forskning i funktionsanalys.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-13" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('SignalProcessing')">#SignalProcessing</span>
-                    <span class="tag" onclick="filterByTag('QuantitativeFinance')">#QuantitativeFinance</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 14 ==================== -->
-                <div class="service-card" data-tags="ResearchCollaboration">
-                    <h3 class="service-title">Forskningskoppling, tekniköverföring & samarbetsunderlättande</h3>
-
-                    <input type="checkbox" id="toggle-service-14" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Att bygga broar: mellan akademin (universitet, skolor) och näringslivet (startups, banker), mellan Frankrike och resten av världen, och mellan avlägsna akademiska institutioner, för alla projekt som skulle dra nytta av en vetenskapligt kompetent medambassadör.</p>
-                            <p>Till skillnad från mina andra tjänster, som är strikt strukturerade kring förinställda milstolpar, definierar vi här våra mål och diskuterar hur vi arbetar från fall till fall, beroende på situationen.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Personal Note</h4>
-                            <p>Jag utformade denna tjänst i första hand på grund av min kärlek till främmande språk (ur mitt franska perspektiv). Jag har sökt möjligheter att vara involverad i samarbetsuppbyggnad på uppdrag av de skolor där jag föreläser, särskilt för att bygga broar mellan Paris och Tallinn. Jag har redan tagit de första stegen i denna riktning, vilket har introducerat mig för extraordinära människor. Eftersom jag har för avsikt att erbjuda min kompetens till flera partner inom olika domäner, finns det goda chanser att vi kan bygga fina synergier över tid!</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-14" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('ResearchCollaboration')">#ResearchCollaboration</span>
-                
-                    </div>
-                </div>
-            </section>
-
-            <section id="section3">
-                <div class="translation-notice">
-                    Dessa sidor på svenska är en automatisk översättning från engelska. Jag har ett stort intresse för språk och studerar för närvarande svenska. Jag tycker mycket om språket och hoppas nå en nivå där jag kan arbeta tillsammans med er på svenska i framtiden, men just nu måste jag förlita mig på maskinöversättning. Planen är att låta korrekturläsa texten framöver, men er feedback är mycket värdeful för mig – både när det gäller mina tjänster och språket.
-                </div>
-                <h2>Kort biografi</h2>
-
-                <!-- Local Index / Table of Contents -->
-                <nav class="bio-index" aria-label="Biografiunderavsnitt">
-                    <h3>Innehåll</h3>
-                    <ul>
-                        <li>
-                            <a href="#bio-academics">Akademiska studier</a>
-                            <ul>
-                                <li><a href="#bio-physics">Fysik</a></li>
-                                <li><a href="#bio-mathematics">Matematik</a></li>
-                                <li><a href="#bio-languages-acad">Språk</a></li>
-                            </ul>
-                        </li>
-                        <li>
-                            <a href="#bio-miscellaneous">Övrigt</a>
-                            <ul>
-                                <li><a href="#bio-languages-misc">Språk</a></li>
-                                <li><a href="#bio-datascience">Datavetenskap & Maskininlärning</a></li>
-                                <li><a href="#bio-computervision">Datorseende</a></li>
-                                <li><a href="#bio-generative">Generativa modeller</a></li>
-                                <li><a href="#bio-finance">Finans</a></li>
-                                <li><a href="#bio-sport">Sport</a></li>
-                            </ul>
-                        </li>
-                    </ul>
-                </nav>
-
-                <!-- General Introduction -->
-                <article class="bio-intro">
-                    <p>Hej, jag är Nicolas, en oberoende forskare och föreläsare i datavetenskap. Jag har delat in denna sida i underavsnitt, akademiska studier och övrigt, så gott jag kunnat med tanke på min mycket icke-linjära väg.</p>
-                </article>
-
-                <!-- Academics Subsection -->
-                <div id="bio-academics" class="bio-subsection">
-                    <h3>Akademiska studier</h3>
-                    <p>Mina studier började 1998 med min gymnasieexamen och avslutades 2016 med min disputation. De omfattade, men var inte begränsade till, tre huvudteman: fysik, matematik och språk. Jag ska berätta lite om vad jag gjorde, men utesluter de flesta av de kaotiska åren.</p>
-
-                    <!-- Physics Subtopic -->
-                    <div id="bio-physics" class="bio-subtopic">
-                        <h4>Fysik</h4>
-                        <p class="clearfix">
-                            <a href="../cert_doctorat.webp" target="_blank" class="cert-link right">
-                                <img src="../cert_doctorat.webp" alt="Doktorsexamensbevis" class="inline-cert" loading="lazy">
-                            </a>
-                            Jag började med ett DEUG i fysik vid Jussieu, de två första universitetsåren, innan jag bytte till matematik och sedan återvände till fysiken för det andra masteråret i materialvetenskap (SMNO-mastern vid Sorbonne), följt av mina doktorandstudier från september 2012 till april 2016 vid Sorbonne Université på IMPMC-laboratoriet under handledning av prof. Michele Casula och prof. Francesco Mauri.
-                        </p>
-                        <p>Min doktorsavhandling innefattade numeriska undersökningar av de elektroniska grundtillstånden (främst) och exciterade tillstånden (sekundärt) hos en molekylfamilj som kallas acener. Acener är en familj av linjära molekyler vars struktur kan ses som en smal remsa av ett grafennanoband. Vi fokuserade på elektron- och spindensitet samt korrelationer för att bättre förstå spinkorrelationer i grafenliknande material, vilket kan ha tillämpningar inom områden som solenergi.</p>
-                        <p>Prof. Casula är expert på Quantum Monte Carlo-metoder och en forskare med en imponerande förmåga att fokusera på dussintals saker samtidigt. Han var en krävande och kompromisslös handledare som lärde mig att bedriva vetenskap, medan jag tidigare bara hade ett tankesätt inriktat på att lösa problem i läroböcker. Jag känner mig mycket lyckligt lottad som har fått arbeta med honom.</p>
-                    </div>
-
-                    <!-- Mathematics Subtopic -->
-                    <div id="bio-mathematics" class="bio-subtopic">
-                        <h4>Matematik</h4>
-                        <p class="clearfix">
-                            <a href="../cert_maitrise.webp" target="_blank" class="cert-link right">
-                                <img src="../cert_maitrise.webp" alt="Magisterexamen i matematik" class="inline-cert" loading="lazy">
-                            </a>
-                            Jag bytte till matematik under mitt tredje år. Jag hade redan studerat både fysik och matematik på egen hand via läroböcker sedan 1999, men för att nå mitt personaliga mål att komma in på ENS var det strategiskt fördelaktigt att göra denna avstickare.
-                        </p>
-                        <p>En kort kontextuell notering om franska skolor. Vi har ett elitistiskt alternativ till det vanliga universitetsspåret som kallas Classes Préparatoires aux Grandes Écoles. För att dra en parallell med USA: dessa Grandes Écoles kan jämföras med Ivy League-universiteten. Studenter förbereder sig för svåra prov under två år i Classes Préparatoires (och tar ofta ett tredje år för en bättre skola), och genomgår sedan ett maraton av konkurrensutsatta prov.</p>
-                        <p>Min dröminstitution var École Normale Supérieure (ENS), akademiskt den mest selektiva av dem, tillsammans med Polytechnique. Jag upptäckte den för sent för att söka till en Classe Préparatoire, men bestämde dig för att försöka ändå som oberoende sökande. Så jag tävlade mot framtida potentiella Nobelpristagare och förlitade mig på mina självstudier med läroböcker (och det fungerade inte, men jag tyckte om att försöka!).</p>
-                        <p>Licence de Mathématiques erbjöd den närmaste motsvarigheten till Classes Préparatoires. Under dessa år täckte min läroplan:</p>
-                        <ul>
-                            <li>Två algebrakurser: grunder, följt av ringstrukturer och Galoisteori (ungefär motsvarande första halvan av del II i Serge Langs Algebra)</li>
-                            <li>Grundläggande topologi</li>
-                            <li>Differentialkalkyl</li>
-                            <li>Integration och mått-teori</li>
-                            <li>Differentialekvationer och differentialgeometri</li>
-                            <li>Spektralanalys och Fourieranalys</li>
-                            <li>Dynamiska system och Lie-grupper</li>
-                        </ul>
-                        <p>(Denna sammanfattning utesluter de områden som jag studerade senare genom oberoende forskning, såsom sannolikhetslära och numeriska metoder.)</p>
-                    </div>
-
-                    <!-- Languages (Academic) Subtopic -->
-                    <div id="bio-languages-acad" class="bio-subtopic">
-                        <h4>Språk</h4>
-                        <p>Mitt bakslag vid ENS sänkte mitt mod, så parallellt med min masterexamen i matematik skrev jag in mig på INALCO för att studera ryska.</p>
-                        <p>Jag blev uppslukad av att studera det ryska språket, så det började ta alldeles för stor prioritet över matematiken. Det tog mig därför två år att slutföra min masterexamen eftersom jag var tvungen att göra om ett par tentor (vilket jag inte heller ångrar!).</p>
-                        <p>
-                            Jag hade en lärare i rysk grammatik som väckte en passion för poesi hos sina studenter, inklusive mig. Det spred sig så småningom till andra språk: efter <a href="https://sv.wikipedia.org/wiki/Anna_Achmatova" target="_blank" rel="noopener">Achmatova</a>, <a href="https://sv.wikipedia.org/wiki/Marina_Tsvetaeva" target="_blank" rel="noopener">Tsvetaeva</a> och <a href="https://sv.wikipedia.org/wiki/Osip_Mandelstam" target="_blank" rel="noopener">Mandelstam</a> blev jag förälskad i <a href="https://sv.wikipedia.org/wiki/Emily_Dickinson" target="_blank" rel="noopener">Emily Dickinsons</a> poesi, jag blev ett fan av <a href="https://sv.wikipedia.org/wiki/Jaan_Kaplinski" target="_blank" rel="noopener">Jaan Kaplinski</a> när jag började med estniska, av <a href="https://sv.wikipedia.org/wiki/S%C3%A1ndor_Pet%C5%91fi" target="_blank" rel="noopener">Sándor Petőfi</a> när jag studerade ungerska på egen hand, och av <a href="https://sv.wikipedia.org/wiki/Karin_Boye" target="_blank" rel="noopener">Karin Boye</a> när jag började med svenska... Man skulle kunna kalla det ett beroende, för jag försöker ofta emotstå, men varje gång jag passerar en bokhandel utomlands bryts min viljestyrka (särskilt <a href="https://rahvaraamat.ee/en" target="_blank" rel="noopener">här</a> – de är de värsta! Inte nog med att det är en fantastisk butik, de säljer dessutom kakor!). Jag avslutar alltid dagen med en ny hög böcker på nattduksbordet. De flesta kommer att förbli för svåra för mig, men jag ångrar det aldrig!
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Miscellaneous Subsection -->
-                <div id="bio-miscellaneous" class="bio-subsection">
-                    <h3>Övrigt</h3>
-
-                    <!-- Languages (Misc) Subtopic -->
-                    <div id="bio-languages-misc" class="bio-subtopic">
-                        <h4>Språk</h4>
-                        <p><em>Friskrivning: Jag kan många språk eftersom det är en passion, men alla mycket dåligt! Ändå är det en passion som jag gärna skulle vilja använda i mitt arbete.</em></p>
-                        <p>Det började med ryska, två år på universitetet, och fortsatte på egen hand. Jag har inga formella intyg eller certifikat för de språk jag har lärt mig. Mitt enda hopp är att komma i kontakt med människor som talar dessa språk så att vi kan ge det ett försök! Efter ryska började jag med tjeckiska och ungerska för att planera en resa dit – mestadels med buss, och kom hem med en ryggsäck som hade fördubblats i volym med <em>Osudy dobrého vojáka Švejka</em>, läroböcker och ordböcker...</p>
-                        <p>I gymnasiet läste jag tyska som första främmande språk och engelska som andra. Senare läste jag lite italienska under en sommarskola. Nu har jag studerat estniska i sju år, med start på en språkskola i Ösel (Saaremaa). Estland är det land jag helst av allt skulle vilja bygga partnerskap med, så jag försöker skriva e-postmeddelanden på estniska från tid till annan, även om jag inte är helt flytande än.</p>
-                        <p>Jag började lära mig svenska för några år sedan. Jag önska att jag kunde ge en sofistikerad kulturell anledning för att verka smart, men det beror egentligen på att jag älskade att titta på svenska TV-serier – särskilt <em>Bron</em>, där Sofia Helin briljant gestaltar en asocial poliskommissarie. Mitt öra har gjort framsteg tack vare TV, även om jag fortfarande behöver mycket mer träning!</p>
-                        <p>Slutligen började jag med kinesiska för några år sedan och övar från tid till annan. Det var en barndomsdröm som jag hade skjutit upp länge, och överraskande nog kan jag ibland få ihop några meningar.</p>
-                    </div>
-
-                    <!-- Data Science & Machine Learning Subtopic -->
-                    <div id="bio-datascience" class="bio-subtopic">
-                        <h4>Datavetenskap & Maskininlärning</h4>
-                        <p class="clearfix">
-                            <a href="../cert_datacamp.webp" target="_blank" class="cert-link right">
-                                <img src="../cert_datacamp.webp" alt="DataCamp-certifikat" class="inline-cert" loading="lazy">
-                            </a>
-                            <a href="../cert_coursera.webp" target="_blank" class="cert-link right" style="margin-right: 15px;">
-                                <img src="../cert_coursera.webp" alt="Coursera-certifikat" class="inline-cert" loading="lazy">
-                            </a>
-                            Först studerade jag Data Science eftersom det höll på att växa fram när jag blev klar med min doktorsexamen; jag visste inte vad det var, men det fanns en ny lärplattform online som hette Coursera som gjorde mig nyfiken, skapad av Stanford-professorn Andrew Ng. Jag kände inte till någon av dem på den tiden, och jag ville ge det ett försök. Så, som många nyfikna sinnen gör, började jag gå många gratiskurser, såsom webbkodning, data science och machine learning.
-                        </p>
-                        <p>Vid den här tiden fanns det allt fler offentligt tillgängliga datasätt, och Kaggle växte fram, så vi kunde utforska vilket ämne som helst, kasta oss in i det, och vem som helst kunde utföra alla möjliga analyser och simuleringar hemma. Så för mig kändes det som en ny början, utan att jag ens märkte det!</p>
-                        <p>Ett misstag jag gjorde var att jag följde dessa kurser om data science, uttryckligen märkta som sådana, och det fanns en stor efterfrågan på data scientists, men jag trodde inte att dessa kurser, eftersom de var gratis och online, kvalificerade mig för att vara åtminstone en junior forskare/datavetare.</p>
-                        <p>Men från och med då har jag varit en glad användare av alla dessa verktyg, eftersom jag kan undersöka nästan vilket ämne jag vill med dem genom att använda mitt abonnemang på Nationalbiblioteket för att låna kursböcker och hitta ett offentligt tillgängligt datasätt för att utforska en formel.</p>
-                    </div>
-
-                    <!-- Computer Vision Subtopic -->
-                    <div id="bio-computervision" class="bio-subtopic">
-                        <h4>Datorseende (Computer Vision)</h4>
-                        <p>Några år efter mina första steg inom data gick jag några kurser i datorseende, vilket mest var introduktioner till konvolutionsnätverk (CNN). Men sedan startade Dr Satya Mallik plattformen LearnOpenCV, och jag anmälde mig bland de allra första för att ge det ett försök.</p>
-                        <p>När jag upptäckte bildbehandlingsmetoder bortom maskininlärning insåg jag att jag inom detta område kunde utforska mer matematik och IT-verktyg tillsammans. Så jag började lära mig grundläggande bildbehandlingsmetoder – såsom linje- och hörndetektering, deskriptorer och bildsammanslagning – både från kodningssidan och den matematiska sidan. (Och än en gång trodde jag inte att jag kunde vara kvalificerad att arbeta professionellt...).</p>
-                        <p>Så småningom blev jag intresserad av medicinsk bildbehandling när en neurokirurgvän till mig ville utforska hjärn-MRT-skanningar, samt av metoder tillämpade på kulturarv, eftersom jag gärna skulle vilja hjälpa ett museum!</p>
-                    </div>
-
-                    <!-- Generative Models Subtopic -->
-                    <div id="bio-generative" class="bio-subtopic">
-                        <h4>Generativa Modeller (Generative Models)</h4>
-                        <p>År 2021 hade jag 5 års erfarenhet av att lära mig data science och ett par år inom datorseende, men fortfarande känslan av att inte ha någon yrkesmässig trovärdighet. Jag bestämde mig för att krossa min spargris och ta en Stanford-kurs online. Det fanns också en mild önskan om att få känna mig som en elitstudent, till och med två decennier efter mitt misslyckande på ENS.</p>
-                        <p>Jag läste CS236, som undervisades av prof. Stefano Ermon. Det var precis vid den tidpunkt då bildgeneratorer som Midjourney boomade, och ett år innan ChatGPT dök upp. Jag ville använda kursen som en förlängning av mina studier i datorseende, med målet att gå med i ett forskarteam inom detta område.</p>
-                        <p>Jag fördjupade mig i Variational Auto-Encoders (VAE), eftersom jag ville skicka in ett projekt om generering av hjärn-MRT-skanningar (som jag inte kunde slutföra eftersom jag var överhopad med att förbereda mina föreläsningar samtidigt). Nu kommer jag ikapp det som rörde sig så snabbt då, såsom diffusionsmodeller. Det finns också ämnen, som normalizing flows, som passar särskilt bra med mitt probabilistiska tänkande. För protokollets skull (som en påminnelse, utan inlämnat projekt...): jag fick ett C – det finns alltid utrymme för förbättring, inte sant?</p>
-                    </div>
-
-                    <!-- Finance Subtopic -->
-                    <div id="bio-finance" class="bio-subtopic">
-                        <h4>Finans (Finance)</h4>
-                        <p>Finans är ett sent intresse, som från början väcktes av min kontakt med studenter som arbetade (eller planerade att arbeta) inom finansiella organisationer. Det fanns mycket att komma ikapp med, eftersom jag inte hade någon bakgrund inom det tidigare, men mina föreläsningar i data science gav en bra grund för långsamma och stadiga framsteg. Det hjälpte också när jag bestämde mig för att göra små investeringar för att stödja den europeiska marknaden – det var min allra första portföljoptimering under övertygelsebegränsningar, hur ödmjuk den än är!</p>
-                        <p>Just nu lägger jag i en högre växel, eftersom detta område verkar idealiskt för att tillämpa mina färdigheter inom generativa modeller för att beräkna Value-at-Risk. Om jag kunde bli student igen (och igen...), skulle jag gå tillbaka till Sorbonne Université för att läsa kurser i finansiell matematik. Men eftersom jag måste arbeta lägger jag bara till en ny hög med böcker på nattduksbordet och kör min egen masterexamen (jag överväger till och med att belöna mig själv med ett eget diplom!).</p>
-                    </div>
-
-                    <!-- Sport Subtopic -->
-                    <div id="bio-sport" class="bio-subtopic">
-                        <h4>Sport</h4>
-                        <p>Jag hade en icke-tävlingsinriktad idrottsuppfostran under min barndom, och jag föredrar att ha det så. Under åren har jag ägnat mig åt simning, handboll och kampsport. Jag gillar att prova på lite av varje utan att jaga prestation för mycket. Prestation spelar roll, men den kommer efter glädje, hälsa, vänskap, mångfald och generositet – och om man kan lägga till lite prestation ovanpå det, varför inte?</p>
-                        <p>Nuförtiden försöker jag fortsätta att gå på gymnastikträningar (trots några logistiska hinder med tågresor för att ta mig dit), men jag går mest till gymmet eller simhallen. Även om jag förr tyckte om att springa i skogen föredrar jag nu att springa på ett löpband (mindre trångt och mindre förorenat), och jag har roligt med att studera min puls med ett Polar H10-pulsband (ja, jag gör lite reklam här, eftersom det är ett finskt företag och jag älskar Finland!).</p>
-                        <p>Här är några av mina personliga riktmärken vid 46 års ålder: min maximala puls mättes till 184 bpm med ett lutningsrampprotokoll, min andra ventilatoriska tröskel visar sig över flera hastighetsramper runt 164 bpm (där man märker en platå i pulshöjningen medan man fortsätter att accelerera i en konstant takt – riktigt roligt att observera!), och när jag saktar ner till gång efter en löptur är mitt pulstall på en minut i allmänhet mellan 25 och 30 bpm. Jag blir allt mer passionerad för medicinska vetenskaper, från kardiologi till neurologi, så jag har väldigt roligt med det!</p>
-                    </div>
-                </div>
-            </section>
-
-        </main>
-
-    </body>
+            </article>
+        </section>
+    </main>
+
+    <script src="../script.js"></script>
+</body>
 </html>
-
-<script src="../script.js"></script>

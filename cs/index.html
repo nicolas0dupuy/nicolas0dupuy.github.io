@@ -1,34 +1,29 @@
----
-permalink: /cs/index.html
----
 <!DOCTYPE html>
 <html lang="cs">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Nicolas Dupuy</title>
-        <link rel="stylesheet" href="../style.css">
-    </head>
-    <body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nicolas Dupuy</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <img src="../profile.webp" alt="Nicolas Dupuy" class="profile-pic">
+        <h1 class="sidebar-name">Nicolas Dupuy</h1>
+        <p class="sidebar-title">Independent Researcher | PhD Computational Physics</p>
+        <ul class="nav-links">
+            <li><a href="#home">Domů</a></li>
+            <li><a href="#work">Jak pracuji</a></li>
+            <li><a href="#news">Zprávy</a></li>
+            <li><a href="../sudoku-3d/index.html">Sudoku 3D</a></li>
+            <li class="nav-contact-item"><a href="mailto:nicolas0dupuy@gmail.com" class="email-link">nicolas0dupuy@gmail.com</a></li>
+        </ul>
+    </nav>
 
-        <nav class="sidebar">
-            <img src="../profile.webp" alt="Nicolas Dupuy" class="profile-pic">
-            <h1 class="sidebar-name">Nicolas Dupuy</h1>
-            <p class="sidebar-title">Nezávislý výzkumník | PhD v oblasti výpočetní fyziky</p>
-            <ul class="nav-links">
-                <li><a href="#home">Domů</a></li>
-                <li><a href="#section1">Filosofie projektu</a></li>
-                <li><a href="#section2">Služby</a></li>
-                <li><a href="#section3">Stručný životopis</a></li>
-                <li><a href="blog.html">Blog & Deník</a></li>
-                <li class="nav-contact-item"><a href="mailto:nicolas0dupuy@gmail.com" class="email-link">nicolas0dupuy@gmail.com</a></li>
-            </ul>
-        </nav>
-
-        <main class="content">
-            <div class="lang-selector-container">
-                <select class="lang-select" onchange="if(this.value) window.location.href=this.value;">
-                    <option value="../index.html">English</option>
+    <main class="content">
+        <div class="lang-selector-container">
+            <select class="lang-select" onchange="if(this.value) window.location.href=this.value;">
+                <option value="../index.html">English</option>
                     <option value="../fr/index.html">Français</option>
                     <option value="../de/index.html">Deutsch</option>
                     <option value="../sv/index.html">Svenska</option>
@@ -38,727 +33,100 @@ permalink: /cs/index.html
                     <option value="../uk/index.html">Українська</option>
                     <option value="" selected>Čeština</option>
                     <option value="../hu/index.html">Magyar</option>
-                </select>
+            </select>
+        </div>
+
+        <aside class="lang-note">
+            Nicolas je nadšený z jazyků a více než 20 let se věnuje jejich studiu. Chce přeložit své stránky do jazyků, které miluje. Hlavně používá lokální modely, aby snížil svůj uhlíkový stopa, důkladně kontroluje, neustále se vzdělává a kdykoli to je možné, najímá odborníky, protože si zaslouží prosperující ekonomiku.
+        </aside>
+
+        <section id="home" class="active-section">
+            <div class="news-carousel-container">
+                <div class="news-carousel-header">
+                    <h3 class="news-carousel-heading">Nejnovější zprávy</h3>
+                    <a href="#news" class="news-carousel-viewall" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">Zobrazit vše →</a>
+                </div>
+                <div class="news-carousel-wrapper">
+                    <button class="carousel-btn prev-btn" onclick="moveCarousel(-1)" aria-label="Prev">&lsaquo;</button>
+                    <div class="news-carousel-track">
+                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                            <div class="news-card-img-container">
+                                <img src="../images/kansallismuseo_travaux.webp" alt="Jak finské národní muzeum dokončuje své rekonstrukce..." class="news-card-img">
+                                <span class="news-card-badge">Stavba</span>
+                            </div>
+                            <div class="news-card-content">
+                                <span class="news-card-date">2026-12-01</span>
+                                <h4 class="news-card-title">Jak finské národní muzeum dokončuje své rekonstrukce...</h4>
+                                <p class="news-card-subtitle">...začínám s prací na svém webu.</p>
+                            </div>
+                        </a>
+                    </div>
+                    <button class="carousel-btn next-btn" onclick="moveCarousel(1)" aria-label="Next">&rsaquo;</button>
+                </div>
+                <div class="carousel-indicators">
+                    <span class="indicator-dot active" onclick="goToCarouselSlide(0)"></span>
+                </div>
             </div>
-            <section id="home">
-                {% if site.data.news and site.data.news.size > 0 %}
-                <div class="news-carousel-container">
-                    <div class="news-carousel-header">
-                        <h3 class="news-carousel-heading">Nejnovější příspěvky a deník</h3>
-                        <a href="blog.html" class="news-carousel-viewall">Zobrazit vše &rarr;</a>
-                    </div>
-                    <div class="news-carousel-wrapper">
-                        <button class="carousel-btn prev-btn" onclick="moveCarousel(-1)" aria-label="Předchozí">&lsaquo;</button>
-                        <div class="news-carousel-track">
-                            {% for item in site.data.news limit:3 %}
-                            <a href="blog.html#{{ item.id }}" class="news-card">
-                                {% if item.image or item.image_thumb %}
-                                <div class="news-card-img-container">
-                                    <img src="../{{ item.image_thumb | default: item.image }}" alt="{{ item.title }}" class="news-card-img">
-                                    {% if item.badge %}
-                                    <span class="news-card-badge">{{ item.badge }}</span>
-                                    {% endif %}
-                                </div>
-                                {% endif %}
-                                <div class="news-card-content">
-                                    <span class="news-card-date">{{ item.date }}</span>
-                                    <h4 class="news-card-title">{{ item.title }}</h4>
-                                    {% if item.subtitle %}
-                                    <p class="news-card-subtitle">{{ item.subtitle }}</p>
-                                    {% endif %}
-                                </div>
-                            </a>
-                            {% endfor %}
-                        </div>
-                        <button class="carousel-btn next-btn" onclick="moveCarousel(1)" aria-label="Další">&rsaquo;</button>
-                    </div>
-                    <div class="carousel-indicators">
-                        {% for item in site.data.news limit:3 %}
-                        <span class="indicator-dot {% if forloop.first %}active{% endif %}" onclick="goToCarouselSlide({{ forloop.index0 }})"></span>
-                        {% endfor %}
-                    </div>
+
+            <div class="intro-cadre">
+                <h2>Vítejte...</h2>
+                <p style="color: #b0b0b0; margin-bottom: 1rem;">...na mém webu ve výstavbě — prezentace mé práce jako nezávislého inženýra a výzkumníka, a také mé osobní projekty.</p>
+                <p>Děkuji za návštěvu. Zde najdete:</p>
+                <ul style="margin-top: 0.4rem; margin-bottom: 1rem; padding-left: 1.4rem;">
+                    <li>mé služby v oblasti datové vědy, vědeckého výzkumu a výuky/prezentací (brzy);</li>
+                    <li>můj profesionální a lehce osobní portrét (brzy);</li>
+                    <li>můj přehled zpráv a projektů.</li>
+                </ul>
+                <p>Tento web je postaven paralelně pomocí Antigravity, hlavně s modelem Gemini 4 Hydrogen, a také s lokálními modely, jejichž autory chci respektovat, protože to je pro něctivo. Používám TranslateGemma a Gemma 3 (Google), Lapa (lapa-llm, pro ukrajinu) a EuroLLM (EuroLLM consortium) pro naše evropské testy.</p>
+                <p>Snažím se o ekologicky odpovědný přístup tím, že přijímám určitou míru nedokonalosti v práci, omezuji kosmetické úpravy, abych se vyhnul zbytečné spotřebě tokenů, vybírám lehké modely a přesto se snažím občas psát kód (Naučil jsem se programovat v JavaScriptu a mám i nějaké vzpomínky na PHP!). Děkuji za trpělivost — doufám, že vám návštěva bude příjemná a že najdete, co hledáte.</p>
+                <p style="margin-bottom: 0;"><strong>Užijte si návštěvu! Kontakt: nicolas0dupuy@gmail.com</strong></p>
+            </div>
+
+            <h3 style="margin-top: 2rem;">Osobní projekty</h3>
+            <a href="../sudoku-3d/index.html" class="project-card-simple">
+                <div>
+                    <strong>Sudoku 3D</strong>
+                    <div style="font-size: 0.9rem; color: #b0b0b0;">První projekt brzy v této podřízené složce.</div>
                 </div>
-                {% endif %}
+                <span>&rarr;</span>
+            </a>
+        </section>
 
-                <div class="translation-notice">
-                    Tyto stránky v češtině jsou automatickým překladem z angličtiny. Jsem nadšenec do jazyků, a zejména do slovanských. V letech 2005 až 2007 jsem studoval ruštinu na univerzitě (v čemž pokračuji sám) a poté jsem se sám učil česky. Před několika měsíci jsem také začal s ukrajinštinou. Má úroveň byla dostatečná pro přátelskou konverzaci před několika lety, kdy jsem často navštěvoval Prahu, ale zdaleka nestačí na překlad mé anglické verze webu. Spoléhám se tedy na strojový překlad svých stránek, ale plánuji nechat tuto práci v budoucnu zkontrolovat. Moc rád bych spolupracoval s odborníky z České republiky a vaše zpětná vazba pro mě bude velmi cenná, ať už ohledně mých služeb, nebo z lingvistického hlediska.
+        <section id="work">
+            <div class="intro-cadre">
+                <h2>Jak pracuji</h2>
+                <p>Zvažujete spolupráci? Děkuji za důvěru! Zde jsou základní pilíře mé práce v několika řádcích.</p>
+                <ol style="padding-left: 1.4rem; line-height: 1.65; margin-bottom: 1rem;">
+                    <li style="margin-bottom: 0.55rem;">Pomáhám vám s úkoly ve spolupráci s vašimi týmy, autonomně a asynchronně.</li>
+                    <li style="margin-bottom: 0.55rem;">Preferuji pomalý a pečlivý postup a ceny stanovujeme podle hodnoty, nikoli za den. To mi umožňuje organizovat svůj čas a pracovat pohodlně, bez dalších nákladů.</li>
+                    <li style="margin-bottom: 0.55rem;">Rád se ujímám široké škály úkolů, od nejjednodušších po nejkomplexnější, bez ohledu na obor.</li>
+                    <li style="margin-bottom: 0.55rem;">Pracuji bez ega, protože si vážím učení od každého a ráda objevuji nové oblasti.</li>
+                    <li style="margin-bottom: 0.55rem;">Pracuji především na dálku, přičemž dbám na své kolegy a předávám svou práci jasně a pedagogicky.</li>
+                    <li style="margin-bottom: 0.55rem;">Používám AI nástroje s důrazem na bezpečnost a ekologickou odpovědnost. Jak je obvyklé, důkladně ověřuji každý výstup, a to i více než svou vlastní práci, a nikdy neposílám (přímo nebo nepřímo) žádná vaše data do modelů, které jsou izolované na mém lokálním stroji.</li>
+                    <li style="margin-bottom: 0.55rem;">Pracujeme s plnou transparentností, informujeme se o případných problémech nebo neočekávaných událostech.</li>
+                    <li>Minimalizujeme administrativní zátěž tím, že pracujeme přes společnost (portage salarial / EoR), a schůzky jsou pouze nutné.</li>
+                </ol>
+                <p style="margin-bottom: 0;"><strong>Můj hlavní sortiment najdete v sekci 'Služby' (brzy), i když jsem již připraven pomoci!</strong></p>
+            </div>
+        </section>
+
+        <section id="news">
+            <h2>Zprávy</h2>
+            <article class="news-article-card">
+                <div class="news-article-header">
+                    <span class="news-card-date">2026-12-01</span>
+                    <h3 style="margin: 0.4rem 0 0 0;">Jak finské národní muzeum dokončuje své rekonstrukce...</h3>
+                    <p class="news-article-subtitle">...začínám s prací na svém webu.</p>
                 </div>
-                <div class="intro-cadre">
-                    <p><strong>Vítejte!</strong></p>
-                    <p>Jsem Nicolas, <strong>nezávislý výzkumník</strong> stojící za těmito digitálními službami v oblasti VaV. Jsem <strong>doktor fyziky (PhD)</strong> a <strong>lektor datové vědy (data science)</strong>, a více se dozvíte v mém životopise.</p>
-                    <p>Nabízím <strong>pomoc při výzkumu a datové služby</strong>, od juniorských úkolů až po expertní projekty. Vzhledem k mé neuroatypicitě jsem musel přemýšlet o <strong>udržitelném uspořádání práce</strong>, protože chci dělat výzkum stejným způsobem, jako pekař rád peče chleba nebo koláče. Jelikož by bylo příliš riskantní zaměstnat mě jako výzkumníka na plný úvazek od 9 do 17 hodin, rozhodl jsem se vyzkoušet tento rámec, kde prodávám <strong>kusy výzkumu stejně, jako by pekař prodával koláč</strong>, a kde <strong>platíte až po dokončení práce</strong>.</p>
-                    <p>Bylo potřeba vyřešit ještě jeden detail: <strong>kolísání soustředění</strong>. V autistickém spektru je běžné mít vysokou a nízkou hladinu energie, protože okolní prostředí nás vyčerpává způsobem, který ostatní nevidí. Mým řešením je <strong>rozšířit škálu nabízených úkolů</strong>. Když zůstaneme u analogie: pekař může mít speciální dort, kterým se proslavil po letech praxe, ale nemůže ho péct vždy, protože vyžaduje speciální ingredience, které nejsou vždy k dispozici – ale chleba upeče vždycky, že? Stejně tak nemám vždy soustředění na výzkum (ale věřte mi, že někdy ano – jsem bývalý soutěžní šachista, který hrál partie až 10 hodin v kuse!), ale vždy mám dost energie na úkoly z datové vědy, které jsem zvyklý vyučovat.</p>
-                    <p>Tato činnost je tedy na svém začátku a já jsem nadšený, že mohu začít! Vím, že je to pravděpodobně jiné než způsob, jakým obvykle pracujete, a mým prvním úkolem bude vás všechny přesvědčit. Těm prvním z vás, kteří mi projeví důvěru, <strong>navrhuji udělat si čas na vyladění naší spolupráce</strong> postupnými baby steps a sledovat, jak můžete z mé pomoci vytěžit maximum. Bude to náš <strong>beta test</strong>, a pokud uspěje, získáte <strong>dalšího spokojeného výzkumníka na vyžádání</strong>!</p>
+                <img src="../images/kansallismuseo_travaux.webp" alt="Jak finské národní muzeum dokončuje své rekonstrukce..." class="news-article-img">
+                <p class="news-article-caption">Finské národní muzeum (Kansallismuseo), Helsinky. Foto: Mikkoau (Wikimedia Commons, CC BY-SA 4.0).</p>
+                <div class="news-article-body">
+                    <p style="margin: 0;">Vybral jsem fotografii finského národního muzea v Helsinkách, protože jsem na jeho znovuotevření čekal několik let, a jak píšu tyto řádky, zbývá jen několik měsíců. Pro svůj web bude práce trvalá a zůstanu otevřen, budu se neustále vyvíjet a rekonstruovat. Přesto chci, abyste mě přivítali s nadšením a doufám, že se vám zde bude líbit!</p>
                 </div>
-            </section>
-            <section id="section1">
-                <div class="translation-notice">
-                    Tyto stránky v češtině jsou automatickým překladem z angličtiny. Jsem nadšenec do jazyků, a zejména do slovanských. V letech 2005 až 2007 jsem studoval ruštinu na univerzitě (v čemž pokračuji sám) a poté jsem se sám učil česky. Před několika měsíci jsem také začal s ukrajinštinou. Má úroveň byla dostatečná pro přátelskou konverzaci před několika lety, kdy jsem často navštěvoval Prahu, ale zdaleka nestačí na překlad mé anglické verze webu. Spoléhám se tedy na strojový překlad svých stránek, ale plánuji nechat tuto práci v budoucnu zkontrolovat. Moc rád bych spolupracoval s odborníky z České republiky a vaše zpětná vazba pro mě bude velmi cenná, ať už ohledně mých služeb, nebo z lingvistického hlediska.
-                </div>
-                <h2>Filosofie projektu</h2>
-
-                <!-- Unified Introduction Context Block -->
-                <div class="philosophy-intro-text">
-                    <p><strong>Jsem Nicolas, nezávislý výzkumník vedený touto podpůrnou službou pro výzkum a datovou vědu (Data Science).</strong></p>
-                    <p>Nabízím modulární nabídku služeb, od vědeckého výzkumu po datovou vědu, a poskytuji externí podporu pro úkoly, které váš tým potřebuje odlehčit. Projekty jsou rozděleny do (mikro-)milestonů, aby byla zajištěna pravidelnost jejich postupu.</p>
-                    <p>Tento systém jsem vybudoval kolem systému tiketu inspirovaného softwarovým inženýrstvím, přizpůsobeného mým proměnlivým kapacitním limitům jako výzkumníka s autismem. Platba probíhá striktně za výsledky po schválení milníků prostřednictvím Employer of Record (portage salarial), díky čemuž je celá spolupráce připravena k okamžitému použití („plug-and-play“).</p>
-                    <p><strong>Více informací:</strong></p>
-                </div>
-                <div class="tabs-container">
-                    <!-- Barre de navigation à 3 onglets -->
-                    <div class="tab-buttons grid-three">
-                        <button class="tab-btn active" data-target="phil-what">Co dělám...</button>
-                        <button class="tab-btn" data-target="phil-why">Proč</button>
-                        <button class="tab-btn" data-target="phil-autism">Profil na spektru autismu</button>
-                    </div>
-
-                    <!-- Contenu des onglets -->
-                    <div class="tab-content">
-
-                        <!-- Onglet 1 : What I do -->
-                        <div id="phil-what" class="tab-panel active">
-
-                            <h4 style="margin-top: 1.5rem; color: #ffffff;">Co dělám v několika řádcích:</h4>
-                            <ul style="padding-left: 1.2rem; color: #e0e0e0;">
-                                <li style="margin-bottom: 0.8rem;"><strong>Likvidace nahromaděných projektů a inženýrského dluhu:</strong> Přebírám odpovědnost za vaše nahromaděné pracovní vytížení v oblasti výzkumu a datové vědy. To zahrnuje zkoumání odložených sekundárních hypotéz nebo rozšíření kapacit vašeho týmu pro naléhavé výpočetní práce. Působím jako výzkumník bez vazby na konkrétní obor.</li>
-                                <li style="margin-bottom: 0.8rem;"><strong>Milníky založené na hodnotě:</strong> Společně rozbijeme technickou mapu na projektové tikety a každému milníku přiřadíme pevnou cenu a orientační časový rámec. Od té chvíle řídím svůj harmonogram zcela autonomně. Udržujeme se navzájem v obraze pomocí asynchronních aktualizací, což eliminuje režijní náklady na formální schůzky.</li>
-                                <li style="margin-bottom: 0rem;"><strong>Adaptivní provádění:</strong> Zpracovávám pracovní postupy od základního průzkumu dat až po specializované numerické simulace nebo teoretický výzkum. Můj pracovní postup se přizpůsobuje mé kognitivní dostupnosti, přičemž vrchol soustředění směřuji na složité matematické výzkumy a lineární zpracování dat využívám k udržení stabilního operačního tempa.</li>
-                            </ul>
-                        </div>
-
-                        <!-- Onglet 2 : Why -->
-                        <div id="phil-why" class="tab-panel">
-                            <ul style="padding-left: 1.2rem; color: #e0e0e0;">
-                                <li style="margin-bottom: 0.8rem;"><p><strong>Výzkum jako vášeň:</strong> Před lety jsem nevěřil, že bych se mohl stát výzkumníkem, i přes dobré akademické výsledky. Zůstal jsem na univerzitě, protože jsem miloval učení, a nakonec jsem dostal příležitost obhájit doktorát. Podpora technických týmu je můj způsob, jak spolupracovat se skvělými výzkumníky na vzrušujících projektech, což mi umožňuje pokračovat v učení, přispívat k jejich pokroku a překračovat rámec mé doktorské práce.</p></li>
-                                <li style="margin-bottom: 0.8rem;"><p><strong>Využití mého studijního impulsu:</strong> Jsem akademický knihomol. Většinou jsem se takto učil: pracoval jsem jako soukromý doučovatel a pak kupoval hory učebnic a vědeckých knih. Nikdy jsem nepřestal. Dnes, s digitálními médii od historických institucí jako Collège de France nebo Stanford, je můj seznam četby delší než seznam vánočních přání dítěte (jak mu říkám). Intenzivní zaměření spojené s autismem není mýtus. Když pro něco vzplanu, nedělám věci napůl. To mi dává impuls vykonávat kvalitní a soustředěnou práci po dlouhou dobu.</p></li>
-                                <li style="margin-bottom: 0.8rem;"><p><strong>Interdisciplinární dynamika:</strong> Na rozdíl od tradičních výzkumných dráh vyžadujících extrémní specializaci v jediné oblasti vzkvétám při zkoumání více sfér. Zatímco na stálé akademické pozici by to bylo omezením, moje nezávislá struktura mění tuto potřebu rozmanitosti ve výhodu. Umožňuje mi to aplikovat mé matematické dovednosti agnosticky napříč různými sektory a přenášet analytické nástroje mezi financemi, medicínou, teoretickou fyzikou a aplikovanými datovými kanály.</p></li>
-                            </ul>
-                        </div>
-
-                        <!-- Onglet 3 : Autism Notes -->
-                        <div id="phil-autism" class="tab-panel">
-                            <p><em>«Poruchy autistického spektra (PAS) představují rozmanitou skupinu stavů. Jsou charakterizovány určitým stupněm obtíží v sociální interakci a komunikaci. Mezi další charakteristiky patří netypické vzorce aktivit a chování, jako jsou obtíže při přechodu od jedné činnosti ke druhé, zaměření na detaily a neobvyklé reakce na smyslové podněty,»</em> — podle WHO, která odhaduje prevalenci na přibližně 1 ze 127 osob v celosvětové populaci.</p>
-                            <p>A co akademické prostředí? Ačkoli neexistují přímé celosvětové statistiky o prevalenci v akademickém prostředí, Simon Baron-Cohen publikoval v roce 2001 studii měřící průměrný koeficient autistického spektra (AQ) u různých skupin populace. Na stupnici od 0 do 50, kde průměr pro běžnou populaci činí 16,4 (± 6,4) a pro klinicky diagnostikovanou autistickou populaci 35,8 (± 6,5), dosáhli studenti matematiky 21,5 (± 6,5), což je jen o málo méně než 16 vítězů olympiád ve Velké Británii (24,5 ± 5,7).</p>
-                            <p>Pokud jde o autismus v práci, data specializovaných organizací jako National Autistic Society a Britský národní statistický úřad (ONS) ukazují, že autismus vykazuje nejnižší míru zaměstnanosti ze všech kategorií zdravotního postižení — pouze přibližně 21,7 % autistických dospělých má oficiální práci (údaje z roku 2020), což je těsně pod dospělými s těžkými poruchami učení.</p>
-                            <p>Přesto spektrum autismu pokrývá širokou škálu situací a intelektuálních úrovní. Dr. Niall Kenny shromáždil cenná svědectví akademiků z irského vysokoškolského vzdělávání (<em>«Tell me what my job is»: A Qualitative Exploration of the Experiences of Autistic Academic Staff working in Higher Education in Ireland</em>) a ja mohu přidat své vlastní. Pokud si je přečtete, zde je několik zdůrazněných témat:</p>
-
-                            <ol style="padding-left: 1.2rem; color: #e0e0e0; margin-top: 1rem;">
-                                <li style="margin-bottom: 0.8rem;"><strong>Získání diagnózy snese obrovskou zátěž:</strong> Pro mě to bylo opravdu podobné, jako kdybych byl králíkem, který se náhodou dostal do kočičí rodiny, kterému nakonec řeknou, že ačkoli je miluji, drobné úpravy, jako zdržet se lovu ptáků nebo nočního toulání, udělají můj život mnhem lepším.</li>
-                                <li style="margin-bottom: 0.8rem;"><strong>Vnímání času se kardinálně liší</strong> u neurodivergentních a neurotypických lidí, a dokonce i u dvou autistických jednotlivců. Ve studii jeden účastník popisuje schopnost soustředit se na jediný úkol po celé hodiny, aniž by vnímal ubíhající čas, zatímco druhý potřebuje přestávky častěji než jeho kolegové. Já jsem přesně uprostřed: v 17 letech jsem miloval šachové turnaje, kde celodenní partie začínající v 9 ráno mohly trvat až 8 hodin. Zkuste složit jednu z nejnáročnějších přijímacích zkoušek na École Normale Supérieure (ENS); protože jsem nešel tradiční cestou, měl jsem hrozné výsledky, ale výzvu jsem si velmi užil. Přesto, i u úkolu, ve kterém vynikám, pokud je má mysl zastřena toxickými myšlenkami, se mé vnímání času zcela převrátí.</li>
-                                <li style="margin-bottom: 0.8rem;"><strong>Rutiny a organizace:</strong> Všichni máme své rutiny a organizace může být chaotická. Pro mě je multitasking jako pokus žonglovat s několika kužely najednou a mít i jen dva termíny, i velmi vzdálené, mě může zcela zablokovat.</li>
-                                <li style="margin-bottom: 0.8rem;"><strong>Maskování (masking):</strong> Zpět k roli králíka v kočičí rodině, která vás přijala. Milujete je, chcete s nimi trávit čas a dělat věci společně, ale mají instinkty, které vy nemáte. Zkoušíte tedy dělat to samé prostřednictvím podvědomého kopírovacího mechanismu, ale vaše mysl křičí bolestí. To bývá hlavní příčinou vyčerpání vedoucího k vyhoření.</li>
-                                <li style="margin-bottom: 0.8rem;"><strong>Senzorické přetížení:</strong> Přidávám ho jako kritickou příčinu vyčerpání a vyhoření. Při únavě na rušných veřejných místech opakovaná hlášení během čekání na vlak, výfukové plyny nebo pípání skeneru u pokladny v supermarketu nutí náš mozek pracovat nepřetržitě, jako bychom aktivně zpracovávali data.</li>
-                                <li style="margin-bottom: 0rem;"><strong>Více odměn za naše obtíže:</strong> Být autistickým člověkem samozřejmě komplikuje život, ale nechtěl bych být jiný. Účastníci studie chválí své hyperfokusování a touhu ponořit se hlouběji do svých koníčků. Ani já bych nikdy nechěl ztratit radost z učení se logických věcí s takovou intenzitou.</li>
-                            </ol>
-                        </div>
-
-                    </div>
-                </div>
-            </section>
-            <section id="section2">
-                <div class="translation-notice">
-                    Tyto stránky v češtině jsou automatickým překladem z angličtiny. Jsem nadšenec do jazyků, a zejména do slovanských. V letech 2005 až 2007 jsem studoval ruštinu na univerzitě (v čemž pokračuji sám) a poté jsem se sám učil česky. Před několika měsíci jsem také začal s ukrajinštinou. Má úroveň byla dostatečná pro přátelskou konverzaci před několika lety, kdy jsem často navštěvoval Prahu, ale zdaleka nestačí na překlad mé anglické verze webu. Spoléhám se tedy na strojový překlad svých stránek, ale plánuji nechat tuto práci v budoucnu zkontrolovat. Moc rád bych spolupracoval s odborníky z České republiky a vaše zpětná vazba pro mě bude velmi cenná, ať už ohledně mých služeb, nebo z lingvistického hlediska.
-                </div>
-                <!-- Services Section Header & Introduction (Ultra-Clean & Pure HTML) -->
-                <div class="services-container">
-                    <div class="services-header">
-                        <h2>Služby</h2>
-                        <span class="status-badge">
-                            🌱 <strong>Počáteční fáze:</strong> vaše zpětná vazba je důležitá pro lepší přizpůsobení vašim potřebám
-                        </span>
-                    </div>
-
-                    <div class="services-intro-text">
-                        <p>
-                            Zde najdete seznam mých služeb, který mohu postupně rozšiřovat, jakmile se začnu učit něco nového. Jsou určeny především k tomu, aby vám poskytly dovednosti, které jsem rozvíjel průběžným studiem po mnoho let napříč několika akademickými obory.
-                        </p>
-                        <p>
-                            V současnosti je mou prioritou optimalizovat svůj pracovní rámec kolem profesní pohody a průběžného vzdělávání s přísným omezením přinášet mým klientům čistou pozitivní hodnotu – tak, aby práce se mnou byla vždy jasným přínosem.
-                        </p>
-                        <p>
-                            Mým cílem je umožnit, aby tato činnost poskytovala příjem, který se během mého prvního roku provozu postupně vyrovná úrovni mých přednášek, a zároveň mi ponechala prostor pro četbu a výzkum. Ve druhé fázi si společně s partnery udělám čas na prozkoumání toho, jak optimalizovat efektivitu a přejít k vyšším příjmům.
-                        </p>
-                        <p class="framework-note">
-                            Pro zajištění předvídatelné, vysoce profesionální a bezstresové spolupráce pro nás oba uplatňuji u většiny těchto modulů jednotnou strukturu:
-                        </p>
-                    </div>
-
-                    <div class="services-grid">
-                        <div class="feature-card">
-                            <h3>💼 Administrativní jednoduchost</h3>
-                            <p>Využití Employer of Record (EOR) nebo francouzského systému portage salarial pro vyřízení všech smluv, faktur a dodržování předpisů.</p>
-                        </div>
-                        <div class="feature-card">
-                            <h3>✅ Bezrizikové milníky</h3>
-                            <p>Platba probíhá striktně <strong>po schválení milníku</strong>, inspirováno fungováním tiketů a backlogů v moderních IT společnostech.</p>
-                        </div>
-                        <div class="feature-card">
-                            <h3>📥 Odlehčení backlogu</h3>
-                            <p>Speciálně navrženo pro převzetí nahromaděných úkolů v oblasti zpracování dat a sekundárních hypotéz, čímž uvolníte svůj hlavní tým pro úkoly, na které nemá čas.</p>
-                        </div>
-                        <div class="feature-card">
-                            <h3>🧩 Přizpůsobené kognitivní tempo</h3>
-                            <p>Široké spektrum složitosti, od úkolů základní úrovně až po hluboký výzkum. To mi jako výzkumníkovi s autismem umožňuje řídit svůj čas a kognitivní zátěž v závislosti na aktuální schopnosti soustředění.</p>
-                        </div>
-                        <div class="feature-card">
-                            <h3>🎯 Organizace po (mikro-)milestonech</h3>
-                            <p>Pro zajištění plynulého postupu rozdělte svůj projekt na malé milestony a vytvořte tak ukládací body pro jeho vývoj.</p>
-                        </div>
-                    </div>
-
-                    <div class="services-footer">
-                        <p>Máte individuální požadavky nad rámec tohoto standardního katalogu?</p>
-                        <a href="mailto:nicolas0dupuy@gmail.com" class="contact-button">✉️ Kontakt: nicolas0dupuy@gmail.com</a>
-                    </div>
-                </div>
-
-                <div id="hashtag-menu" class="hashtag-menu-container"></div>
-
-                <!-- ==================== SERVICE 1 ==================== -->
-                <div class="service-card" data-tags="ComputationalPhysics,AppliedMathematics">
-                    <h3 class="service-title">Výpočetní fyzika & Numerické modelování</h3>
-
-                    <input type="checkbox" id="toggle-service-1" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Technická a teoretická podpora výzkumu, realizace kódu, simulací fyzikálních systémů a matematického modelování. Dodáváno převážně vzdáleně, s možností osobní účasti.</p>
-                            <p>Projekty jsou strukturovány do nezávislých milníků s jasnými definicemi a koncovými body, což zaručuje, že každý výsledek lze snadno sledovat a integrovat kterýmkoli členem týmu.</p>
-                            <p>Milníky mohou představovat teoretický výzkum nebo realizaci algoritmu a tvoří základ pro položky placené po dokončení, což chrání váš rozpočet. Cena se sjednává pro každý milník a nemění se, pokud budu potřebovat dodatečný čas, což vám zajišťuje stabilitu a předvídatelnost, zatímco mně to dává snížení tlaku a příležitost ke kvalitnímu učení.</p>
-                            <p>Tato struktura je navržena tak, aby pomohla týmům nebo výzkumníkům dokončit odložené vedlejší projekty a vyhodnotit alternativní hypotézy, zatímco se vaše hlavní týmy soustředí na své prvořadé projekty.</p>
-                            <p>Dlouhodobé partnerství lze předvídat pro upevnění výhod mé křivky učení, protože aktivně studuji numerické metody na počáteční výzkumné úrovni.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Osobní poznámka</h4>
-                            <p>Výpočetní fyziku jsem objevil během magisterské stáže před doktorskou дисертаcí. V té době jsem aplikoval několik metod kvantové chemie (které nabízím v rámci služby «Kvantová chemie & Modelování materiálů») a matematik ve mně už tehdy chtěl pochopit jejich základy. Nabízím tuto službu, protože mé průběžné studium v této oblasti v kombinaci s mými zkušenostmi může najít praktické uplatnění jak v průmyslu, tak v akademickém prostředí, kde často chybí praktická podpora. Pro informaci, některé publikace, ke kterým se ve své praxi obracím: Quarteroni et al. *Numerical Mathematics*, Grégoire Allaire *Analyse numérique et optimisation* (Éditions de l'École Polytechnique), knihy a přednášky Mallata o wavelet ech a Pohjolainen *Mathematical Modeling*.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-1" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('ComputationalPhysics')">#ComputationalPhysics</span>
-                    <span class="tag" onclick="filterByTag('AppliedMathematics')">#AppliedMathematics</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 2 ==================== -->
-                <div class="service-card" data-tags="ComputationalPhysics">
-                    <h3 class="service-title">Kvantová chemie & Modelování materiálů</h3>
-
-                    <input type="checkbox" id="toggle-service-2" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Molekulární modelování, výpočty elektronové nebo geometrické struktury a kvantové simulace pro základní a excitované stavy, včetně pracovních postupů DFT a Quantum Monte Carlo. Dodáváno převážně vzdáleně, s možností osobní účasti.</p>
-                            <p>Projekty jsou strukturovány do nezávislých milníků s jasnými definicemi a koncovými body, což zaručuje, že každý výsledek lze snadno sledovat a integrovat kterýmkoli členem týmu.</p>
-                            <p>Milníky mohou představovat jednoduše optimalizaci elektronové struktury DFT (u šarže zkoumaných molekul) nebo teoretické studium alternativních metod a tvoří základ pro položky placené po dokončení, což chrání váš rozpočet. Cena se sjednává pro každý milník a nemění se, pokud budu potřebovat dodatečný čas, což vám zajišťuje stabilitu a předvídatelnost, zatímco mně to dává snížení tlaku a příležitost ke kvalitnímu učení.</p>
-                            <p>Tato struktura je navržena tak, aby pomohla týmům nebo výzkumníkům dokončit odložené vedlejší projekty a vyhodnotit alternativní hypotézy, zatímco se vaše hlavní týmy soustředí na své prvořadé projekty.</p>
-                            <p>Dlouhodobé partnerství lze předvídat pro upevnění výhod mé křivky učení, protože aktivně přizpůsobuji své stávající výpočetní postupy vašim konkrétním výzkumným úkolům.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Osobní poznámka</h4>
-                            <p>Obhájil jsem doktorát (2012–2016) z výpočetní fyziky se zaměřením na optimalizaci kvantového Monte Carla pro molekuly podobné grafenu, elektronové struktury základního stavu, singletní/tripletní excitované stavy a geometrii silně korelovaných systémů. Ačkoli jsem dosud nezavedl kanály molekulární dynamiky ani neintegroval strojové učení do tradičních fyzikálních postupů, s obrovským zájmem jsem připraven se tyto metody učit, zavádět a přizpůsobovat pro vaše projekty. Kromě vášně pro fyziku se u mě brzy rozvinul také zájem o kvantové počítače. Absolvoval jsem certifikační programy 'Quantum Computing Fundamentals' a 'Quantum Computing Realities' na MITxPRO a velmi toužím přispět k rozvoji této oblasti.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-2" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('ComputationalPhysics')">#ComputationalPhysics</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 3 ==================== -->
-                <div class="service-card" data-tags="QuantitativeFinance,AppliedMathematics">
-                    <h3 class="service-title">Numerické metody v kvantitativních financích</h3>
-
-                    <input type="checkbox" id="toggle-service-3" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Zavádění a validace numerických modelů, stochastických simulací a matematických struktur pro kvantitativní finance. Dodáváno převážně vzdáleně, s možností osobní účasti.</p>
-                            <p>Projekty jsou strukturovány do nezávislých milníků s jasnými definicemi a koncovými body, což zaručuje, že každý výsledek lze snadno sledovat a integrovat kterýmkoli členem týmu.</p>
-                            <p>Milník může představovat hodnocení Value-at-Risk (VaR), přípravu, inženýrství nebo analýzu balíčku dat nebo zkoumaný teoretický model a tvoří základ pro položky placené po dokončení, což chrání váš rozpočet. Cena se sjednává pro každý milník a nemění se, pokud budu potřebovat dodatečný čas, což vám zajišťuje stabilitu a předvídatelnost, zatímco mně to dává snížení tlaku a příležitost ke kvalitnímu učení.</p>
-                            <p>Tato struktura je navržena tak, aby pomohla týmům nebo výzkumníkům dokončit odložené vedlejší projekty a vyhodnotit alternativní hypotézy, zatímco se vaše hlavní týmy soustředí na své prvořadé projekty.</p>
-                            <p>Dlouhodobé partnerství lze předvídat pro upevnění výhod mé křivky učení, protože se aktivně specializuji na metody kvantitativních financí, přičemž stavím na svých zkušenostech z vědeckého výzkumu.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Osobní poznámka</h4>
-                            <p>V minulém roce jsem se začal aktivně specializovat na metody kvantitativních financí, přičemž čerpám ze sedmiletých zkušeností s výukou Data Science na Paris School of Business v těsném kontaktu s finančními odborníky. Mým dalším osobním krokem je spolupráce s aktivními výzkumníky a praktiky pro učení se v praxi. Partnerství vám umožňuje vyškolit dlouhodobého spolupracovníka, který bude hluboce rozumět vašemu prostředí. Vzhledem k nedostatku spolehlivých kvantitativních talentů na dnešním trhu vám toto partnerství umožňuje obejít obtížné hledání vzácných profilů absolventů a získat výzkumníka na úrovni PhD s prokázanou analytickou zralostí. Rád přijímám úkoly základní úrovně při studiu základů a jako zkušený lektor mohu také přispět k výuce vašich stážistů pomocí svých čerstvě nabytých znalostí. Pozicionováním na rozhraní mezi výzkumníky a praktiky se neváhejte ozvat, pokud potřebujete spojovací článek. Mé evropské příspěvky soustředím na Francii, mou vlast, a také na země Skandinávie a Pobaltí, které patří mezi mé nejoblíbenější regiony.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-3" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('QuantitativeFinance')">#QuantitativeFinance</span>
-                    <span class="tag" onclick="filterByTag('AppliedMathematics')">#AppliedMathematics</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 4 ==================== -->
-                <div class="service-card" data-tags="AppliedMathematics">
-                    <h3 class="service-title">Konvexní optimalizace & Matematické programování</h3>
-
-                    <input type="checkbox" id="toggle-service-4" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Formulování a řešení optimalizačních úloh (jako LP, QP, SOCP, SDP) při fyzikálních nebo operačních omezeních. Dodáváno převážně vzdáleně, s možností osobní účasti.</p>
-                            <p>Projekty jsou strukturovány do nezávislých milníků s jasnými definicemi a koncovými body, což zaručuje, že každý výsledek lze snadno sledovat a integrovat kterýmkoli členem týmu.</p>
-                            <p>Milníky mohou představovat převod fyzikálních nebo operačních omezení do modelu konvexního programování nebo srovnávací testy porovnávající různé solvery na datovém souboru a tvoří základ pro položky placené po dokončení, což chrání váš rozpočet. Cena se sjednává pro každý milník a nemění se, pokud budu potřebovat dodatečný čas, což vám zajišťuje stabilitu a předvídatelnost, zatímco mně to dává snížení tlaku a příležitost ke kvalitnímu učení.</p>
-                            <p>Tato struktura je navržena tak, aby pomohla týmům nebo výzkumníkům dokončit odložené vedlejší projekty a vyhodnotit alternativní hypotézy, zatímco se vaše hlavní týmy soustředí na své prvořadé projekty.</p>
-                            <p>Dlouhodobé partnerství lze předvídat pro upevnění výhod mé křivky učení, protože neustále zdokonaluji své praktické dovednosti pomocí rámců Stephena Boyda.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Osobní poznámka</h4>
-                            <p>Konvexní optimalizaci jsem začal studovat teprve nedávno jako rozšíření svého zájmu o numerické metody. Jako výchozí bod využívám veřejné přednášky a učebnici Stephena Boyda spolu s algoritmickými poznámkami Yana Zhenga a klasickým dílem Ben-Tala a Nemirovského *Lectures on Modern Convex Optimization*. Ranné partnerství vám zajistí úzce zaměřeného odborníka na optimalizaci pro modelování vašich operačních a fyzikálních úzkých míst. Pokud potřebujete znalosti, které dosud nemám, neváhejte mi to sdělit, abych si mohl stanovit cíle v oblasti získávání dovedností a podpořil vás při plnění úkolů, kde vám chybí kvalifikovaní pracovníci.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-4" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('AppliedMathematics')">#AppliedMathematics</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 5 ==================== -->
-                <div class="service-card" data-tags="ComputerVision,MachineLearning">
-                    <h3 class="service-title">Výzkum v oblasti počítačového vidění</h3>
-
-                    <input type="checkbox" id="toggle-service-5" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Technická a teoretická podpora vývoje algoritmů počítačového vidění, matematických základů a numerických realizací, zahrnující klasické geometrické přístupy, architektury strojového učení a generativní modely. Dodáváno převážně vzdáleně, s možností osobní účasti.</p>
-                            <p>Projekty jsou strukturovány do nezávislých milníků s jasnými definicemi a koncovými body, což zaručuje, že každý výsledek lze snadno sledovat a integrovat kterýmkoli členem týmu.</p>
-                            <p>Milníky se mohou pohybovat od jednoduchého úkolu zpracování obrazu nebo algoritmické realizace výzkumné práce až po matematický audit teoretické základny a tvoří základ pro položky placené po dokončení, což chrání váš rozpočet. Cena se sjednává pro každý milník a nemění se, pokud budu potřebovat dodatečný čas, což vám zajišťuje stabilitu a předvídatelnost, zatímco mně to dává snížení tlaku a příležitost ke kvalitnímu učení.</p>
-                            <p>Tato struktura je navržena tak, aby pomohla týmům nebo výzkumníkům dokončit odložené vedlejší projekty a vyhodnotit alternativní hypotézy, zatímco se vaše hlavní týmy soustředí na své prvořadé projekty.</p>
-                            <p>Dlouhodobé partnerství lze předvídat pro upevnění výhod mé křivky učení, protože rychle přizpůsobuji své matematické dovednosti vašim konkrétním úkolům v oblasti vidění.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Osobní poznámka</h4>
-                            <p>Počítačové vidění jsem objevil po rozmachu hlubokého učení a matematický základ, který za ním stojí, mě rychle fascinoval. Sledoval jsem online první ročník magisterského programu počítačového vidění na HSE (přerušený začátkem války na Ukrajině) a v roce 2021 jsem absolvoval kurz generativních modelů CS236 na Stanfordu. Jsem stejně fascinován klasickými metodami využívajícími základní matematiku jako metodami založenými na strojovém učení. Ve své praxi používám jako literaturu učebnice Szeliskiho *Computer Vision: Algorithms and Applications* a Gonzaleze a Woodse *Digital Image Processing*. Můj akademický základ navíc zahrnuje různé úrovně diferenciální geometrie — včetně riemannovské, symplektické geometrie a Lieových skupin —, což poskytuje solidní geometrickou perspektivu při práci s vícerozměrnými vizuálními daty nebo invariantními architekturami.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-5" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('ComputerVision')">#ComputerVision</span>
-                    <span class="tag" onclick="filterByTag('MachineLearning')">#MachineLearning</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 6 ==================== -->
-                <div class="service-card" data-tags="ComputerVision,DataEngineering">
-                    <h3 class="service-title">Aplikace počítačového vidění</h3>
-
-                    <input type="checkbox" id="toggle-service-6" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Praktické zavádění procesů počítačového vidění pro průmyslovou automatizaci, kontrolu kvality a předzpracování dat s využitím klasického zpracování obrazu a modelů strojového učení. Dodáváno převážně vzdáleně, s možností osobní účasti.</p>
-                            <p>Projekty jsou strukturovány do nezávislých milníků s jasnými definicemi a koncovými body, což zaručuje, že každý výsledek lze snadno sledovat a integrovat kterýmkoli členem týmu.</p>
-                            <p>Milníky se mohou pohybovat od vytvoření kanálu předzpracování OpenCV pro filtraci a zarovnání snímků až po napsání vlastního skriptu pro porovnávání příznaků nebo nasazení lehkého předtrénovaného modelu a tvoří základ pro položky placené po dokončení, což chrání váš rozpočet. Cena se sjednává pro každý milník a nemění se, pokud budu potřebovat dodatečný čas, což vám zajišťuje stabilitu a předvídatelnost, zatímco mně to dává snížení tlaku a příležitost ke kvalitnímu učení.</p>
-                            <p>Tato struktura je navržena tak, aby pomohla týmům nebo výzkumníkům dokončit odložené vedlejší projekty a vyhodnotit alternativní hypotézy, zatímco se vaše hlavní týmy soustředí na své prvořadé projekty.</p>
-                            <p>Dlouhodobé partnerství lze předvídat pro upevnění výhod mé křivky učení, protože aktivně rozšiřuji své praktické dovednosti o softwarové knihovny průmyslové úrovně.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Osobní poznámka</h4>
-                            <p>Jakožto v první řadě teoretik jsem posledních pět let aktivně pracoval na tom, abych se stal praktikem v oblasti počítačového vidění. Začal jsem absolvováním raných kurzů počítačového vidění na platformách Coursera, Udacity a LearnOpenCV a poté jsem zrychlil své studium zápisem do online magisterského studia na HSE — pokus, který byl bohužel přerušen začátkem invaze na Ukrajinu. Tyto služby nabízím jako doplnění svého teoretického základu o praktické zkušenosti, přičemž svůj přínos stavím do role podpůrné služby pro odlehčení backlogu, kde je vaše finanční riziko zcela vyloučeno díky platbám na základě milníků.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-6" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('ComputerVision')">#ComputerVision</span>
-                    <span class="tag" onclick="filterByTag('DataEngineering')">#DataEngineering</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 7 ==================== -->
-                <div class="service-card" data-tags="DataEngineering,DataScience">
-                    <h3 class="service-title">Datové inženýrství & Reportování</h3>
-
-                    <input type="checkbox" id="toggle-service-7" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Vývoj kanálů zpracování dat, analytických nástěnek (Business Intelligence) a audit kvality dat. Dodáváno převážně vzdáleně, s možností osobní účasti.</p>
-                            <p>Projekty jsou strukturovány do nezávislých milníků s jasnými definicemi a koncovými body, což zaručuje, že každý výsledek lze snadno sledovat a integrovat kterýmkoli členem týmu.</p>
-                            <p>Milníky se mohou pohybovat od napsání vlastního Python skriptu pro čištění a propojování různých datových sad až po psaní SQL dotazů v Google BigQuery nebo vytvoření automatizované nástěnky a tvoří základ pro položky placené po dokončení, což chrání váš rozpočet. Cena se sjednává pro každý milník a nemění se, pokud budu potřebovat dodatečný čas, což vám zajišťuje stabilitu a předvídatelnost, zatímco mně to dává snížení tlaku a příležitost ke kvalitnímu učení.</p>
-                            <p>Tato struktura je navržena tak, aby pomohla datovým nebo IT týmům vyřešit nahromaděné úkoly a vytvořit provozní nástěnky, zatímco se vaše hlavní týmy soustředí na své každodenní pracovní postupy, a také pomohla nespecializovaným týmům vytvořit jejich počáteční infrastrukturu.</p>
-                            <p>Dlouhodobé partnerství lze předvídat pro upevnění výhod mé křivky učení, protože velmi toužím přispívat k vašim projektům, dokud nedosáhneme hmatatelných a měřitelných výsledků.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Osobní poznámka</h4>
-                            <p>Vyučuji Data Science a základy databází na Paris School of Business od roku 2019, přičemž se neustále zdokonaluji na platformách DataCamp a Coursera od jejich založení. Časem jsem začal přednášet i na dalších renomovaných institucích, abych vyučoval data v úzce specializovaných kontextech, jako je kybernetická bezpečnost a finance. Tuto službu nabízím proto, abych z vašeho týmu sňal nahromaděné úkoly — například přípravu dat nebo základní kanály —, protože mi to poskytuje klíčové praktické zkušenosti, které napájejí mé vlastní výzkumy.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-7" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('DataEngineering')">#DataEngineering</span>
-                    <span class="tag" onclick="filterByTag('DataScience')">#DataScience</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 8 ==================== -->
-                <div class="service-card" data-tags="DataScience,AppliedMathematics">
-                    <h3 class="service-title">Aplikovaná statistika & Testování hypotéz</h3>
-
-                    <input type="checkbox" id="toggle-service-8" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Formulování plánů experimentů, ověřování hypotéz, statistická validace a extrakce základních vzorců z vícerozměrných datových sad. Dodáváno převážně vzdáleně, s možností osobní účasti.</p>
-                            <p>Projekty jsou strukturovány do nezávislých milníků s jasnými definicemi a koncovými body, což zaručuje, že každý výsledek lze snadno sledovat a integrovat kterýmkoli členem týmu.</p>
-                            <p>Milníky se mohou pohybovat od návrhu statistické základny nadcházejícího experimentu až po provedení auditu validace předpokladů stávajícího modelu nebo przeprowadzení úplného testu hypotézy na klíčovém datovém souboru a tvoří základ pro položky placené po dokončení, což chrání váš rozpočet. Cena se sjednává pro každý milník a nemění se, pokud budu potřebovat dodatečný čas, což vám zajišťuje stabilitu a předvídatelnost, zatímco mně to dává snížení tlaku a příležitost ke kvalitnímu učení.</p>
-                            <p>Tato struktura je navržena tak, aby pomohla týmům čelícím kvantitativním výzvám (například ve financích, lékařském výzkumu nebo meteorologii) při validaci hypotéz a odlehčení analytického dluhu. Je zvláště přizpůsobena pro společnosti a týmy, které potřebují pouze částečnou vědeckou validaci.</p>
-                            <p>Dlouhodobé partnerství lze předvídat pro upevnění výhod mé křivky učení, protože v současné době rozšiřuji své statistické základy, zejména prostřednictvím kvantitativních financí.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Osobní poznámka</h4>
-                            <p>Můj základ ve statistice leží ve fyzice, když jsem studoval statistickou fyziku, a zvláště se rozvinul během mého doktorátu, kde metody Monte Carlo pro mé simulace vyžadovaly pečlivou statistickou validaci. Přednášení na Paris School of Business se studenty kombinovaného studia mě přimělo pochopit, jak aplikovat statistiku v různých podnikatelských situacích pro tvorbu obsahu mých přednášek. Zvláště jsem se snažil pomáhat týmům zvyšovat efektivitu díky zpřesnění jejich analýz s pomocí lepšího odhadu související nejistoty.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-8" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('DataScience')">#DataScience</span>
-                    <span class="tag" onclick="filterByTag('AppliedMathematics')">#AppliedMathematics</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 9 ==================== -->
-                <div class="service-card" data-tags="MachineLearning,DataScience">
-                    <h3 class="service-title">Aplikované strojové učení & Prediktivní modelování</h3>
-
-                    <input type="checkbox" id="toggle-service-9" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Trénování a porovnávání prediktivních modelů, organizace datových sad a přenos pracovních postupů strojového učení na cloudové platformy. Dodáváno převážně vzdáleně, s možností osobní účasti.</p>
-                            <p>Projekty jsou strukturovány do nezávislých milníků s jasnými definicemi a koncovými body, což zaručuje, že každý výsledek lze snadno sledovat a integrovat kterýmkoli členem týmu.</p>
-                            <p>Milníky se mohou pohybovat od srovnávací analýzy několika architektur modelů (jako Scikit-Learn nebo XGBoost) na vaší datové sadě až po přípravu dat v BigQuery nebo přenos skriptu trénování modelu do prostředí Google Cloud Platform (GCP) a tvoří základ pro položky placené po dokončení, což chrání váš rozpočet. Cena se sjednává pro každý milník a nemění se, pokud budu potřebovat dodatečný čas, což vám zajišťuje stabilitu a předvídatelnost, zatímco mně to dává snížení tlaku a příležitost ke kvalitnímu učení.</p>
-                            <p>Tato struktura je navržena tak, aby pomohla R&D nebo data týmům při prototypování prediktivních procesů a testování alternativních architektur modelů, zatímco se vaši hlavní inženýři soustředí na udržování stabilních produkčních systémů.</p>
-                            <p>Dlouhodobé partnerství lze předvídat pro upevnění výhod mé křivky učení a lze je efektivně kombinovat s mémi dalšími datovými nebo specializovanými službami, abychom projednali, jak vám mohu pomoci dosáhnout měřitelných výsledků.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Osobní poznámka</h4>
-                            <p>Objevil jsem moderní metody strojového učení v knihovně Scikit-Learn spolu s moderními metodami datové vědy po obhajobě doktorátu v roce 2016 a specializoval jsem se na ně, protože jsem chtěl být připraven, pokud by mi byla nabídnuta pozice inženýra ve fyzikální laboratoři, ale nakonec jsem dostal nabídky přednášení. Spojuji vášeň pro strojové učení s numerickými metodami a datovou vědou. V současnosti se připravuji na certifikaci Google Cloud jako inženýr strojového učení (Machine Learning Engineer), abych pomáhal nespecializovaným týmům v jakémkoli oboru (osobně hodně přemýšlím o kulturním dědictví, muzeích a galeriích) získávat intuitivní nástroje založené na datech pro pomoc v jejich specializaci.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-9" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('MachineLearning')">#MachineLearning</span>
-                    <span class="tag" onclick="filterByTag('DataScience')">#DataScience</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 10 ==================== -->
-                <div class="service-card" data-tags="GenerativeAI,MachineLearning">
-                    <h3 class="service-title">Hluboké generativní modelování & Matematické reprezentace</h3>
-
-                    <input type="checkbox" id="toggle-service-10" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Vývoj hlubokých generativních architektur, výzkum jejich teoretických základů nebo návrh architektur. Lze aplikovat na analýzu vícerozměrných signálů, modelování neznámých rozdělení pravděpodobnosti nebo řešení fyzikálních inverzních úloh. Dodáváno převážně vzdáleně, s možností osobní účasti.</p>
-                            <p>Projekty jsou strukturovány do nezávislých milníků s jasnými definicemi a koncovými body, což zaručuje, že každý výsledek lze snadno sledovat a integrovat kterýmkoli členem týmu.</p>
-                            <p>Milníky se mohou pohybovat od vytvoření a testování hluboké generativní architektury (jako jsou variační autoenkodéry, normalizační toky nebo difúzní modely) na vašich datech až po audit základů (jako je odvození KL divergencí nebo zkoumání invariantních reprezentací), aby byla zaručena konvergence modelu k požadovanému cíli, nebo vytvoření generativního modelu zachycujícího statistiku datové sady (užitečné pro soukromí dat, když musí být datová sada smazána, abyste mohli vytvořit syntetickou verzi pro analýzu trendů po smazání), a tvoří základ pro položky placené po dokončení, což chrání váš rozpočet. Cena se sjednává pro každý milník a nemění se, pokud budu potřebovat dodatečný čas, což vám zajišťuje stabilitu a předvídatelnost, zatímco mně to dává snížení tlaku a příležitost ke kvalitnímu učení.</p>
-                            <p>Tato struktura je navržena tak, aby pomohla R&D týmům a výzkumníkům (včetně lékařských výzkumníků nebo odborníků v oblasti kulturního dědictví) při validaci matematických hypotéz nebo prototypování architektur neuronových sítí bez rozšiřování stavu zaměstnanců. Je také vhodná pro odborníky v oborech, kde musí být data periodicky mazána z důvodu ochrany soukromí (lékařská nebo spotřebitelská data).</p>
-                            <p>Dlouhodobé partnerství lze předvídat pro upevnění výhod mé křivky učení a lze je efektivně kombinovat s mémi dalšími datovými nebo specializovanými službami, abychom projednali, jak vám mohu pomoci dosáhnout měřitelných výsledků.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Osobní poznámka</h4>
-                            <p>Generativní modely jsem objevil v roce 2021, kdy jsem se rozhodl absolvovat online kurz Stefana Ermona CS236 (Deep Generative Models) na Stanfordu. Pro informaci: neodevzdal jsem svůj závěrečný projekt, protože mé přednášky na PSB a dalších školách mi pro to nenechávaly mnoho času (a ustoupil jsem s tím, že jsem idealizoval stanfordské studenty, které považuji za obdivuhodné), ale i tak jsem získal známku C výhradně na základě teorie a úkolů v kódování. Přijal jsem to s jistou hrdostí vzhledem k tomu, že dosažení známky C při dostupnosti pouhých 75 % celkových bodů nebylo vůbec špatné. Pro francouzského chlapce z předměstí byl status stanfordského studenta pozdním revanšem, který zvýšil mé sebevědomí (a trochu i úroveň mé angličtiny!). V současnosti jsem začal sledovat a studovat lekce Stéphanem Mallatem na Collège de France (přičemž opakuji čerstvé lekce CS236 veřejně dostupné), abych doplnil své teoretické porozumění generativním modelům o aspekty optimálního transportu.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-10" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('GenerativeAI')">#GenerativeAI</span>
-                    <span class="tag" onclick="filterByTag('MachineLearning')">#MachineLearning</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 11 ==================== -->
-                <div class="service-card" data-tags="SignalProcessing,ComputerVision,ResearchCollaboration">
-                    <h3 class="service-title">Lékařská zobrazovací technika & Biologická data, Sportovní věda & Analýza signálů / Výzkumná podpora</h3>
-
-                    <input type="checkbox" id="toggle-service-11" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Předzpracování, čištění a průzkumná analýza lékařských a biologických datových sad, včetně zobrazování (například soubory MRI DICOM) a biosignálů (například EKG a EEG). Dodáváno převážně vzdáleně s možností osobní účasti.</p>
-                            <p>Projekty jsou strukturovány do nezávislých milníků s jasnými definicemi a koncovými body, což zaručuje, že každý výsledek lze snadno sledovat a integrovat kterýmkoli členem týmu.</p>
-                            <p>Milníky se mohou pohybovat od úkolů předzpracování dat až po výzkumnou pomoc, jako je studium metod zobrazování nebo extrakce signálů, vývoj generativních modelů nebo nastavení statistického sběru dat s ohledem na soukromí pro zachování klíčových poznatků z datových sad podléhajících smazání (viz služba «Hluboké generativní modelování & Matematické reprezentace»). Tyto milníky tvoří základ pro položky placené po dokončení, což chrání váš rozpočet. Cena se sjednává pro každý milník a nemění se, pokud budu potřebovat dodatečný čas, což vám zajišťuje stabilitu a předvídatelnost, zatímco mně to dává snížení tlaku a příležitost ke kvalitnímu učení.</p>
-                            <p>Tato struktura je navržena tak, aby pomohla klinickým R&D týmům, lékařským výzkumníkům nebo start-upům v oblasti digitálního zdravotnictví, které potřebují specializovanou analytickou podporu, uvolnit jejich lékaře a vedoucí výzkumníky.</p>
-                            <p>Dlouhodobé partnerství lze předvídat pro upevnění výhod mé křivky učení, protože mě fascinuje biologie a medicína a neustále se učím v praxi.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Osobní poznámka</h4>
-                            <p>Jsem nováčkem v klinickém prostředí, ale miluji studium lidské fyziologie. Učím se i na pouhém sledování svých srdečních dat během běžeckého tréninku s hrudním pásem Polar H10 a s hrdostí mohu nahlásit maximální tepovou frekvenci kolem 180 tepů/min, druhý ventilační práh kolem 164 tepů/min a průměrný pokles tepu po zátěži o 25–30 tepů/min za minutu (jsem stejně hrdý na svou fyzickou kondici ve 46 letech jako na to, jak se mé porozumění srdci zlepšilo díky vlastnímu výzkumu!). Jsem také hrdý na to, že jsem se stal «laboratorním králíkem» ve třech studiích autismu (jeden záznam EEG reakčního času pro srovnání autistických a neautistických lidí, jeden o prosodii a jeden o vnímání umění přes eye-tracker), a byl bych velmi rád na straně výzkumníků, abych mohl pomoci!</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-11" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('SignalProcessing')">#SignalProcessing</span>
-                    <span class="tag" onclick="filterByTag('ComputerVision')">#ComputerVision</span>
-                    <span class="tag" onclick="filterByTag('ResearchCollaboration')">#ResearchCollaboration</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 12 ==================== -->
-                <div class="service-card" data-tags="ComputerVision,ResearchCollaboration">
-                    <h3 class="service-title">Digitální zpracování obrazu pro kulturní dědictví</h3>
-
-                    <input type="checkbox" id="toggle-service-12" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Digitální uchování, spektrální analýza a высокоkvalitní digitální řešení pro prezentaci výtvarného umění, galerií a kulturních institucí.</p>
-                            <p>Projekty jsou strukturovány do nezávislých milníků s jasnými definicemi a koncovými body, což zaručuje, že každý výsledek lze snadno sledovat a integrovat kterýmkoli členem týmu.</p>
-                            <p>Milníky se mohou pohybovat od digitalizace fotografie nebo obrazu až po výzkumnou podporu, jako je digitální restaurace poškozeného plátna spojením historických fotografií nebo provedení spektrální analýzy pro odhalení stop minulého restaurování. Tyto milníky tvoří základ pro položky placené po dokončení, což chrání váš rozpočet. Cena se sjednává pro každý milník a nemění se, pokud budu potřebovat dodatečný čas, což vám zajišťuje stabilitu a předvídatelnost, zatímco mně to dává snížení tlaku a příležitost ke kvalitnímu učení.</p>
-                            <p>Tato struktura je navržena tak, aby pomohla muzejním kurátorům, restaurátorům umění, soukromým galeriím a institucím dědictví, které potřebují specializovanou výpočetní podporu pro digitalizaci, analýzu nebo virtuální prezentaci svých sbírek bez dlouhodobých technických režijních nákladů.</p>
-                            <p>Dlouhodobá spolupráce je zvláště cenná, protože poskytuje čas potřebný k prostudování fyzikálních a matematických výzev specifických pro vaše sbírky a procesy uchování.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Osobní poznámka</h4>
-                            <p>Jsem vděčný profesoru Robertu Erdmannovi za mé přání zkoumat oblast počítačové vizualizace v aplikaci na kulturní dědictví. Jeho práce na digitalizaci Rembrandtova obrazu *Noční hlídka* v ultravysokém rozlišení je mimořádně působivá, protože lze přiblížit obraz až k prasklině široké jeden milimetr. Muzea a galerie mají zvláštní atmosféru, která je pro mě jako člověka s autismem vzácná. Chci zde vyjádřit svůj dík svým nejoblíbenějším muzeím a galeriím: Muzeu umění Kumu a Fotografiska v Tallinnu v Estonsku a Národnímu muzeu Finska v Helsinkách.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-12" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('ComputerVision')">#ComputerVision</span>
-                    <span class="tag" onclick="filterByTag('ResearchCollaboration')">#ResearchCollaboration</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 13 ==================== -->
-                <div class="service-card" data-tags="SignalProcessing,QuantitativeFinance">
-                    <h3 class="service-title">Zpracování signálů & Analýza časových řad</h3>
-
-                    <input type="checkbox" id="toggle-service-13" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Matematická analýza signálů, časově-frekvenční reprezentace a algoritmická extrakce vzorců z časových datových sad. Dodáváno převážně vzdáleně, s možností osobní účasti.</p>
-                            <p>Projekty jsou strukturovány do nezávislých milníků s jasnými definicemi a koncovými body, což zaručuje, že každý výsledek lze snadno sledovat a integrovat kterýmkoli členem týmu.</p>
-                            <p>Milníky se mohou pohybovat od analýzy časových datových sad až po realizaci diskrétní waveletové transformace pro potlačení šumu signálu senzoru, vytvoření lokalizovaných časově-frekvenčních spektrogramů pro extrakci příznaků nebo vývoj rámců pro detekci anomálií v časových řadách financí. Tyto milníky tvoří základ pro položky placené po dokončení, což chrání váš rozpočet. Cena se sjednává pro každý milník a nemění se, pokud budu potřebovat dodatečný čas, což vám zajišťuje stabilitu a předvídatelnost, zatímco mně to dává snížení tlaku a příležitost ke kvalitnímu učení.</p>
-                            <p>Tato struktura je navržena tak, aby pomohla výzkumným týmům, start-upům v oblasti zdravotnických prostředků nebo inženýrským týmům pracujícím se zarušenými časovými fyzikálními měřeními, které potřebují speciální matematickou podporu pro extrakci smysluplných vzorců bez stálých technických režijních nákladů.</p>
-                            <p>Dlouhodobé partnerství lze předvídat pro upevnění výhod mé křivky učení, protože prohlubuji své porozumění zpracování signálů a transformacím spojením studia knihoven s praktickým použitím.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Osobní poznámka</h4>
-                            <p>Mé základní porozumění zpracování signálů vychází především z mého základu ve фундаментальной matematice prostřednictvím funkcionální analýzy a spektrálních transformací. Navrhl jsem tuto službu tak, aby efektivně podporovala výzkumné týmy a zároveň rozšiřovala mé znalosti díky studiu děl výzkumníků jako Stéphane Mallat nebo Ingrid Daubechies v oblasti waveletových transformací nebo dalších výzkumů ve funkcionální analýze.</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-13" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('SignalProcessing')">#SignalProcessing</span>
-                    <span class="tag" onclick="filterByTag('QuantitativeFinance')">#QuantitativeFinance</span>
-                
-                    </div>
-                </div>
-
-                <!-- ==================== SERVICE 14 ==================== -->
-                <div class="service-card" data-tags="ResearchCollaboration">
-                    <h3 class="service-title">Výzkumné rozhraní, Transfer technologií & Podpora spolupráce</h3>
-
-                    <input type="checkbox" id="toggle-service-14" class="card-toggle-input">
-                    <div class="card-fold-content">
-                        <div class="service-description">
-                            <p>Stavění mostů: mezi akademickou sférou (univerzity, školy) a průmyslem (start-upy, banky), mezi Francií a zbytkem světa a také mezi vzdálenými akademickými institucemi pro jakýkoli projekt, který získá z vědecky kvalifikovaného spoluvyslance.</p>
-                            <p>Na rozdíl od mých dalších služeb, přísně strukturovaných kolem předem stanovených milníků, zde určujeme naše cíle a diskutujeme o našem formátu práce individuálně, případ od případu.</p>
-                        </div>
-                        <div class="service-commentary">
-                            <h4>Osobní poznámka</h4>
-                            <p>Navrhl jsem tuto službu především z lásky k cizím jazykům (z mé francouzské perspektivy). Hledal jsem příležitosti podílet se na budování partnerství jménem škol, kde přednáším, zejména pro navazování mostů mezi Paříží a Tallinnem. Učinil jsem již první kroky tímto směrem, což mě seznámilo s mimořádnými lidmi. Jelikož mám v úmyslu nabízet své dovednosti několika partnerům v různých sférách, je skvělá šance, že časem budeme moci vybudovat skvělou synergii!</p>
-                        </div>
-                        <div class="card-fold-fade"></div>
-                    </div>
-                    <label for="toggle-service-14" class="card-toggle-label"></label>
-
-                    <div class="service-tags">
-                    <span class="tag" onclick="filterByTag('ResearchCollaboration')">#ResearchCollaboration</span>
-                
-                    </div>
-                </div>
-            </section>
-
-            <section id="section3" class="section-3">
-                <div class="translation-notice">
-                    Tyto stránky v češtině jsou automatickým překladem z angličtiny. Jsem nadšenec do jazyků, a zejména do slovanských. V letech 2005 až 2007 jsem studoval ruštinu na univerzitě (v čemž pokračuji sám) a poté jsem se sám učil česky. Před několika měsíci jsem také začal s ukrajinštinou. Má úroveň byla dostatečná pro přátelskou konverzaci před několika lety, kdy jsem často navštěvoval Prahu, ale zdaleka nestačí na překlad mé anglické verze webu. Spoléhám se tedy na strojový překlad svých stránek, ale plánuji nechat tuto práci v budoucnu zkontrolovat. Moc rád bych spolupracoval s odborníky z České republiky a vaše zpětná vazba pro mě bude velmi cenná, ať už ohledně mých služeb, nebo z lingvistického hlediska.
-                </div>
-                <h2>Stručný životopis</h2>
-
-                <!-- Local Index / Table of Contents -->
-                <nav class="bio-index" aria-label="Obsah životopisu">
-                    <h3>Obsah</h3>
-                    <ul>
-                        <li>
-                            <a href="#bio-academics">Akademická dráha</a>
-                            <ul>
-                                <li><a href="#bio-physics">Fyzika</a></li>
-                                <li><a href="#bio-mathematics">Matematika</a></li>
-                                <li><a href="#bio-languages-acad">Jazyky</a></li>
-                            </ul>
-                        </li>
-                        <li>
-                            <a href="#bio-miscellaneous">Různé</a>
-                            <ul>
-                                <li><a href="#bio-languages-misc">Jazyky</a></li>
-                                <li><a href="#bio-datascience">Datová věda & Strojové učení</a></li>
-                                <li><a href="#bio-computervision">Počítačové vidění</a></li>
-                                <li><a href="#bio-generative">Generativní modely</a></li>
-                                <li><a href="#bio-finance">Finance</a></li>
-                                <li><a href="#bio-sport">Sport</a></li>
-                            </ul>
-                        </li>
-                    </ul>
-                </nav>
-
-                <!-- General Introduction -->
-                <article class="bio-intro">
-                    <p>Dobrý den, jsem Nicolas, nezávislý výzkumník a lektor datové vědy (Data Science). Rozdělil jsem tuto stránku na podsekce Akademická a Různé tak dobře, jak jsem mohl, s ohledem na mou velmi nelineární cestu.</p>
-                </article>
-
-                <!-- Academics Subsection -->
-                <div id="bio-academics" class="bio-subsection">
-                    <h3>Akademická dráha</h3>
-                    <p>Mé studium začalo v roce 1998 maturitou a skončilo v roce 2016 obhajobou doktorské дисертаce. Zahrnovalo mimo jiné tři hlavní témata: fyziku, matematiku a jazyky. Řeknu trochu o tom, co jsem dělal, ale vynechám většinu chaotických let.</p>
-
-                    <!-- Physics Subtopic -->
-                    <div id="bio-physics" class="bio-subtopic">
-                        <h4>Fyzika</h4>
-                        <p class="clearfix">
-                            <a href="../cert_doctorat.webp" target="_blank" class="cert-link right">
-                                <img src="../cert_doctorat.webp" alt="Diplom doktora věd" class="inline-cert" loading="lazy">
-                            </a>
-                            Začal jsem studiem DEUG z fyziky v Jussieu (první dva univerzitní roky), než jsem přešel na matematiku, pak jsem se vrátil k fyzice ve druhém ročníku magisterského studia materiálových věd (SMNO Master na Sorbonně), načež následoval doktorát od září 2012 do dubna 2016 na Sorbonne Université v laboratoři IMPMC pod vedením prof. Michele Casuly a prof. Franceska Mauriho.
-                        </p>
-                        <p>Můj doktorát zahrnoval numerické studie elektronických základních stavů (především) a excitovaných stavů (sekundárně) molekulární rodiny zvané aceny. Aceny jsou rodinou lineárních molekul, jejichž strukturu lze chápat jako úzký proužek grafenové pásky. Zaměřili jsme se na elektronové a spinové hustoty a korelace, abychom lépe pochopili spinové korelace v materiálech podobných grafenu, což může mít uplatnění v oblastech, jako je solární energetika.</p>
-                        <p>Prof. Casula je odborníkem na metody kvantového Monte Carla a výzkumníkem s působivou schopností soustředit se na desítky věcí najednou. Byl náročným a nekompromisním vedoucím, který mě naučil dělat vědu, zatímco dříve jsem byl pouze v nastavení mysli řešení úloh z učebnice. Měl jsem velké štěstí, že jsem s ním mohl pracovat.</p>
-                    </div>
-
-                    <!-- Mathematics Subtopic -->
-                    <div id="bio-mathematics" class="bio-subtopic">
-                        <h4>Matematika</h4>
-                        <p class="clearfix">
-                            <a href="../cert_maitrise.webp" target="_blank" class="cert-link right">
-                                <img src="../cert_maitrise.webp" alt="Diplom magistra matematiky" class="inline-cert" loading="lazy">
-                            </a>
-                            Na matematiku jsem přešel ve třetím ročníku. Už od roku 1999 jsem studoval fyziku a matematiku z učebnic, ale pro dosažení mého osobního cíle — ENS — byla tato odbočka strategicky výhodnější.
-                        </p>
-                        <p>Stručná poznámka o francouzských školách: Máme elitní alternativu ke standardní univerzitní dráze zvanou Classes Préparatoires aux Grandes Écoles. V paralela s USA: tyto Grandes Écoles lze přirovnat k univerzitám Ivy League. Studenti se připravují na náročné zkoušky dva roky v Classes Préparatoires (a často berou třetí rok pro přijetí na prestižnější školu) a pak se účastní maratonu конкурсních zkoušek.</p>
-                        <p>Institucí mého snu byla École Normale Supérieure (ENS), pravděpodobně nejvýběrovější z nich po boku Polytechnique. Dozvěděl jsem se o ní příliš pozdě na to, abych nastoupil do Classe Préparatoire, ale přesto jsem se rozhodl to zkusit jako nezávislý kandidát. Soupeřil jsem tedy s budoucími potenciálními nositeli Nobelovy ceny a spoléhal na samostudium z učebnic (a to nefungovalo, ale výzvu jsem si moc užil!).</p>
-                        <p>Licence de Mathématiques nabízel nejbližší odpovídající program Classes Préparatoires. V těchto letech můj studijní plán zahrnoval:</p>
-                        <ul>
-                            <li>Dva kurzy algebry: základy, následované strukturami okruhů a Galoisovou teorií (přibližně odpovídá první polovině Části II v «Algebře» Serge Langa)</li>
-                            <li>Obecná topologie</li>
-                            <li>Diferenciální počet</li>
-                            <li>Integrace a teorie míry</li>
-                            <li>Diferenciální rovnice a diferenciální geometrie</li>
-                            <li>Spektrální a Fourierova analýza</li>
-                            <li>Dynamické systémy a Lieovy skupiny</li>
-                        </ul>
-                        <p>(Tento krátký přehled nezahrnuje oblasti, které jsem studoval později v rámci nezávislých výzkumů, jako je teorie pravděpodobnosti a numerické metody.)</p>
-                    </div>
-
-                    <!-- Languages (Academic) Subtopic -->
-                    <div id="bio-languages-acad" class="bio-subtopic">
-                        <h4>Jazyky</h4>
-                        <p>Můj neúspěch na ENS snížil mého bojového ducha, a proto jsem se paralelně s magisterským studiem matematiky zapsal na INALCO ke studiu ruštiny.</p>
-                        <p>Pohltilo mě studium ruštiny, takže začala vystupovat do popředí ve srovnání s matematikou. Proto mi trvalo dva roky, než jsem magisterské studium dokončil, protože jsem musel opakovat pár zkoušek (čehož také nelituji!).</p>
-                        <p>
-                            Měl jsem vyučující ruské gramatiky, která u svých studentů – včetně mě – probudila vášeň pro poezii. Ta se postupně rozšířila i na další jazyky: po <a href="https://cs.wikipedia.org/wiki/Anna_Achmatovov%C3%A1" target="_blank" rel="noopener">Achmatovové</a>, <a href="https://cs.wikipedia.org/wiki/Marina_Cvetajevov%C3%A1" target="_blank" rel="noopener">Cvetajevové</a> a <a href="https://cs.wikipedia.org/wiki/Osip_Mandel%C5%A1tam" target="_blank" rel="noopener">Mandelštamovi</a> jsem se zamiloval do poezie <a href="https://cs.wikipedia.org/wiki/Emily_Dickinson" target="_blank" rel="noopener">Emily Dickinsonové</a>, stal jsem se fanouškem <a href="https://cs.wikipedia.org/wiki/Jaan_Kaplinski" target="_blank" rel="noopener">Jaana Kaplinského</a>, když jsem začal s estonštinou, <a href="https://cs.wikipedia.org/wiki/S%C3%A1ndor_Pet%C5%91fi" target="_blank" rel="noopener">Sándora Petőfiho</a> při samostudiu maďarštiny a <a href="https://cs.wikipedia.org/wiki/Karin_Boyeov%C3%A1" target="_blank" rel="noopener">Karin Boyeové</a>, když jsem začal se švédštinou... Dá se říct, že je to závislost: často se snažím odolat, ale pokaždé, když v zahraničí minu knihkupectví, má vůle selže (zejména <a href="https://rahvaraamat.ee/en" target="_blank" rel="noopener">zde</a> – ti jsou nejhorší! Nejenže je to skvělý obchod, ale ještě prodávají dorty!). Den vždy končím s novou hromadou knih na nočním stolku. Většina z nich pro mě zůstane příliš složitá, ale nikdy toho nelituji!
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Miscellaneous Subsection -->
-                <div id="bio-miscellaneous" class="bio-subsection">
-                    <h3>Různé</h3>
-
-                    <!-- Languages (Misc) Subtopic -->
-                    <div id="bio-languages-misc" class="bio-subtopic">
-                        <h4>Jazyky</h4>
-                        <p><em>Upozornění: Znám mnoho jazyků, protože je to má vášeň, ale všechny velmi špatně! Přesto je to vášeň, kterou bych velmi rád uplatnil ve své práci.</em></p>
-                        <p>Všechno to začalo ruštinou, dva roky na univerzitě, a pak jsem pokračoval sám. Nemám žádné formalizované diplomy nebo certifikáty pro jazyky, které jsem se naučil. Mou jedinou nadějí je kontaktovat lidi, kteří těmito jazyky mluví, abychom to mohli zkusit! Po ruštině jsem začal s češtinou a maďarštinou, abych naplánoval výlet tam – hlavně autobusem, ze kterého jsem se vrátil s batohům, jehož objem se zdvojnásobil s knížkou <em>Osudy dobrého vojáka Švejka</em>, učebnicemi a slovníky...</p>
-                        <p>Na střední škole jsem se učil němčinu jako první cizí jazyk a angličtinu jako druhý. Později jsem studoval trochu italštiny na letní škole. Nyní se učím estonsky sedm let, začínal jsem v jazykové škole na Saaremaa. Estonsko je země, se kterou bych nejraději navázal partnerství, takže se čas od času snažím psát e-maily v estonštině, i když ještě nejsem zcela plynulý.</p>
-                        <p>Před několika lety jsem se začal učit švédsky. Rád bych uvedl nějaký elegantní kulturní důvod, abych vypadal chytře, ale je to hlavně proto, že jsem miloval sledování švédských seriálů – zejména <em>Bron</em> (Most), s Sofií Helinovou skvěle ztvárňující asociální policejní inspektorku. Můj sluch se zlepšil díky televizi, i když stále potřebuji mnohem více praxe!</p>
-                        <p>Nakonec jsem před několika lety začal s čínštinou a čas od času procvičuji. Byla to dětská touha, kterou jsem dlouho odkládal, a překvapivě se mi občas daří dát dohromady pár vět.</p>
-                    </div>
-
-                    <!-- Data Science & Machine Learning Subtopic -->
-                    <div id="bio-datascience" class="bio-subtopic">
-                        <h4>Data Science & Strojové učení</h4>
-                        <p class="clearfix">
-                            <a href="../cert_datacamp.webp" target="_blank" class="cert-link right">
-                                <img src="../cert_datacamp.webp" alt="Certifikát DataCamp" class="inline-cert" loading="lazy">
-                            </a>
-                            <a href="../cert_coursera.webp" target="_blank" class="cert-link right" style="margin-right: 15px;">
-                                <img src="../cert_coursera.webp" alt="Certifikát Coursera" class="inline-cert" loading="lazy">
-                            </a>
-                            Zpočátku jsem studoval Data Science, protože to zrovna vznikalo, když jsem dokončil doktorát; nevěděl jsem, co to je, ale zaujala mě nová online vzdělávací platforma Coursera od profesora ze Stanfordu Andrew Ng. V té době jsem neznal ani jednoho z nich a chtěl jsem to zkusit. Takže, jak už to u mnoha zvědavých lidí bývá, začal jsem navštěvovat spoustu kurzů zdarma, jako bylo kódování webu, data science a strojové učení.
-                        </p>
-                        <p>V té době bylo k dispozici stále více veřejně přístupných datových sad a vznikal Kaggle, takže jsme mohli zkoumat jakékoli téma, pustit se do toho a kdokoli mohl doma provádět nejrůznější analýzy a simulace. Pro mě to byl nový začátek, aniž bych si to sám uvědomoval!</p>
-                        <p>Jednou z chyb, kterou jsem udělal, bylo, že jsem prošel těmito kurzy data science, které tak byly výslovně označeny, a po data scientitech byla vysoká poptávka, ale nevěřil jsem, že mě tyto kurzy – protože byly zdarma a online – kvalifikují alespoň na pozici juniorního vědce.</p>
-                        <p>Ale od té doby jsem šťastným uživatelem všech těchto nástrojů, protože s nimi mohu zkoumat téměř jakékoli téma, které chci, s využitím předplatného v Národní knihovně pro půjčování učebnic a nalézání veřejně dostupných datových sad k prozkoumání vzorců.</p>
-                    </div>
-
-                    <!-- Computer Vision Subtopic -->
-                    <div id="bio-computervision" class="bio-subtopic">
-                        <h4>Počítačové vidění (Computer Vision)</h4>
-                        <p>Pár let po svých prvních krocích s daty jsem absolvoval několik kurzů počítačového vidění, které byly většinou úvodem do konvolučních neuronových sítí. Ale pak Dr. Satya Mallik spustil platformu LearnOpenCV a já se zapsal mezi prvními, abych to zkusit.</p>
-                        <p>Když jsem objevil zobrazovací metody přesahující strojové učení, uvědomil jsem si, že v tomto oboru mohu společně zkoumat více matematiky a IT nástrojů. Začal jsem se tedy učit základní metody zpracování obrazu – jako je detekce čar nebo rohů, deskriptory a spojování snímků – jak z hlediska kódování, tak z matematické stránky. (A znovu jsem si nemyslel, že bych mohl mít kvalifikaci pracovat jako profesionál...).</p>
-                        <p>Nakonec jsem se začal zajímat o lékařské zobrazování, když můj přítel neurochirurg chtěl prozkoumat MRI snímky mozku, a také o metody aplikované na kulturní dědictví, protože bych velmi rád pomohl nějakému muzeu!</p>
-                    </div>
-
-                    <!-- Generative Models Subtopic -->
-                    <div id="bio-generative" class="bio-subtopic">
-                        <h4>Generativní modely (Generative Models)</h4>
-                        <p>V roce 2021 jsem měl 5 let zkušeností s učení se data science a pár let v počítačovém vidění, ale stále pocit, že nemám žádnou profesní důvěryhodnost. Rozhodl jsem se rozbít prasátko a absolvovat online kurz na Stanfordu. Byla v tom i mírná touha cítit se jako elitní student, dokonce i dvě desetiletí po mém neúspěchu na ENS.</p>
-                        <p>Absolvoval jsem kurz CS236, který vyučoval prof. Stefano Ermon. Bylo to přesně v době, kdy zažívaly boom generátory obrázků jako Midjourney, a rok předtím, než se objevil ChatGPT. Chtěl jsem tento kurz využít jako rozšíření svého studia počítačového vidění s cílem připojit se k výzkumnému týmu v této oblasti.</p>
-                        <p>Ponořil jsem se hlouběji do variačních autoenkodérů (VAE), protože jsem chtěl odevzdat projekt o generování MRI snímků mozku (který jsem nedokázal dokončit, protože jsem byl zároveň přehlcen přípravou svých přednášek). Nyní doháním to, co se tehdy hýbalo tak rychle, jako jsou difúzní modely. Jsou tu také témata, jako jsou normalizační toky (normalizing flows), která zvláště dobře zapadají do mého pravděpodobnostního uvažování. Pro pořádek (pro připomenutí: bez odevzdání projektu...): dostal jsem C – vždycky je přece prostor pro zlepšení, ne?</p>
-                    </div>
-
-                    <!-- Finance Subtopic -->
-                    <div id="bio-finance" class="bio-subtopic">
-                        <h4>Finance</h4>
-                        <p>Finance jsou můj pozdější zájem, který zpočátku podnítil můj kontakt se studenty kombinovaného studia, kteří pracovali (nebo plánovali pracovat) ve finančních institucích. Bylo co dohánět, protože jsem v této oblasti neměl žádné předchozí znalosti, ale mé přednášky z data science nabídly dobrý základ pro pomalý a trvalý pokrok. Pomohlo to také, když jsem se rozhodl udělat malé investice na podporu evropského trhu – byla to má vůbec první optimalizace portfolia s omezeními na základě přesvědčení, jakkoli byla skromná!</p>
-                        <p>V současné době řadím vyšší rychlostní stupeň, protože tato oblast vypadá ideálně pro aplikaci mých dovedností v oblasti generativních modelů k výpočtu Value-at-Risk. Kdybych mohl být znovu studentem (znovu a znovu...), vrátil bych se na Sorbonne Université na kurzy finanční matematiky. Ale protože musím pracovat, prostě přidám další hromadu knih na noční stolek a dělám si svůj vlastní magisterský program (dokonce uvažuji, že se odměním vlastním diplomem!).</p>
-                    </div>
-
-                    <!-- Sport Subtopic -->
-                    <div id="bio-sport" class="bio-subtopic">
-                        <h4>Sport</h4>
-                        <p>V dětství jsem měl nesoutěžní sportovní výchovu a preferuji to tak i nadále. V průběhu let jsem dělal plavání, házenou a bojová umění. Rád zkouším od všeho trochu, aniž bych se příliš honil za výkony. Výkon je důležitý, ale přichází až po potěšení, zdraví, přátelství, rozmanitosti a velkorysosti – a pokud k tomu můžete přidat i trochu výkonu, proč ne?</p>
-                        <p>V dnešní době se snažím stále chodit na tréninky gymnastiky (i přes několik logistických překážek s cestováním vlakem), ale většinou chodím do posilovny nebo do bazénu. Ačkoli jsem dříve rád běhal v lese, nyní dávám přednost běžeckému pásu (méně lidí a méně znečištění) a baví mě zkoumat svou tepovou frekvenci pomocí hrudního pásu Polar H10 (ano, dělám tu trochu reklamu, protože je to finská společnost a já Finsko miluji!).</p>
-                        <p>Zde je několik mých osobních referenčních hodnot ve 46 letech: má maximální tepová frekvence byla naměřena na 184 tepů za minutu pomocí protokolu s nárůstem sklonu, můj druhý ventilační práh se objevuje na několika rychlostních rampách kolem 164 tepů za minutu (kde si všimnete plata v nárůstu tepové frekvence, zatímco pokračujete v zrychlování konstantním tempem – opravdu zábavné pozorovat!), a když po běhu zpomalím do chůze, můj pokles tepové frekvence za jednu minutu je obvykle mezi 25 a 30 tepy za minutu. Stále více mě fascinují lékařské vědy, od kardiologie po neurologii, takže se tím moc bavím!</p>
-                    </div>
-                </div>
-            </section>
-
-        </main>
-
-    </body>
+            </article>
+        </section>
+    </main>
+
+    <script src="../script.js"></script>
+</body>
 </html>
-
-<script src="../script.js"></script>
