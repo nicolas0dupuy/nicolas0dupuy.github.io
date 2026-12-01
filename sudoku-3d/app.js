@@ -632,7 +632,8 @@
 
     const cx = w * 0.5;
     const cy = h * 0.5;
-    const scale = Math.min(w, h) * (currentVariant === 'crystal5' ? 0.088 : 0.068) * zoom;
+    const mobileScaleBoost = w < 600 ? 1.18 : 1.0;
+    const scale = Math.min(w, h) * (currentVariant === 'crystal5' ? 0.088 : 0.068) * mobileScaleBoost * zoom;
     const camDist = 22;
 
     const cosY = Math.cos(rotY);
@@ -793,17 +794,18 @@
     return null;
   }
 
-  function pickCellAt(clientX, clientY) {
+  function pickCellAt(clientX, clientY, isTouch = false) {
     const rect = canvas.getBoundingClientRect();
     const mx = clientX - rect.left;
     const my = clientY - rect.top;
+    const touchBoost = isTouch ? 1.45 : 1.0;
 
     // Parcours du plus proche au plus loin
     for (let k = projectedList.length - 1; k >= 0; k--) {
       const item = projectedList[k];
       if (!item.visible) continue;
       const val = grid[item.i];
-      const hitR = ((val !== 0 || item.i === selected ? 14 : 11) * item.persp * zoom);
+      const hitR = ((val !== 0 || item.i === selected ? 14 : 11) * item.persp * zoom * touchBoost);
       const dx = mx - item.sx;
       const dy = my - item.sy;
       if (dx * dx + dy * dy <= hitR * hitR) {
@@ -814,9 +816,14 @@
   }
 
   // --- Événements ---
+  let downX = 0;
+  let downY = 0;
+
   canvas.addEventListener('pointerdown', (e) => {
     isDragging = true;
     dragMoved = false;
+    downX = e.clientX;
+    downY = e.clientY;
     lastX = e.clientX;
     lastY = e.clientY;
     canvas.setPointerCapture(e.pointerId);
@@ -826,9 +833,13 @@
     if (!isDragging) return;
     const dx = e.clientX - lastX;
     const dy = e.clientY - lastY;
-    if (Math.abs(dx) > 2 || Math.abs(dy) > 2) dragMoved = true;
-    targetRotY += dx * 0.0042;
-    targetRotX = Math.max(-1.45, Math.min(1.45, targetRotX - dy * 0.0042));
+    const moveThreshold = e.pointerType === 'touch' ? 10 : 4;
+    if (Math.hypot(e.clientX - downX, e.clientY - downY) > moveThreshold) {
+      dragMoved = true;
+    }
+    const sens = e.pointerType === 'touch' ? 0.0065 : 0.0042;
+    targetRotY += dx * sens;
+    targetRotX = Math.max(-1.45, Math.min(1.45, targetRotX - dy * sens));
     lastX = e.clientX;
     lastY = e.clientY;
   });
@@ -842,9 +853,13 @@
         moveSelection(gizmoHit.dx, gizmoHit.dy, gizmoHit.dz);
         return;
       }
-      selected = pickCellAt(e.clientX, e.clientY);
+      selected = pickCellAt(e.clientX, e.clientY, e.pointerType === 'touch');
       updateUI();
     }
+  });
+
+  canvas.addEventListener('pointercancel', () => {
+    isDragging = false;
   });
 
   function setZoom(next) {
