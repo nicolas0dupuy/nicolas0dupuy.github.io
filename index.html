@@ -14,6 +14,7 @@
         <ul class="nav-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#work">How we work</a></li>
+            <li><a href="#services">Services</a></li>
             <li><a href="#news">News</a></li>
             <li><a href="sudoku-3d/index.html">Sudoku 3D</a></li>
             <li class="nav-contact-item"><a href="mailto:nicolas0dupuy@gmail.com" class="email-link">nicolas0dupuy@gmail.com</a></li>
@@ -51,6 +52,17 @@
                     <div class="news-carousel-track">
                         <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
                             <div class="news-card-img-container">
+                                <img src="images/sudoku_3d.webp" alt="Try 3D Sudoku" class="news-card-img">
+                                <span class="news-card-badge">Project</span>
+                            </div>
+                            <div class="news-card-content">
+                                <span class="news-card-date">2026-12-02</span>
+                                <h4 class="news-card-title">Try 3D Sudoku</h4>
+                                <p class="news-card-subtitle">Finite fields, Skandalis exercise 5.15 and frugal agentic coding.</p>
+                            </div>
+                        </a>
+                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                            <div class="news-card-img-container">
                                 <img src="images/kansallismuseo_travaux.webp" alt="As the National Museum in Helsinki finishes its renovations..." class="news-card-img">
                                 <span class="news-card-badge">Under construction</span>
                             </div>
@@ -65,6 +77,7 @@
                 </div>
                 <div class="carousel-indicators">
                     <span class="indicator-dot active" onclick="goToCarouselSlide(0)"></span>
+                    <span class="indicator-dot" onclick="goToCarouselSlide(1)"></span>
                 </div>
             </div>
 
@@ -73,7 +86,7 @@
                 <p style="color: #b0b0b0; margin-bottom: 1rem;">...to my website under construction — a showcase of my work as an independent engineer and researcher, and of my personal projects.</p>
                 <p>Thank you for visiting my page. Here you will find:</p>
                 <ul style="margin-top: 0.4rem; margin-bottom: 1rem; padding-left: 1.4rem;">
-                    <li>my services in data science, scientific research, and teaching/lecturing (coming soon);</li>
+                    <li>my services in data science, scientific research, and teaching/lecturing;</li>
                     <li>my professional and slightly personal portrait (coming soon);</li>
                     <li>my news and project showcase.</li>
                 </ul>
@@ -106,12 +119,79 @@
                     <li style="margin-bottom: 0.55rem;">We work in full transparency, keeping each other informed of any setbacks or unexpected events.</li>
                     <li>We keep administrative overhead to a minimum by working through an umbrella company (portage salarial / EoR), and keep meetings to what is truly necessary.</li>
                 </ol>
-                <p style="margin-bottom: 0;"><strong>You will find my main offerings in the 'Services' section (coming soon), though I am already ready to help!</strong></p>
+                <p style="margin-bottom: 0;"><strong>You will find my main offerings in the 'Services' section, and I am already ready to help!</strong></p>
+            </div>
+        </section>
+
+                <section id="services">
+            <div class="intro-cadre">
+                <h2>Services</h2>
+                <p>I will describe my service offering in greater detail in the future; in the meantime, let me outline the main areas. Feel free to contact me for needs in: (<a href="mailto:nicolas0dupuy@gmail.com" style="color: #82b1ff;">nicolas0dupuy@gmail.com</a>)</p>
+
+                <div class="services-two-cols">
+                    <div class="service-col-box">
+                        <h3>Data & Digital Environments</h3>
+                        <ul>
+                            <li><strong>Data science</strong>: from initial data collection and cleaning to analysis, numerical modelling, machine learning, and hypothesis testing.</li>
+                            <li><strong>Agentic development & generative models</strong>: building local or cloud-connected agentic pipelines, including LLM workflows, image and video pipelines (ComfyUI), and deep learning development. I pay close attention to guiding you toward energy efficiency to minimise environmental impact.</li>
+                            <li><strong>Google Cloud (GCP) environments</strong>: setting up Google Cloud Platform environments for data analysis, machine learning, and BI.</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-col-box">
+                        <h3>Research, Maths & Teaching</h3>
+                        <ul>
+                            <li><strong>Mathematical assistance</strong>: developing numerical methods in computer vision, medical imaging, signal processing, quantitative finance, generative models...</li>
+                            <li><strong>Scientific watch</strong>: assistance with bibliographic research and literature synthesis.</li>
+                            <li><strong>Teaching materials</strong>: assistance in producing university and professional course materials in scientific and digital fields.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Academic background (overview)</h3>
+                <p>I will describe my academic path in more detail later. Meanwhile, here is a quick summary:</p>
+                <ul style="padding-left: 1.4rem; margin-bottom: 1rem;">
+                    <li>I hold a PhD in physics, specialising in Quantum Monte Carlo methods;</li>
+                    <li>I also studied pure mathematics through the 4th year at the Sorbonne (with a foot in the 5th year alongside École Normale Supérieure students, whom I deeply admire);</li>
+                    <li>I have a little over 25 years of varied, even chaotic post-high-school experience—the most relevant to mention being Stanford's CS236 Deep Generative Models taken online in 2021, right before ChatGPT came out. There are also many languages, my passion, though boasting about them would do me a disservice as I practise them with more enthusiasm than mastery.</li>
+                </ul>
+
+                <h3>Mindset</h3>
+                <ul style="padding-left: 1.4rem; margin-bottom: 0;">
+                    <li>I am probably an expert in something, though I do not know what, and I am not looking for recognition. I simply want to help by bringing whatever is useful, expertise or not.</li>
+                    <li>I have an ego, but I set it aside, and I would rather keep learning until my last breath than collect laurels.</li>
+                    <li>I am not chasing high salaries or high day rates. I do not turn them down! But I prioritise the comfort of doing good work and taking my time: we price missions by realised value, agreeing together on objective criteria to measure the value created. I only consider my work successful if you get your money's worth.</li>
+                    <li>I mostly work quietly on my own, yet I care about my colleagues and their well-being. I am also there to help them and share my experience whenever useful!</li>
+                </ul>
             </div>
         </section>
 
         <section id="news">
             <h2>News</h2>
+            <article class="news-article-card" style="margin-bottom: 1.5rem;">
+                <div class="news-article-header">
+                    <span class="news-card-date">2026-12-02</span>
+                    <h3 style="margin: 0.4rem 0 0 0;">Try 3D Sudoku</h3>
+                    <p class="news-article-subtitle">Finite fields, Skandalis exercise 5.15 and frugal agentic coding.</p>
+                </div>
+                <img src="images/sudoku_3d.webp" alt="Try 3D Sudoku" class="news-article-img">
+                <div class="news-article-body">
+                    <p>Here is a project I started 3 years ago, left on hold, and finally finished thanks to agentic coding—and above all thanks to a mathematics exercise.</p>
+                    <p><a href="sudoku-3d/index.html" style="color: #82b1ff; font-weight: 600;">You can play here. &rarr;</a> Here are the rules:</p>
+                    <ul style="padding-left: 1.4rem; margin-bottom: 0.9rem;">
+                        <li>You have an 8×8×8 grid.</li>
+                        <li>Each line along all 3 dimensions must contain the digits 1 to 8.</li>
+                        <li>Just like in the 2D version, there are also blocks, here of size 2×2×2, which must each contain the digits 1 to 8.</li>
+                    </ul>
+                    <p>Despite appearances, the difficulty is lower than classic 9×9 Sudoku, because the abundance of neighbours makes it easier to deduce the digit of an empty cell. The complexity mostly comes from the large number of cells.</p>
+                    <p>First, I want to credit mathematics professor Georges Skandalis for his excellent book Algèbre - Agrégation Interne (Calvage et Mounet): thanks to exercise 5.15 on page 164, I was able to unblock my grid-generation algorithm. Backtracking methods without finite fields generate grids very slowly, even on a fast machine.</p>
+                    <p>Note that language models code this algorithm easily, provided you point them to the trick! Otherwise, they default to backtracking.</p>
+                    <p>A quick word on ecology. For this code, I used 15% of a 5-hour token budget with Gemini 4 Hydrogen (medium). As long as you tell it to use finite fields, you get a solid result at that cost. I also specified no unnecessary external redirects (such as web fonts) to keep web traffic light.</p>
+                    <p>The interface is still a bit rough around the edges, and I apologise for that. For me, the goal was mainly an exercise in using agentic coding tools and exploring how to combine my maths background with them. I am sharing it in my showcase, but I do not want to pollute the planet with millions of tokens for tiny cosmetic tweaks. Still, I hope you enjoy exploring it!</p>
+                    <p style="margin-bottom: 0;"><strong>Feel free to check out my upcoming Services section (and 'How we work' already online). I also need to work from time to time. Thank you for your support! — Nicolas</strong></p>
+                </div>
+            </article>
+
             <article class="news-article-card">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-01</span>

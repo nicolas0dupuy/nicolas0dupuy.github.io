@@ -12,8 +12,9 @@
         <h1 class="sidebar-name">Nicolas Dupuy</h1>
         <p class="sidebar-title">Independent Researcher | PhD Computational Physics</p>
         <ul class="nav-links">
-            <li><a href="#home">Avale</a></li>
+            <li><a href="#home">Kodune</a></li>
             <li><a href="#work">Kuidas me töötame</a></li>
+            <li><a href="#services">Teenused</a></li>
             <li><a href="#news">Uudised</a></li>
             <li><a href="../sudoku-3d/index.html">Sudoku 3D</a></li>
             <li class="nav-contact-item"><a href="mailto:nicolas0dupuy@gmail.com" class="email-link">nicolas0dupuy@gmail.com</a></li>
@@ -37,7 +38,7 @@
         </div>
 
         <aside class="lang-note">
-            Nicolas on põnevusega keelte vastu ja on neid rohkem kui 20 aasta jooksul uurinud. Ta soovib tõlkida oma lehekülade need, mida ta armastab. Ta kasutab peamiselt kohalikke keelemudele, et vähendada oma süstuse jalajälge, läbib kõik tänu, õpib pidevalt ja palkab inimesi, kui saab, sest nad väärivad õitsevat majandust.
+            Nicolas on põnev sellest keeltest ja on neid uurinud enam kui 20 aasta jooksul. Ta soovib tõlkida oma lehti keeltesse, mida ta armastab. Ta kasutab peamiselt kohalikke keelemudele, et vähendada oma süsiniku jalajälge, kontrollib tõlkeid nii palju kui võimalik, jätkab õppimist ja palkab inimesi tõlkjaks, kui võimalik, sest nad väärivad edukat majandust.
         </aside>
 
         <section id="home" class="active-section">
@@ -51,13 +52,24 @@
                     <div class="news-carousel-track">
                         <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
                             <div class="news-card-img-container">
-                                <img src="../images/kansallismuseo_travaux.webp" alt="Kui Helsingi rahvusmuuseum lõpetab remont..." class="news-card-img">
+                                <img src="../images/sudoku_3d.webp" alt="Proovi 3D Sudoku" class="news-card-img">
+                                <span class="news-card-badge">Projekti</span>
+                            </div>
+                            <div class="news-card-content">
+                                <span class="news-card-date">2026-12-02</span>
+                                <h4 class="news-card-title">Proovi 3D Sudoku</h4>
+                                <p class="news-card-subtitle">Lõplised väärtuste kehad, Skandalis harjutus 5.15 ja säästlik agentlik programmimine.</p>
+                            </div>
+                        </a>
+                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                            <div class="news-card-img-container">
+                                <img src="../images/kansallismuseo_travaux.webp" alt="Kuna Helsingi Rahvusmuuseum lõpetab renoveerimise..." class="news-card-img">
                                 <span class="news-card-badge">Laadimisel</span>
                             </div>
                             <div class="news-card-content">
                                 <span class="news-card-date">2026-12-01</span>
-                                <h4 class="news-card-title">Kui Helsingi rahvusmuuseum lõpetab remont...</h4>
-                                <p class="news-card-subtitle">...siin aland ma oma veebilehe</p>
+                                <h4 class="news-card-title">Kuna Helsingi Rahvusmuuseum lõpetab renoveerimise...</h4>
+                                <p class="news-card-subtitle">...ma alustan tööga oma veebilehel.</p>
                             </div>
                         </a>
                     </div>
@@ -65,20 +77,21 @@
                 </div>
                 <div class="carousel-indicators">
                     <span class="indicator-dot active" onclick="goToCarouselSlide(0)"></span>
+                    <span class="indicator-dot" onclick="goToCarouselSlide(1)"></span>
                 </div>
             </div>
 
             <div class="intro-cadre">
                 <h2>Tere!</h2>
-                <p style="color: #b0b0b0; margin-bottom: 1rem;">...minu veebilehele, mis on laadimisel — minu isikliku inseneri ja teaduri tööd, ning minu isiklikud projektid.</p>
-                <p>Tänan, et külastad minu lehte. Siin leiad:</p>
+                <p style="color: #b0b0b0; margin-bottom: 1rem;">...minu veebilehele, mis on veel ehituses — esitlus minu tööst iseseisva insenerina ja teadurina ning minu isiklikest projektidest.</p>
+                <p>Tänan teid, et külastasite minu lehte. Siin leiate:</p>
                 <ul style="margin-top: 0.4rem; margin-bottom: 1rem; padding-left: 1.4rem;">
-                    <li>minu teenused andmeteaduses, teadussaadades ja õpetamises/õpetamises (peagi);</li>
-                    <li>minu professionaalse ja veidi isikliku portree (peagi);</li>
-                    <li>minu uudiseid ja projekte.</li>
+                    <li>minu teenused andmetete, teadusuuringute ja õpetamise valdkonnas;</li>
+                    <li>minu professionaalne ja veidi isiklik portree (ebamaks);</li>
+                    <li>minu uudiseid ja projektide esitlus.</li>
                 </ul>
-                <p>See veebileht on ehitatud koos Google'i agentiiviga Antigravity, mis kasutab peamiselt Gemini 4 Hydrogen mudelit, koos kohalike mudelitega, mille autorite ma austan: TranslateGemma ja Gemma 3 (Google), Lapa (lapa-llm, Ukraina keele jaoks) ja EuroLLM (EuroLLM konsortsium) meie Euroopa testide jaoks.</p>
-                <p>Ma püüan võtta keskkuskaitse lähenemist, aktsepteerides veidi ebakujulisust, piirates kosmeetilisi muutusi, et vältida tarbetuid tokeni kasutamise, valides kerki mudeleid ning püüdes endiselt aeg-ajalt koodida (ma õppisin JavaScripti, ning ma mul on ka mõned PHP-d!). Tänan sinu kannatlikkust — ma loodan, et sinu külastus on meeldiv ja sa leiad, mida sa otsid.</p>
+                <p>See veebileht on ehitatud koos Google'i agentilise IDE Antigravity, peamiselt Gemini 4 Hydrogen mudeliga, koos kohalike mudelitega, mille autorite ma soovitan austada: TranslateGemma ja Gemma 3 (Google), Lapa (lapa-llm, Ukraina jaoks) ja EuroLLM (EuroLLM konsortsium) meie Euroopa testide jaoks.</p>
+                <p>Ma püüan võtta keskkonnasõbraliku lähenemist, aktsepteerides tegevuse ebakujulikkust, piiramaks kaunistamist, et vältida tarbetuid tokeni tarbimisi, valides kergeid mudele, ja püüan endiselt endiselt koodida (ma õppisin arendama JavaScriptis, ja mul on isegi mälus PHP!). Aitäh teie kannatlikkuse eest — ma loodan, et teie külastus on meeldiv ja et leiate, mida otsite.</p>
                 <p style="margin-bottom: 0;"><strong>Naudi külastust! Kontakt: nicolas0dupuy@gmail.com</strong></p>
             </div>
 
@@ -86,7 +99,7 @@
             <a href="../sudoku-3d/index.html" class="project-card-simple">
                 <div>
                     <strong>Sudoku 3D</strong>
-                    <div style="font-size: 0.9rem; color: #b0b0b0;">Esimene projekt peagi selles kaustas.</div>
+                    <div style="font-size: 0.9rem; color: #b0b0b0;">Esimese projekti tulemas selles kaustas.</div>
                 </div>
                 <span>&rarr;</span>
             </a>
@@ -95,33 +108,100 @@
         <section id="work">
             <div class="intro-cadre">
                 <h2>Kuidas me töötame</h2>
-                <p>Kas sa soovid koostööd? Tänan sinu usaldust! Siin on mõned põhilised asjad, mis mu töös on:</p>
+                <p>Kas soovite koostööd? Aitäh teie usu eest! Siin on minu töö põhiaspektide kokkuvõte mõne lausena.</p>
                 <ol style="padding-left: 1.4rem; line-height: 1.65; margin-bottom: 1rem;">
-                    <li style="margin-bottom: 0.55rem;">Ma olen saadaval, et aidata sul, et sa saaksid rohkem tööd, iseseisvalt ja asünkronselt.</li>
-                    <li style="margin-bottom: 0.55rem;">Ma püüan töötada aeg-ajalt, ning saame hinnata missioonide väärtust, mitte päeva eest. See annab mulle võimaluse korralikult planeerida, ning ilma sinu lisakulus.</li>
-                    <li style="margin-bottom: 0.55rem;">Ma olen hea, et võtan vastu erinevaid ülesandeid, alates lihtsatest kuni keerukateni, olenemata valdkonnast.</li>
-                    <li style="margin-bottom: 0.55rem;">Ma töötan ilma egoga, sest mul on hea meel õppida kõigilt, ning ma armastan uute valdkondade avastamist.</li>
-                    <li style="margin-bottom: 0.55rem;">Ma töötan peamiselt kaugelt, hoolides oma kolleegidest, ning andes oma tööd selgesse, õpetavasse vormis.</li>
-                    <li style="margin-bottom: 0.55rem;">Ma kasutan AI-mudele, millel on suurem keskendumine turvalisusele ja keskkuskaitsele. Muidugi, ma kontrollin iga väljundit – isegi rohkem, kui mina ise –, ning ma ei edasta (suunata) ühtki oma andmeid mudelitele, mis on isoleeritud minu masinale.</li>
-                    <li style="margin-bottom: 0.55rem;">Me töötame täis läbumeelsuses, hoistades teineteist teadlas, ning mitte-oluliste ühtede suhtes.</li>
-                    <li>Me hoiame administraatorid väikeseks, töödes kasutades ülema ettevõtet (portage salarial / EoR), ning me ei tee kohtumisi, kui see on tegelikult vajalik.</li>
+                    <li style="margin-bottom: 0.55rem;">Ma teen välisel toetusena, et aidata teil hallata rohkem ülesandeid koos teie meeskonnadega, iseseisvalt ja asünkroonselt.</li>
+                    <li style="margin-bottom: 0.55rem;">Ma eelistan aegrupi ja põhjalikku lähenemist, ning hinna kujustame väärtuse järgi, mitte päevade järgi. See võimaldab mul mugavalt planeerida aega ja tööd, ilma lisakulus teie jaoks.</li>
+                    <li style="margin-bottom: 0.55rem;">Ma olen valmis võtma vastu laia valiku ülesandeid, alates lihtsaimatest kuni kõige keerulisemate, olenemata valdkonnast.</li>
+                    <li style="margin-bottom: 0.55rem;">Ma teen tööd ilma egoga, sest mul on hea meel õppida kõigilt ja ma armastan uute valdkondade avastamist.</li>
+                    <li style="margin-bottom: 0.55rem;">Ma teen peamiselt kaugelt, hoolides oma kolleegidest ja andes oma tööd selgelt ja õpetlikult üle.</li>
+                    <li style="margin-bottom: 0.55rem;">Ma kasutan AI-tööriistu, keskendudes turvalisusele ja ökoloogilisele vastutusele. Muidugi, ma kontrollin hoolikalt iga väljundit – isegi rohkem kui oma tööd – ja ma ei edasta (suuna või kaudselt) kunagi teie andmeid mudelitele, mis on isoleeritud minu kohalisel masinal.</li>
+                    <li style="margin-bottom: 0.55rem;">Me töötame täielisel läbilaskmisel, informeerides üksteist igast takistusest või ootamatest sündmustest.</li>
+                    <li>Me vähendame administratiivset koormust, töötades kaubandusliku ettevõtte kaudu (portage salarial / EoR), ja hooldame kohtumisi ainult siis, kui on tegelikult vajalik.</li>
                 </ol>
-                <p style="margin-bottom: 0;"><strong>Sa leiad minu peamised pakkumised 'Teenused' osast (peagi), kuid ma olen juba valmis aidama!</strong></p>
+                <p style="margin-bottom: 0;"><strong>Leiate minu peamised pakkumised 'Teenused' osast, ja ma olen juba valmis aidama!</strong></p>
+            </div>
+        </section>
+
+                <section id="services">
+            <div class="intro-cadre">
+                <h2>Teenused</h2>
+                <p>Ma kirjutan oma teenuste pakkumise kohta hiljem detailsemalt; samas, lase mul välja selgitada peamised valdkonnad. Palun võtke minuga ühendust vajaduste korral: (<a href="mailto:nicolas0dupuy@gmail.com" style="color: #82b1ff;">nicolas0dupuy@gmail.com</a>)</p>
+
+                <div class="services-two-cols">
+                    <div class="service-col-box">
+                        <h3>Andme- ja digitaalsed keskkonnad</h3>
+                        <ul>
+                            <li><strong>Andmeteadus</strong>: alates andmete esialgsest kogumisest ja puhastamisest kuni analüüsi, numbriliste mudelite, masinõppe ja hüpoteeside testimiseni.</li>
+                            <li><strong>Agentide arendamine ja generatiivsed mudelid</strong>: kohalike või pilvega ühned agentide töövoode, sealhulgas LLM töövoode, pildi ja videotöövoode (ComfyUI) ning sügavõppe arendamine. Ma pannes erilist rõhku teie juhendamisele, et vähendada keskkonna mõju.</li>
+                            <li><strong>Google Cloud (GCP) keskkonnad</strong>: Google Cloud Platform keskkondade seadmine andmete analüüsi, masinõppe ja BI jaoks.</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-col-box">
+                        <h3>Uurimine, Matemaatika ja Opetamine</h3>
+                        <ul>
+                            <li><strong>Matemaatiline abi</strong>: Numbriliste meetodite arendamine arvandite nägemises, meditsiini pildistamises, signaalide töötlemises, kvantitatiivses finantsis ja genereerivas mudelis...</li>
+                            <li><strong>Teadustöö</strong>: Abistamine bibliograafilises uuringutes ja kirjanduse sünteesis.</li>
+                            <li><strong>Opetamisvahendid</strong>: Abistamine teadusalaste ja digitaalsete valdkondade ülikooli ja professionaalsete kursuste materjalide valmistamises.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Akadeemiline taust (ülevaade)</h3>
+                <p>Ma kirjutan oma akadeemilise teekonna kohta hiljem lähemalt. Praegu on siin kiire ülevaade:</p>
+                <ul style="padding-left: 1.4rem; margin-bottom: 1rem;">
+                    <li>Mul on füüsika doktorikraad, erialas kvantravimismõtlemise meetodid;</li>
+                    <li>Mul on ka bakalaurealit pure matemaatikas Sorbonnes (nagu 4. aastal, koos École Normale Supérieure'i tudengitega, keda ma väga austan);</li>
+                    <li>Mul on umbes 25 aasta pikkune erinevate, isegi keeruliste, post-gümnaasiumi kogemus – kõige relevantsem on Stanford'i CS236 Deep Generative Models, mille ma õppisin 2021. aastal, just enne ChatGPT'i ilmumist. Mul on ka palju keeli, mis on mu huvi, kuigi nende mainimine ei ole mulle kasulik, sest ma harjun, et neid kasutada suuremas põnevusega, mitte ainult pädevusega.</li>
+                </ul>
+
+                <h3>Mõtlemisviis</h3>
+                <ul style="padding-left: 1.4rem; margin-bottom: 0;">
+                    <li>Ma usun, et olen midagi, millega olen tegelemis, kuigi ma ei tea, mis, ja ma ei otsi tunnust. Ma tahan lihtsalt aidata, tuues mis tahes kasulikku asju, olgu see asjakohane või mitte.</li>
+                    <li>Mul on ego, aga ma seda kõrvale pannen, ja mul on parem pidevalt õppida, kuni ma saan surmaga, kui lihtsalt saada tunnust.</li>
+                    <li>Ma ei otsi kõrgeid palganumbreid ega kõrgeid päevapalgasid. Ma ei keela neid! Aga ma prioriteedin hea töö tegemise ja aja võtmist: me hindame missioone realiseeritud väärtuse järgi, kooskõlas, et kokku leppida, mille järgi väärtust mõõta. Ma pean oma tööd ainult õigeks, kui sa saavutad oma raha eest väärtust.</li>
+                    <li>Ma töötan peamiselt ise, aga ma hoolen oma kolleegide ja nende heaolu üle. Ma olen ka seal, et aidata neid ja jagada oma kogemusi, kui need on kasulikud!</li>
+                </ul>
             </div>
         </section>
 
         <section id="news">
             <h2>Uudised</h2>
+            <article class="news-article-card" style="margin-bottom: 1.5rem;">
+                <div class="news-article-header">
+                    <span class="news-card-date">2026-12-02</span>
+                    <h3 style="margin: 0.4rem 0 0 0;">Proovi 3D Sudoku</h3>
+                    <p class="news-article-subtitle">Lõplised väärtuste kehad, Skandalis harjutus 5.15 ja säästlik agentlik programmimine.</p>
+                </div>
+                <img src="../images/sudoku_3d.webp" alt="Proovi 3D Sudoku" class="news-article-img">
+                <div class="news-article-body">
+                    <p>Siin on projekt, mille ma alustasin 3 aastat tagasi, mis jäi seisma, ja lõpetasin lõpuks, tänu agentlikule programmimisele—ja peamiselt tänu matemaatlikule harjutusele.</p>
+                    <p><a href="../sudoku-3d/index.html" style="color: #82b1ff; font-weight: 600;">Sa võid mängida siin. &rarr;</a> Siin on reeglid:</p>
+                    <ul style="padding-left: 1.4rem; margin-bottom: 0.9rem;">
+                        <li>Sul on 8×8×8 ruut.</li>
+                        <li>Igal rull 3 mõõtme pikkuses peab olema numbrid 1 kuni 8.</li>
+                        <li>Sarnaselt 2D versioonile, on siin ka 2×2×2 suurusega blokid, mis peavad igas peale numbrid 1 kuni 8.</li>
+                    </ul>
+                    <p>Kontrasti tõttu on keerukus väiksem kui klassikalises 9×9 Sudokos, sest ümbritsevate numbrite rohkus teeb tühi ruudu numbri arvamise lihtsaks. Peamine keerukus tuleneb suurest arvust ruute.</p>
+                    <p>Esite, ma tahan kiitma matemaatika professor Georges Skandalist tema suurepärase raamiku Algèbre - Agrégation Interne (Calvage et Mounet) eest: tänu harjutusele 5.15 lehel 164, sain ma oma ruutide genereerimise algoritmi taastada. Tagasi minevad meetodid ilma piirväljadeta genereerivad ruute väga aeglaselt, isegi kiirmasinil.</p>
+                    <p>Märkige, et keelmudelid saavad seda algoritmi hõlpsasti, kui te neid õigesti juhendate! Muu ajal tagasi minevad meetodid on väärt vähe, sest need on väga aeglasel.</p>
+                    <p>Lühikese sõna keskkonna kohta. Selle koodi jaoks kasutasin 15% 5-tunnist tokeni budžettist, kasutades Gemini 4 Hydrogen (medium). Kui te selgitate, et kasutada piirvälju, on sa saavutanud hea tulemuse sellega. Ma määtsin ka, et ei kasutada lisasid, et veebiliiklus oleks kerge.</p>
+                    <p>Liides on endiselt natuke võrdlemisi, ja ma olen selle eest vabandanud. Minu jaoks oli peamine ülesanne kasutada agentlikke programmeerimise vahendeid ja avastada, kuidas minuga neid kombineerida. Ma jagan seda oma näitussaal, aga ma ei soovi, et miljoneid tokeneid kasutaks väikesi kosmeetilisi muutusi. Muidugi, ma loodan, et te naudite selle avastamist!</p>
+                    <p style="margin-bottom: 0;"><strong>Palun vaata minu tulevaset Services (ja 'How we work' juba veebis). Mul on ka aeg-ajalt vaja tööd teha. Aitäh toetuse eest! — Nicolas</strong></p>
+                </div>
+            </article>
+
             <article class="news-article-card">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-01</span>
-                    <h3 style="margin: 0.4rem 0 0 0;">Kui Helsingi rahvusmuuseum lõpetab remont...</h3>
-                    <p class="news-article-subtitle">...siin aland ma oma veebilehe</p>
+                    <h3 style="margin: 0.4rem 0 0 0;">Kuna Helsingi Rahvusmuuseum lõpetab renoveerimise...</h3>
+                    <p class="news-article-subtitle">...ma alustan tööga oma veebilehel.</p>
                 </div>
-                <img src="../images/kansallismuseo_travaux.webp" alt="Kui Helsingi rahvusmuuseum lõpetab remont..." class="news-article-img">
-                <p class="news-article-caption">Finlandi rahvusmuuseum (Kansallismuseo), Helsingi. Foto: Mikkoau (Wikimedia Commons, CC BY-SA 4.0).</p>
+                <img src="../images/kansallismuseo_travaux.webp" alt="Kuna Helsingi Rahvusmuuseum lõpetab renoveerimise..." class="news-article-img">
+                <p class="news-article-caption">Helsingi Rahvusmuuseum (Kansallismuseo), Helsingi. Foto: Mikkoau (Wikimedia Commons, CC BY-SA 4.0).</p>
                 <div class="news-article-body">
-                    <p style="margin: 0;">Ma valisin fotot, millel on Finlandi rahvusmuuseum Helsingis, sest ma olen aastaid oodanud selle taastamist, ja nagu ma kirjutan, jääb alles mõned kuud. Minu veebilehele on töö pidev, ja ma püüan olla pidevalt ehitamas ja ümber ehitamas. Küll aga tahan ma sind vastu võtta ja ma loodan, et sa naudid siin!</p>
+                    <p style="margin: 0;">Ma valisin Helsingi Rahvusmuuseumi, Soome, pildi, sest ma ootan selle uuesti avamist juba aastaid, ja kui ma kirjutaksin neid ridade, on alles mõned kuud jäänud. Minu veebilehele, töö on pidepõhine, ja ma jäädan avatud, olles ise pidevalt ehituse ja taastamise all. Mõlemalt, ma soovin teid tervitada ja ma loodan, et te naudite seda!</p>
                 </div>
             </article>
         </section>

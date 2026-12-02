@@ -56,25 +56,31 @@
       </header>
 
       <div class="variant-grid" role="radiogroup" aria-label="Variante de Sudoku">
-        <button type="button" class="variant-card active" data-variant="cube8" aria-pressed="true">
-          <svg class="variant-icon" viewBox="0 0 28 28" aria-hidden="true">
-            <rect x="5" y="5" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
-            <rect x="9" y="9" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
-          </svg>
-          <span class="variant-title">Cube 8×8×8</span>
-          <span class="variant-desc">512 cases · Blocs 2³ · 1–8</span>
-        </button>
+        <div class="variant-card-wrap">
+          <button type="button" class="variant-card active" data-variant="cube8" aria-pressed="true">
+            <svg class="variant-icon" viewBox="0 0 28 28" aria-hidden="true">
+              <rect x="5" y="5" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <rect x="9" y="9" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
+            </svg>
+            <span class="variant-title">Cube 8×8×8</span>
+            <span class="variant-desc">512 cases · Blocs 2³ · 1–8</span>
+          </button>
+          <button type="button" class="variant-help" aria-label="Règles du Cube 8×8×8">?<span class="variant-rules-tooltip">Variante du Sudoku dans l'espace à 3 dimensions. Chaque ligne horizontale, verticale, ou hauteur, ainsi que les cubes 2x2x2 recouvrant l'espace, doivent comporter les nombres de 1 à 8.</span></button>
+        </div>
 
-        <button type="button" class="variant-card" data-variant="crystal5" aria-pressed="false">
-          <svg class="variant-icon" viewBox="0 0 28 28" aria-hidden="true">
-            <polygon points="14,3 24,9 24,19 14,25 4,19 4,9" fill="none" stroke="currentColor" stroke-width="1.6"/>
-            <line x1="14" y1="3" x2="14" y2="14" stroke="currentColor" stroke-width="1.4" opacity="0.6"/>
-            <line x1="24" y1="19" x2="14" y2="14" stroke="currentColor" stroke-width="1.4" opacity="0.6"/>
-            <line x1="4" y1="19" x2="14" y2="14" stroke="currentColor" stroke-width="1.4" opacity="0.6"/>
-          </svg>
-          <span class="variant-title">Cristal 5×5×5</span>
-          <span class="variant-desc">125 cases · 60° · 1–5</span>
-        </button>
+        <div class="variant-card-wrap">
+          <button type="button" class="variant-card" data-variant="crystal5" aria-pressed="false">
+            <svg class="variant-icon" viewBox="0 0 28 28" aria-hidden="true">
+              <polygon points="14,3 24,9 24,19 14,25 4,19 4,9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <line x1="14" y1="3" x2="14" y2="14" stroke="currentColor" stroke-width="1.4" opacity="0.6"/>
+              <line x1="24" y1="19" x2="14" y2="14" stroke="currentColor" stroke-width="1.4" opacity="0.6"/>
+              <line x1="4" y1="19" x2="14" y2="14" stroke="currentColor" stroke-width="1.4" opacity="0.6"/>
+            </svg>
+            <span class="variant-title">Cristal 5×5×5</span>
+            <span class="variant-desc">125 cases · 60° · 1–5</span>
+          </button>
+          <button type="button" class="variant-help" aria-label="Règles du Cristal 5×5×5">?<span class="variant-rules-tooltip variant-rules-tooltip-right">Sudoku rhomboédrique à 60° (125 cases). Chaque ligne selon les 3 axes du cristal et selon la grande diagonale (1,1,1) doit comporter les nombres de 1 à 5.</span></button>
+        </div>
       </div>
 
       <section class="card">

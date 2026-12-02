@@ -13,7 +13,8 @@
         <p class="sidebar-title">Independent Researcher | PhD Computational Physics</p>
         <ul class="nav-links">
             <li><a href="#home">Domů</a></li>
-            <li><a href="#work">Jak pracuji</a></li>
+            <li><a href="#work">Jak pracujeme</a></li>
+            <li><a href="#services">Služby</a></li>
             <li><a href="#news">Zprávy</a></li>
             <li><a href="../sudoku-3d/index.html">Sudoku 3D</a></li>
             <li class="nav-contact-item"><a href="mailto:nicolas0dupuy@gmail.com" class="email-link">nicolas0dupuy@gmail.com</a></li>
@@ -37,7 +38,7 @@
         </div>
 
         <aside class="lang-note">
-            Nicolas je nadšený z jazyků a více než 20 let se věnuje jejich studiu. Chce přeložit své stránky do jazyků, které miluje. Hlavně používá lokální modely, aby snížil svůj uhlíkový stopa, důkladně kontroluje, neustále se vzdělává a kdykoli to je možné, najímá odborníky, protože si zaslouží prosperující ekonomiku.
+            Nicolas je vášnivý nadšencem jazyků a studuje je po více než 20 let. Chce přeložit své stránky do jazyků, které má rád. V الغالب využívá lokální jazykové modely, aby snížil svou uhlíkovou stopu, důkladně kontroluje, neustále se učí a najímá lidské překladatele, kdykoli to je možné, protože si to zaslouží.
         </aside>
 
         <section id="home" class="active-section">
@@ -51,13 +52,24 @@
                     <div class="news-carousel-track">
                         <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
                             <div class="news-card-img-container">
-                                <img src="../images/kansallismuseo_travaux.webp" alt="Jak finské národní muzeum dokončuje své rekonstrukce..." class="news-card-img">
+                                <img src="../images/sudoku_3d.webp" alt="Zahrajte si 3D Sudoku" class="news-card-img">
+                                <span class="news-card-badge">Projekt</span>
+                            </div>
+                            <div class="news-card-content">
+                                <span class="news-card-date">2026-12-02</span>
+                                <h4 class="news-card-title">Zahrajte si 3D Sudoku</h4>
+                                <p class="news-card-subtitle">Finité pole, cvičení 5.15 od Skandalise a efektivní agentační kódování.</p>
+                            </div>
+                        </a>
+                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                            <div class="news-card-img-container">
+                                <img src="../images/kansallismuseo_travaux.webp" alt="Jak finišuje rekonstrukce Národního muzea v Helsinkách..." class="news-card-img">
                                 <span class="news-card-badge">Stavba</span>
                             </div>
                             <div class="news-card-content">
                                 <span class="news-card-date">2026-12-01</span>
-                                <h4 class="news-card-title">Jak finské národní muzeum dokončuje své rekonstrukce...</h4>
-                                <p class="news-card-subtitle">...začínám s prací na svém webu.</p>
+                                <h4 class="news-card-title">Jak finišuje rekonstrukce Národního muzea v Helsinkách...</h4>
+                                <p class="news-card-subtitle">...začínám pracovat na svém webu.</p>
                             </div>
                         </a>
                     </div>
@@ -65,20 +77,21 @@
                 </div>
                 <div class="carousel-indicators">
                     <span class="indicator-dot active" onclick="goToCarouselSlide(0)"></span>
+                    <span class="indicator-dot" onclick="goToCarouselSlide(1)"></span>
                 </div>
             </div>
 
             <div class="intro-cadre">
                 <h2>Vítejte...</h2>
-                <p style="color: #b0b0b0; margin-bottom: 1rem;">...na mém webu ve výstavbě — prezentace mé práce jako nezávislého inženýra a výzkumníka, a také mé osobní projekty.</p>
-                <p>Děkuji za návštěvu. Zde najdete:</p>
+                <p style="color: #b0b0b0; margin-bottom: 1rem;">...na mém webu, který je ve výstavbě — prezentaci mé práce jako nezávislého inženýra a výzkumníka, a mých osobních projektů.</p>
+                <p>Děkujeme, že jste navštívili mou stránku. Zde najdete:</p>
                 <ul style="margin-top: 0.4rem; margin-bottom: 1rem; padding-left: 1.4rem;">
-                    <li>mé služby v oblasti datové vědy, vědeckého výzkumu a výuky/prezentací (brzy);</li>
-                    <li>můj profesionální a lehce osobní portrét (brzy);</li>
-                    <li>můj přehled zpráv a projektů.</li>
+                    <li>mé služby v oblasti datové vědy, vědeckého výzkumu a výuky/prezentací;</li>
+                    <li>můj profesionální a lehce osobní portrét (čeká na vás);</li>
+                    <li>můj zpravodaj a projektová prezentace.</li>
                 </ul>
-                <p>Tento web je postaven paralelně pomocí Antigravity, hlavně s modelem Gemini 4 Hydrogen, a také s lokálními modely, jejichž autory chci respektovat, protože to je pro něctivo. Používám TranslateGemma a Gemma 3 (Google), Lapa (lapa-llm, pro ukrajinu) a EuroLLM (EuroLLM consortium) pro naše evropské testy.</p>
-                <p>Snažím se o ekologicky odpovědný přístup tím, že přijímám určitou míru nedokonalosti v práci, omezuji kosmetické úpravy, abych se vyhnul zbytečné spotřebě tokenů, vybírám lehké modely a přesto se snažím občas psát kód (Naučil jsem se programovat v JavaScriptu a mám i nějaké vzpomínky na PHP!). Děkuji za trpělivost — doufám, že vám návštěva bude příjemná a že najdete, co hledáte.</p>
+                <p>Tento web je postaven paralelně pomocí agentického IDE Antigravity od Google, hlavně s modelem Gemini 4 Hydrogen, spolu s lokálními modely, autorů kterých chci respektovat, protože to je pro něctivé, a to jsou TranslateGemma a Gemma 3 (Google), Lapa (lapa-llm, pro ukrajinu), a EuroLLM (EuroLLM consortium) pro naše evropské testy.</p>
+                <p>Snažím se aplikovat ekologický přístup tím, že přijímám určitou míru nedokonalosti ve své práci, omezuji kosmetické úpravy, abych zabránil zbytečné spotřebě tokenů, vybírám lehké modely a stále se snažím občas pracovat sám (Naučil jsem se programovat v JavaScriptu a mám i nějaké vzpomínky na PHP!). Děkuji za vaši trpělivost — doufám, že vám návštěva bude příjemná a že najdete, co hledáte.</p>
                 <p style="margin-bottom: 0;"><strong>Užijte si návštěvu! Kontakt: nicolas0dupuy@gmail.com</strong></p>
             </div>
 
@@ -86,7 +99,7 @@
             <a href="../sudoku-3d/index.html" class="project-card-simple">
                 <div>
                     <strong>Sudoku 3D</strong>
-                    <div style="font-size: 0.9rem; color: #b0b0b0;">První projekt brzy v této podřízené složce.</div>
+                    <div style="font-size: 0.9rem; color: #b0b0b0;">První projekt čeká ve této podřízené složce.</div>
                 </div>
                 <span>&rarr;</span>
             </a>
@@ -94,34 +107,101 @@
 
         <section id="work">
             <div class="intro-cadre">
-                <h2>Jak pracuji</h2>
-                <p>Zvažujete spolupráci? Děkuji za důvěru! Zde jsou základní pilíře mé práce v několika řádcích.</p>
+                <h2>Jak pracujeme</h2>
+                <p>Zvažujete spolupráci? Děkuji za vaši důvěru! Zde jsou základní principy mé práce.</p>
                 <ol style="padding-left: 1.4rem; line-height: 1.65; margin-bottom: 1rem;">
-                    <li style="margin-bottom: 0.55rem;">Pomáhám vám s úkoly ve spolupráci s vašimi týmy, autonomně a asynchronně.</li>
-                    <li style="margin-bottom: 0.55rem;">Preferuji pomalý a pečlivý postup a ceny stanovujeme podle hodnoty, nikoli za den. To mi umožňuje organizovat svůj čas a pracovat pohodlně, bez dalších nákladů.</li>
-                    <li style="margin-bottom: 0.55rem;">Rád se ujímám široké škály úkolů, od nejjednodušších po nejkomplexnější, bez ohledu na obor.</li>
-                    <li style="margin-bottom: 0.55rem;">Pracuji bez ega, protože si vážím učení od každého a ráda objevuji nové oblasti.</li>
-                    <li style="margin-bottom: 0.55rem;">Pracuji především na dálku, přičemž dbám na své kolegy a předávám svou práci jasně a pedagogicky.</li>
-                    <li style="margin-bottom: 0.55rem;">Používám AI nástroje s důrazem na bezpečnost a ekologickou odpovědnost. Jak je obvyklé, důkladně ověřuji každý výstup, a to i více než svou vlastní práci, a nikdy neposílám (přímo nebo nepřímo) žádná vaše data do modelů, které jsou izolované na mém lokálním stroji.</li>
-                    <li style="margin-bottom: 0.55rem;">Pracujeme s plnou transparentností, informujeme se o případných problémech nebo neočekávaných událostech.</li>
-                    <li>Minimalizujeme administrativní zátěž tím, že pracujeme přes společnost (portage salarial / EoR), a schůzky jsou pouze nutné.</li>
+                    <li style="margin-bottom: 0.55rem;">Vstupuji jako externí podpora, abych vám pomohl zvládnout více úkolů spolu s vašimi týmy, autonomně a asynchronně.</li>
+                    <li style="margin-bottom: 0.55rem;">Preferuji pomalý a pečlivý postup, a ceny můžeme stanovit na základě hodnoty, a ne na základě dne. Tím mi umožním organizovat svůj čas a pracovat pohodlně, bez jakýchkoli dodatečných nákladů.</li>
+                    <li style="margin-bottom: 0.55rem;">Jsem připraven pracovat na široké škále úkolů, od těch nejjednodušších po ty nejsložitější, bez ohledu na obor.</li>
+                    <li style="margin-bottom: 0.55rem;">Pracuji bez ega, protože se rád učím od každého a miluji objevování nových oblastí.</li>
+                    <li style="margin-bottom: 0.55rem;">Pracuji převážně na dálku, přičemž pečuji o své kolegy a předávám svou práci jasně a pedagogicky.</li>
+                    <li style="margin-bottom: 0.55rem;">Používám AI nástroje s důrazem na bezpečnost a ekologickou odpovědnost. Jak je očekáváno, důsledně kontroluji každý výstup — a dokonce i víc, než je pro mou vlastní práci — a nikdy nepřenáším (přímo ani nepřímo) žádná data, která pocházejí od vás, na modely, které jsou izolované na mém lokálním stroji.</li>
+                    <li style="margin-bottom: 0.55rem;">Pracujeme v plné transparentnosti, informujeme se o každých potížích nebo nepředvídatelných událostech.</li>
+                    <li>Minimalizujeme administrativní náklady tím, že pracujeme přes společnost (portage salarial / EoR), a schůzky se konají jen, pokud je to opravdu nutné.</li>
                 </ol>
-                <p style="margin-bottom: 0;"><strong>Můj hlavní sortiment najdete v sekci 'Služby' (brzy), i když jsem již připraven pomoci!</strong></p>
+                <p style="margin-bottom: 0;"><strong>Najdete zde mé hlavní nabídky v sekci 'Služby', a já jsem již připraven vám pomoci!</strong></p>
+            </div>
+        </section>
+
+                <section id="services">
+            <div class="intro-cadre">
+                <h2>Služby</h2>
+                <p>Budu detailně popisovat mé služby v budoucnu; do té doby, prosím, uveďte hlavní oblasti. Neváhejte mě kontaktovat ohledně potřeb v: (<a href="mailto:nicolas0dupuy@gmail.com" style="color: #82b1ff;">nicolas0dupuy@gmail.com</a>)</p>
+
+                <div class="services-two-cols">
+                    <div class="service-col-box">
+                        <h3>Data & Digitální prostředí</h3>
+                        <ul>
+                            <li><strong>Data science</strong>: od počáteční sběru a čištění dat až po analýzu, numerické modelování, strojové učení a testování hypotéz.</li>
+                            <li><strong>Vývoj agentů a generativních modelů</strong>: budování lokálních nebo cloud-spojených agentních systémů, včetně workflow založených na LLM, a také pipeline pro zpracování obrázků a videa (ComfyUI), a vývoj hlubokého učení. Důraz kladu na minimalizaci dopadu na životní prostředí.</li>
+                            <li><strong>Prostředí Google Cloud (GCP)</strong>: Nastavení prostředí Google Cloud Platform pro analýzu dat, strojové učení a BI.</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-col-box">
+                        <h3>Výzkum, Matematika a Výuka</h3>
+                        <ul>
+                            <li><strong>Matematická pomoc</strong>: Vývoj numerických metod v počítačové vizi, lékařské zobrazování, zpracování signálů, kvantitativní financování, generativních modelech...</li>
+                            <li><strong>Vědecké sledování</strong>: Pomoc s bibliografickým výzkumem a syntézou literatury.</li>
+                            <li><strong>Výukové materiály</strong>: Pomoc při vytváření univerzitních a profesních výukových materiálů v vědeckých a digitálních oblastech.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Akademické zázemí (shrnutí)</h3>
+                <p>Podrobněji popíšu svůj akademický postup později. Zatím zde je rychlé shrnutí:</p>
+                <ul style="padding-left: 1.4rem; margin-bottom: 1rem;">
+                    <li>Mám doktorát z fyziky, specializující se na kvantové metody Monte Carlo;</li>
+                    <li>Také jsem studoval čistou matematiku až do 4. ročníku na Sorbonne (s možností asistovat studentům École Normale Supérieure, které velmi obdivuji);</li>
+                    <li>Mám více než 25 let zkušeností z různých oblastí, a to i chaotických, po střední škole – nejrelevantnější je kurz CS236 Deep Generative Models na Stanfordu, který jsem absolvoval online v roce 2021, těsně před uvedením ChatGPT. Také ovládám mnoho jazyků, ale chválování by mě pouze urazilo, protože je praktikuji s větší nadšením, než s mistrovským ovládáním.</li>
+                </ul>
+
+                <h3>Myšlenkový přístup</h3>
+                <ul style="padding-left: 1.4rem; margin-bottom: 0;">
+                    <li>Pravděpodobně jsem odborník v něčem, ale nevím, co, a nechci žádnou uznání. Chci pouze pomáhat tím, co je užitečné, ať už je to odborné znalosti, nebo ne.</li>
+                    <li>Mám ego, ale dávám ho stranou, a raději se budu učit, dokud nezemřu, než abych sbíral uznání.</li>
+                    <li>Nevím, že hledám vysoké platy nebo vysoké denní sazby. Neodmítám! Ale upřednostňuji pohodlí, když pracuji na dobrých projektech a mám dost času: cena projektů se odvíjí od reálné hodnoty, a společně se dohodneme na objektivních kritériích, podle kterých můžeme hodnotu měřit. Uznávám svou práci jen tehdy, když dosáhnete výsledku, za který jste si zasloužili.</li>
+                    <li>Většinou pracuji sám, ale starám se o své kolegy a jejich blaho. Také jsem tu, abych jim pomohl a sdílel své zkušenosti, pokud jsou užitečné!</li>
+                </ul>
             </div>
         </section>
 
         <section id="news">
             <h2>Zprávy</h2>
+            <article class="news-article-card" style="margin-bottom: 1.5rem;">
+                <div class="news-article-header">
+                    <span class="news-card-date">2026-12-02</span>
+                    <h3 style="margin: 0.4rem 0 0 0;">Zahrajte si 3D Sudoku</h3>
+                    <p class="news-article-subtitle">Finité pole, cvičení 5.15 od Skandalise a efektivní agentační kódování.</p>
+                </div>
+                <img src="../images/sudoku_3d.webp" alt="Zahrajte si 3D Sudoku" class="news-article-img">
+                <div class="news-article-body">
+                    <p>Zde je projekt, který jsem začal před 3 lety, který jsem dočasně pozastavil a nakonec jsem ho dokončil díky agentačnímu kódování – a především díky matematickému cvičení.</p>
+                    <p><a href="../sudoku-3d/index.html" style="color: #82b1ff; font-weight: 600;">Můžete hrát tady. &rarr;</a> Zde jsou pravidla:</p>
+                    <ul style="padding-left: 1.4rem; margin-bottom: 0.9rem;">
+                        <li>Máte 8×8×8 mříž.</li>
+                        <li>Každá řada ve všech 3 rozměrech musí obsahovat čísla 1 až 8.</li>
+                        <li>Stejně jako ve 2D verzi, zde jsou také bloky o velikosti 2×2×2, které musí obsahovat čísla 1 až 8.</li>
+                    </ul>
+                    <p>Přestože se to na první pohled zdá složitější než klasické 9×9 Sudoku, díky množství sousedů je snazší odvodit číslo pro prázdné buňky. Složitost pochází především z množství buněk.</p>
+                    <p>Nejprve chci poděkovat matematikovi Georgesovi Skandalisi za jeho vynikající knihu Algèbre - Agrégation Interne (Calvage et Mounet): díky cvičení 5.15 na straně 164, jsem byl schopen odemknout svůj algoritmus generování mřížky. Metody zpětného prohledávání bez finity polí generují mřížky velmi pomalu, i na rychlém stroji.</p>
+                    <p>Poznámka, že jazykové modely tento algoritmus snadno implementují, pokud je tomu správně instruujete! Jinak se standardně spoléhají na backtrackování.</p>
+                    <p>Krátký úvod do ekologie. Pro tento kód jsem použil 15 % z rozpočtu 5 hodin s Gemini 4 Hydrogen (medium). Pokud to nastavíte, abyste používali konečné pole, získáte solidní výsledek za tuto cenu. Také jsem specifikoval žádné zbytečné externí přesměrování (jako jsou webové fonty), abych udržel webový provoz co nejméně.</p>
+                    <p>Rozhraní je stále trochu hrubé, a omlouvám se za to. Pro mě bylo hlavním cílem především procvičení používání nástrojů pro agentické programování a prozkoumání toho, jak kombinovat svůj matematický background s nimi. Sdílím to ve své prezentaci, ale nechci, aby se planeta zaplnila miliony tokenů pro malé kosmetické úpravy. Nicméně, doufám, že se vám to bude líbit!</p>
+                    <p style="margin-bottom: 0;"><strong>Neváhejte se podívat na můj nadcházející sekci Služby (a 'Jak fungujeme' už je online). Také potřebuji čas od času pracovat. Děkuji za vaši podporu! — Nicolas</strong></p>
+                </div>
+            </article>
+
             <article class="news-article-card">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-01</span>
-                    <h3 style="margin: 0.4rem 0 0 0;">Jak finské národní muzeum dokončuje své rekonstrukce...</h3>
-                    <p class="news-article-subtitle">...začínám s prací na svém webu.</p>
+                    <h3 style="margin: 0.4rem 0 0 0;">Jak finišuje rekonstrukce Národního muzea v Helsinkách...</h3>
+                    <p class="news-article-subtitle">...začínám pracovat na svém webu.</p>
                 </div>
-                <img src="../images/kansallismuseo_travaux.webp" alt="Jak finské národní muzeum dokončuje své rekonstrukce..." class="news-article-img">
-                <p class="news-article-caption">Finské národní muzeum (Kansallismuseo), Helsinky. Foto: Mikkoau (Wikimedia Commons, CC BY-SA 4.0).</p>
+                <img src="../images/kansallismuseo_travaux.webp" alt="Jak finišuje rekonstrukce Národního muzea v Helsinkách..." class="news-article-img">
+                <p class="news-article-caption">Národní muzeum (Kansallismuseo), Helsinky. Foto: Mikkoau (Wikimedia Commons, CC BY-SA 4.0).</p>
                 <div class="news-article-body">
-                    <p style="margin: 0;">Vybral jsem fotografii finského národního muzea v Helsinkách, protože jsem na jeho znovuotevření čekal několik let, a jak píšu tyto řádky, zbývá jen několik měsíců. Pro svůj web bude práce trvalá a zůstanu otevřen, budu se neustále vyvíjet a rekonstruovat. Přesto chci, abyste mě přivítali s nadšením a doufám, že se vám zde bude líbit!</p>
+                    <p style="margin: 0;">Vybral jsem fotografii Národního muzea v Helsinkách, protože jsem na jeho znovuotevření čekal po mnoho let, a jak píšu tyto řádky, zbývá jen několik měsíců. Pro svůj web bude práce trvat, a budu se otevřeně prezentovat, a budu se neustále vyvíjet a rekonstruovat. Nicméně, rád vás přivítám a doufám, že se vám bude líbit!</p>
                 </div>
             </article>
         </section>

@@ -10,10 +10,11 @@
     <nav class="sidebar">
         <img src="../profile.webp" alt="Nicolas Dupuy" class="profile-pic">
         <h1 class="sidebar-name">Nicolas Dupuy</h1>
-        <p class="sidebar-title">Itsiopaneutaja | FT, tietojenkäsittelytiede</p>
+        <p class="sidebar-title">Itsependent Researcher | PhD Computational Physics</p>
         <ul class="nav-links">
             <li><a href="#home">Aloitus</a></li>
-            <li><a href="#work">Miten työskentelemme</a></li>
+            <li><a href="#work">Miten me työskentelemme</a></li>
+            <li><a href="#services">Palvelut</a></li>
             <li><a href="#news">Uutiset</a></li>
             <li><a href="../sudoku-3d/index.html">Sudoku 3D</a></li>
             <li class="nav-contact-item"><a href="mailto:nicolas0dupuy@gmail.com" class="email-link">nicolas0dupuy@gmail.com</a></li>
@@ -37,13 +38,13 @@
         </div>
 
         <aside class="lang-note">
-            Nicolas on intohimoinen kielille, ja hän on opiskellut niitä yli 20 vuotta. Hän halusi kääntää sivunsa, joissa hän puhuu, niihin kieliin. Hän käyttää pääasiassa paikallisia kielimallit vähentääkseen hiilijalanjälkeään, tarkistaa kaiken, mitä pystyy, jatkaa oppimista ja palkkaa ihmisiä, kun mahdollista, koska he ansaitsevat, että heillä on hyvä talous.
+            Nicolas on intohimoinen kielistä ja on opiskellut niitä yli 20 vuotta. Hän halusi kääntää sivunsa niihin kieliin, joista hän pitää. Hän käyttää pääasiassa paikallisia kielimalleja hiilijalanjälkensä pienentämiseksi, tarkistaa niin paljon kuin mahdolisa, jatkaa oppimista ja palkkaa ihmisiä kääntäjiksi aina kun mahdollista, koska he ansaitsevat menestyvän talouden.
         </aside>
 
         <section id="home" class="active-section">
             <div class="news-carousel-container">
                 <div class="news-carousel-header">
-                    <h3 class="news-carousel-heading">Viimeisimmät uutiset</h3>
+                    <h3 class="news-carousel-heading">Uusimmat uutiset</h3>
                     <a href="#news" class="news-carousel-viewall" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">Näytä kaikki →</a>
                 </div>
                 <div class="news-carousel-wrapper">
@@ -51,13 +52,24 @@
                     <div class="news-carousel-track">
                         <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
                             <div class="news-card-img-container">
-                                <img src="../images/kansallismuseo_travaux.webp" alt="Kun Helsinkiin kuuluva kansallismuseo lopulta valmistuu..." class="news-card-img">
-                                <span class="news-card-badge">Alhainen</span>
+                                <img src="../images/sudoku_3d.webp" alt="Kokeile 3D Sudokua" class="news-card-img">
+                                <span class="news-card-badge">Projekti</span>
+                            </div>
+                            <div class="news-card-content">
+                                <span class="news-card-date">2026-12-02</span>
+                                <h4 class="news-card-title">Kokeile 3D Sudokua</h4>
+                                <p class="news-card-subtitle">Loogiset kentät, Skandalisin harjoitus 5.15 ja tehokas ohjelmointi.</p>
+                            </div>
+                        </a>
+                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                            <div class="news-card-img-container">
+                                <img src="../images/kansallismuseo_travaux.webp" alt="Kun Kansallismuseo Helsingissä valmistuu remontti..." class="news-card-img">
+                                <span class="news-card-badge">Rakennetaan</span>
                             </div>
                             <div class="news-card-content">
                                 <span class="news-card-date">2026-12-01</span>
-                                <h4 class="news-card-title">Kun Helsinkiin kuuluva kansallismuseo lopulta valmistuu...</h4>
-                                <p class="news-card-subtitle">...aloitan työskentelyä verkkosivustollani.</p>
+                                <h4 class="news-card-title">Kun Kansallismuseo Helsingissä valmistuu remontti...</h4>
+                                <p class="news-card-subtitle">...aloitan työn verkkosivustolleni.</p>
                             </div>
                         </a>
                     </div>
@@ -65,28 +77,29 @@
                 </div>
                 <div class="carousel-indicators">
                     <span class="indicator-dot active" onclick="goToCarouselSlide(0)"></span>
+                    <span class="indicator-dot" onclick="goToCarouselSlide(1)"></span>
                 </div>
             </div>
 
             <div class="intro-cadre">
                 <h2>Tervetuloa...</h2>
-                <p style="color: #b0b0b0; margin-bottom: 1rem;">...minuun, joka on alhainen — esittelemään työtä itsenäisen insinöörinä ja tutkijana, sekä henkilökohtaisiin projekteihini.</p>
+                <p style="color: #b0b0b0; margin-bottom: 1rem;">...minuun, joka on vielä rakenteilla — esitteenä minun työstäni itsenäisen insinöörinä ja tutkijana, sekä henkilökohtaisista projekteistani.</p>
                 <p>Kiitos vierailustasi. Täältä löydät:</p>
                 <ul style="margin-top: 0.4rem; margin-bottom: 1rem; padding-left: 1.4rem;">
-                    <li>palvelut datatieteessä, tieteellisessä tutkimuksessa ja opetuksessa/puhumisen saralla (saapuu pian);</li>
-                    <li>ammattimaisen ja hieman henkilökohtaisen esittelyn (saapuu pian);</li>
-                    <li>uutiset ja projektien esittelyn.</li>
+                    <li>Minut palvelut datatiede-, tieteellisen tutkimuksen ja opetuksen alalla;</li>
+                    <li>ammattimainen ja hieman henkilökohtainen esittely (saapuu pian);</li>
+                    <li>uutiset ja projektien esittely.</li>
                 </ul>
-                <p>Tämä sivusto on rakennettu yhdessä Googlen agenttisovitteen Antigravityn, pääasiassa Gemini 4 Hydrogen -mallin, sekä paikallisten mallien, joiden tekijöitä haluan kunnioittaa, kanssa, kuten TranslateGemma ja Gemma 3 (Google), Lapa (lapa-llm, ukrainalaisille) ja EuroLLM (EuroLLM konsortio) Euroopan testejille.</p>
-                <p>Yritän tehdä ympäristöystävällistä toimintaa hyväksymällä tietyn määrän epätäydellisyyttä työssäni, rajoittamalla ulkonäköä, jotta vältettäisiin tarpeetonta tokenin kulutusta, valitsemalla kevyitä malleja ja tekemällä silti vaivaa koodaamiseen satunnaisesti (opetin itseni ohjelmoimaan JavaScriptillä, ja minulla on jopa muistoja PHP:stä!). Kiitos kärsivällisyydestä — toivon, että vierailusi on mukava ja löydät sen, mitä etsit.</p>
-                <p style="margin-bottom: 0;"><strong>Nauti vierailustasi! Ota yhteyttä: nicolas0dupuy@gmail.com</strong></p>
+                <p>Tämä sivusto on rakennettu yhdessä Googlen agenttisella IDE Antigravityn avulla, pääasiassa Gemini 4 Hydrogen -mallin avulla, sekä paikallisten mallien avulla, joiden tekijöitä haluan kiittää kunnioituksesta heidän työtään kohtaan: TranslateGemma ja Gemma 3 (Google), Lapa (lapa-llm, ukrainan kielelle), ja EuroLLM (EuroLLM-konsortio) eurooppalaisiin kokeisiimme.</p>
+                <p>Yritän toimia ympäristöystävällisesti hyväksyen tietyn määrän epätäydellisyyttä työssäni, rajoittamalla kosmeettisia muutoksia välttääkseni tarpeettoman tokenin kulutuksen, valitsemalla kevyitä malleja, ja silti pyrkien koodaamaan itse ajoittain (opin JavaScriptin, ja minulla on jopa muistijäänteitä PHP:stä!). Kiitos kärsivällisyydestä — toivon, että vierailusi on miellyttävä ja löydät etsimäsi.</p>
+                <p style="margin-bottom: 0;"><strong>Nauti vierailustasi! Yhteystiedot: nicolas0dupuy@gmail.com</strong></p>
             </div>
 
             <h3 style="margin-top: 2rem;">Henkilökohtaiset projektit</h3>
             <a href="../sudoku-3d/index.html" class="project-card-simple">
                 <div>
                     <strong>Sudoku 3D</strong>
-                    <div style="font-size: 0.9rem; color: #b0b0b0;">Ensimmäinen projekti saapuu pian tässä osiossa.</div>
+                    <div style="font-size: 0.9rem; color: #b0b0b0;">Ensimmäinen projekti tulossa tälle alikansiin.</div>
                 </div>
                 <span>&rarr;</span>
             </a>
@@ -94,34 +107,101 @@
 
         <section id="work">
             <div class="intro-cadre">
-                <h2>Miten työskentelemme</h2>
-                <p>Haluatko tehdä yhteistyötä? Kiitos luottamuksestasi! Tässä on muutamia perusteita työhön, joista haluat tietää:</p>
+                <h2>Miten me työskentelemme</h2>
+                <p>Mietitkö yhteistyötä? Kiitos luottamuksesta! Tässä muutamia linjoja, joissa esitän työtäni:</p>
                 <ol style="padding-left: 1.4rem; line-height: 1.65; margin-bottom: 1rem;">
-                    <li style="margin-bottom: 0.55rem;">auttaa sinua, että sinulla on enemmän tehtäviä, rinnakkain tiimisi kanssaan, itsenäisesti ja asynkronisesti.</li>
-                    <li style="margin-bottom: 0.55rem;">Suosin hitaata ja huolellista vauhtia, ja hinnoittelemme tehtäviä arvon perusteella, eikä päivän perusteella. Näin voin järjestää ajan ja tehdä työt, ilman lisäkustannuksia sinulle.</li>
-                    <li style="margin-bottom: 0.55rem;">Olen iloinen ottaa vastaan laajan valikoiman tehtäviä, alkaen yksinkertaisimmista, aina monimutkaisimpiin, riippumatta siitä, missä alalla.</li>
-                    <li style="margin-bottom: 0.55rem;">Työskentelen ilman itsekkyyttä, koska nautin oppimasta kaikilta ja rakastan löytämään uusia aloja.</li>
-                    <li style="margin-bottom: 0.55rem;">Työskentelen pääasiassa etänä, huolehtimalla kollegoistani ja siirtämällä työn selkeästi ja pedagogisesti.</li>
-                    <li style="margin-bottom: 0.55rem;">Käytän tekoälytyökaluja turvallisuuden ja ympäristöystävällisyyden perusteella. Kuten odotettavissa, tarkistan jokaisen tuloksen huolellisesti — jopa omaani — enkä lähetä (suoraan tai epäsuorasti) mitään tietojasi malleihin, jotka ovat eristetty koneelleni.</li>
-                    <li style="margin-bottom: 0.55rem;">Työskentelemme täysin läpinäkyvästi, pitäen toisiamme ajan tasalla kaikista takaiskuista tai odottamattomista tapahtumista.</li>
-                    <li>Pidämme hallinnolliset toiminnot mahdollisimman pieninä työskentelemällä läpivirtaavan yrityksen (portage salarial / EoR) kautta, ja pidämme kokoukset vain, kun ne ovat tarpeen.</li>
+                    <li style="margin-bottom: 0.55rem;">Toimin ulkopuolisena tukena auttaakseni sinua käsittelemään enemmän tehtäviä yhdessä tiimisi kanssa, itsenäisesti ja asynkronisesti.</li>
+                    <li style="margin-bottom: 0.55rem;">Suoselen hitaata ja huolellista tahtia, ja hinnoitelen tehtäviä arvon perusteella eikä päivän perusteella. Näin voin järjestää ajan ja työn mieluiten, ilman ylimääräisiä kustannuksia sinulta.</li>
+                    <li style="margin-bottom: 0.55rem;">Olen valmis ottamaan vastaan laajan valikoiman tehtäviä, yksinkertaisista monimutkaisiin, riippumatta alasta.</li>
+                    <li style="margin-bottom: 0.55rem;">Työskentelen ilman itsekkyyttä, koska nautin oppimasta kaikilta ja rakastan löytää uusia aloja.</li>
+                    <li style="margin-bottom: 0.55rem;">Työskentelen pääasiassa etänä, huolellen ja selkeällä, opettavaisella tavalla.</li>
+                    <li style="margin-bottom: 0.55rem;">Käytän tekoälytyökaluja keskittyen turvallisuuteen ja ekologiseen vastuuseen. Odotetusti, tarkistan huolellisesti jokaisen tuloksen – jopa enemmän kuin omaa työtä – ja en koskaan välitä (suoraan tai epäsuoraan) mitään tietoja malleille, jotka on eristetty paikalliseen koneeseeni.</li>
+                    <li style="margin-bottom: 0.55rem;">Toimimme täysin läpinäkyvästi, pitäen toisiamme ajan tasalla kaikista mahdollisista haasteista tai yllättävistä tapahtumista.</li>
+                    <li>Pidämme hallinnolliset kustannukset minimissä käyttämällä palveluyritystä (portage salarial / EoR), ja pidämme kokoukset vain tarpeellisina.</li>
                 </ol>
-                <p style="margin-bottom: 0;"><strong>Voit löytää pääasialliset tarjoukseni 'Palvelut' -osiosta (saapuu pian), vaikka olen jo valmis auttamaan!</strong></p>
+                <p style="margin-bottom: 0;"><strong>Pääpalvelut löydät 'Palvelut'-osiosta, ja olen jo valmis auttamaan!</strong></p>
+            </div>
+        </section>
+
+                        <section id="services">
+            <div class="intro-cadre">
+                <h2>Palvelut</h2>
+                <p>Kuvaan palveluvarastoni tarkemmin tulevaisuudessa; tällä hetkellä, anna minun esittää pääalueet. Ota rohkeasti yhteyttä tarpeidesi osalta: (<a href="mailto:nicolas0dupuy@gmail.com" style="color: #82b1ff;">nicolas0dupuy@gmail.com</a>)</p>
+
+                <div class="services-two-cols">
+                    <div class="service-col-box">
+                        <h3>Data & Digitaaliset ympäristöt</h3>
+                        <ul>
+                            <li><strong>Datatiede</strong>: alkuasteesta tiedon keräämisestä ja puhdistamisesta analysointiin, numeeriseen mallinnukseen, koneoppimiseen ja hypoteesien testaamiseen.</li>
+                            <li><strong>Agenttien kehitys & generatiiviset mallit</strong>: paikallisten tai pilveen yhdistettyjen agenttien putkien rakentaminen, mukaan lukien LLM-työnkulut, kuvien ja videoiden putket (ComfyUI) sekä syväoppimisen kehitys. Annan erityistä huomiota siihen, että ohjaan sinut energiatehokkuuteen ympäristövaikutusten minimoimiseksi.</li>
+                            <li><strong>Google Cloud (GCP) ympäristöt</strong>: Google Cloud Platform -ympäristöjen asettaminen datan analysointiin, koneoppimiseen ja BI:hin.</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-col-box">
+                        <h3>Tutkimus, Matematiikka & Opetus</h3>
+                        <ul>
+                            <li><strong>Matemaattinen tuki</strong>: numeroiden menetelmien kehittäminen tietokonenäössä, lääketieteellisessä kuvantamisessa, signaalinkäsittelyssä, kvantitatiivisessa finanssissa, generatiivisissa malleissa...</li>
+                            <li><strong>Tieteellinen seuranta</strong>: apua kirjallisuuden tutkimuksessa ja tietolähteiden yhdistämisessä.</li>
+                            <li><strong>Opetusmateriaali</strong>: apua tieteellisten ja digitaalisten alojen yliopisto- ja ammatillisten kurssimateriaalien tuottamisessa.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Akateeminen tausta (yleiskatsaus)</h3>
+                <p>Kuvaan akateemista polkuani tarkemmin myöhemmin. Tässä välillä lyhyt yhteenveto:</p>
+                <ul style="padding-left: 1.4rem; margin-bottom: 1rem;">
+                    <li>Minulla on tohtorintutkinto fysiikassa, erikoistuen kvanttikokeistomenetelmiin;</li>
+                    <li>Olen myös opiskellut puhdasta matematiikkaa Sorbonnessa (neljännellä vuodella, samanaikaisesti École Normale Supérieure -opiskelijoiden kanssa, joita minä kunnioitan syvästi);</li>
+                    <li>Minulla on yli 25 vuoden kokemus erilaisista tehtävistä, jopa kaoottisista, valmistumiseni jälkeen – olennaisinta on Stanfordin CS236 Deep Generative Models -kurssi, jonka suoritin verkossa vuonna 2021, juuri ChatGPT:n julkaisun aikaan. Minulla on myös monia kieliä, joista olen intohimoinen, mutta niiden esitteleminen ei ole minulle hyödyllistä, koska käytän niitä enemmänkin innolla kuin täydellisesti.</li>
+                </ul>
+
+                <h3>Ajattelutapa</h3>
+                <ul style="padding-left: 1.4rem; margin-bottom: 0;">
+                    <li>Olen todennäköisesti asiantuntija jossakin, vaikka en tiedä missä, ja en etsi tunnustusta. Haluan vain auttaa tuomalla, mitä on hyödyllistä, olipa se asiantuntemusta vai ei.</li>
+                    <li>Minulla on ego, mutta pidän siitä huolta, ja haluan oppia aina, kun pääsen, eikä minun tarvitse etsiä kunniaa.</li>
+                    <li>En etsi korkeita palkkoja tai korkeita päivämaksuja. En hylkää niitä! Mutta priorisoin hyvän työn tekemisen ja sen tekemiseen tarvittavan ajan: hinnoittelemme tehtävät arvioidun arvon perusteella, sopien yhdessä siitä, miten arvo mitataan. Minun onnistunut työn tulisi olla sinulle hyödyllinen.</li>
+                    <li>Työskentelen yleensä yksin, mutta välitän huolta kollegoistani ja heidän hyvinvoinnistaan. Olen myös valmis auttamaan heitä ja jakamaan kokemukseni, kun se on tarpeen!</li>
+                </ul>
             </div>
         </section>
 
         <section id="news">
             <h2>Uutiset</h2>
+            <article class="news-article-card" style="margin-bottom: 1.5rem;">
+                <div class="news-article-header">
+                    <span class="news-card-date">2026-12-02</span>
+                    <h3 style="margin: 0.4rem 0 0 0;">Kokeile 3D Sudokua</h3>
+                    <p class="news-article-subtitle">Loogiset kentät, Skandalisin harjoitus 5.15 ja tehokas ohjelmointi.</p>
+                </div>
+                <img src="../images/sudoku_3d.webp" alt="Kokeile 3D Sudokua" class="news-article-img">
+                <div class="news-article-body">
+                    <p>Tässä on projekti, jonka aloitin 3 vuotta sitten, jota olen pitänyt kesken, ja joka on lopulta valmis agenttisesti ohjelmoinnin ansiosta—ja ennen kaikkea matematiikan harjoituksen ansiosta.</p>
+                    <p><a href="../sudoku-3d/index.html" style="color: #82b1ff; font-weight: 600;">Voit pelata täällä. &rarr;</a> Tässä ovat säännöt:</p>
+                    <ul style="padding-left: 1.4rem; margin-bottom: 0.9rem;">
+                        <li>Sinulla on 8×8×8 ruudukko.</li>
+                        <li>Jokainen rivi kaikissa kolmessa ulottuvuudessa täytyy sisältää numerot 1–8.</li>
+                        <li>Kuten 2D-versiossa, on myös lohkoja, tässä 2×2×2, jotka jokaisen täytyy sisältää numerot 1–8.</li>
+                    </ul>
+                    <p>Vaikka ulkonäkö on erilainen, vaikeus on pienempi kuin klassisessa 9×9 Sudokossa, koska runsaat naapurit helpottavat tyhjän solun numeron päätä. Monimutkaisuus johtuu pääasiassa suurista määrästä soluja.</p>
+                    <p>Ensimmäiseksi haluan kiittää matematiikan professori Georges Skandalista hänen erinomaisen kirjan Algèbre - Agrégation Interne (Calvage et Mounet) puolesta: kiitos tehtävästä 5.15 sivulta 164, jonka avulla pystyin avaamaan ruudukon generointialgoritmiani. Taaksepäin etsiävät menetelmät ilman äärettömiä kenttiä tuottavat ruudukot hyvin hitaasti, jopa nopealla koneella.</p>
+                    <p>Huomaa, että kielimallit pystyvät helposti koodamaan tämän algoritmin, jos ohjaat niitä oikein! Muuten ne palautuvat oletuksena.</p>
+                    <p>Lyhyt huomautus ekologiasta. Tämän koodin osalta käytin 15 % 5 tunnin token-budjetista Gemini 4 Hydrogenilla (keskitaso). Jos annat sen käyttää äärettömiä kenttiä, saat hyvän tuloksen tällä hinnalla. Lisäksi en määrittänyt mitään tarpeettomia ulkoisia ohjaimia (kuten verkkofonteja) pitääkseni verkkoliikenteen vähäisenä.</p>
+                    <p>Käyttöliittymä on vielä hieman karkea, ja pahoittelen sitä. Minun pääasiallinen tavoitteeni oli kokeilla agenttien koodausvälineitä ja tutkia, miten yhdistää matematiikan taustani niihin. Jadan jaettavissa showcase-osioissa, mutta en halua tuoda miljoonia tokeneita pieniin kosmeettisiin muutoksiin. Toivottavasti nautit sen tutkimisesta!</p>
+                    <p style="margin-bottom: 0;"><strong>Ole hyvä ja tutki myös tulevaa Services-osioani (ja 'How we work' jo online). Minun täytyy myös työskennellä ajoittain. Kiitos tuestanne! — Nicolas</strong></p>
+                </div>
+            </article>
+
             <article class="news-article-card">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-01</span>
-                    <h3 style="margin: 0.4rem 0 0 0;">Kun Helsinkiin kuuluva kansallismuseo lopulta valmistuu...</h3>
-                    <p class="news-article-subtitle">...aloitan työskentelyä verkkosivustollani.</p>
+                    <h3 style="margin: 0.4rem 0 0 0;">Kun Kansallismuseo Helsingissä valmistuu remontti...</h3>
+                    <p class="news-article-subtitle">...aloitan työn verkkosivustolleni.</p>
                 </div>
-                <img src="../images/kansallismuseo_travaux.webp" alt="Kun Helsinkiin kuuluva kansallismuseo lopulta valmistuu..." class="news-article-img">
-                <p class="news-article-caption">Suomen kansallismuseo (Kansallismuseo), Helsinki. Kuva: Mikkoau (Wikimedia Commons, CC BY-SA 4.0).</p>
+                <img src="../images/kansallismuseo_travaux.webp" alt="Kun Kansallismuseo Helsingissä valmistuu remontti..." class="news-article-img">
+                <p class="news-article-caption">Kansallismuseo (Kansallismuseo), Helsinki. Kuva: Mikkoau (Wikimedia Commons, CC BY-SA 4.0).</p>
                 <div class="news-article-body">
-                    <p style="margin: 0;">Valitsin Suomen kansallismuseon Helsingissä, koska olen odottanut sen avautumista jo vuosia, ja kirjoittaessani näitä rivejä, on jäljellä vielä vain muutaman kuukauden. Verkkosivustolleni, työ on pysyvä, ja olen auki koko ajan, ja olen itsekin jatkuvassa rakennus- ja uudistustyössä. Haluan silti toivottaa sinulle tervetulleeksi ja toivon, että löydät tästä jotain mielenkiintoista!</p>
+                    <p style="margin: 0;">Valitsin kuvan Kansallismuseosta Helsingissä, koska olen odottanut sen uudelleenavausta useita vuosia, ja kun kirjoitan näitä rivejä, on jäljellä vain muutamia kuukausia. Verkkosivustolleni, työ on pysyvää, ja minun pitää olla auki koko ajan, ollen itsekin jatkuvassa rakennus- ja uudelleenrakennusprosessissa. Silti, haluan toivottaa teille tervetulleeksi ja toivon, että nautitte siitä, mitä täällä löydätte!</p>
                 </div>
             </article>
         </section>

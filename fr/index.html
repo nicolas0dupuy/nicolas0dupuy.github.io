@@ -14,6 +14,7 @@
         <ul class="nav-links">
             <li><a href="#home">Accueil</a></li>
             <li><a href="#work">Comment nous travaillons</a></li>
+            <li><a href="#services">Mes services</a></li>
             <li><a href="#news">Actualités</a></li>
             <li><a href="../sudoku-3d/index.html">Sudoku 3D</a></li>
             <li class="nav-contact-item"><a href="mailto:nicolas0dupuy@gmail.com" class="email-link">nicolas0dupuy@gmail.com</a></li>
@@ -51,6 +52,17 @@
                     <div class="news-carousel-track">
                         <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
                             <div class="news-card-img-container">
+                                <img src="../images/sudoku_3d.webp" alt="Testez le Sudoku en 3 dimensions" class="news-card-img">
+                                <span class="news-card-badge">Projet</span>
+                            </div>
+                            <div class="news-card-content">
+                                <span class="news-card-date">2026-12-02</span>
+                                <h4 class="news-card-title">Testez le Sudoku en 3 dimensions</h4>
+                                <p class="news-card-subtitle">Corps finis, exercice 5.15 de Skandalis et codage agentique sobre.</p>
+                            </div>
+                        </a>
+                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                            <div class="news-card-img-container">
                                 <img src="../images/kansallismuseo_travaux.webp" alt="Quand le Musée d'Helsinki termine ses travaux..." class="news-card-img">
                                 <span class="news-card-badge">En travaux</span>
                             </div>
@@ -65,6 +77,7 @@
                 </div>
                 <div class="carousel-indicators">
                     <span class="indicator-dot active" onclick="goToCarouselSlide(0)"></span>
+                    <span class="indicator-dot" onclick="goToCarouselSlide(1)"></span>
                 </div>
             </div>
 
@@ -73,7 +86,7 @@
                 <p style="color: #b0b0b0; margin-bottom: 1rem;">... sur mon site en travaux — vitrine de mes activités d'ingénieur et chercheur indépendant, et de mes projets personnels.</p>
                 <p>Je vous remercie pour votre passage sur ma page. Vous y trouverez :</p>
                 <ul style="margin-top: 0.4rem; margin-bottom: 1rem; padding-left: 1.4rem;">
-                    <li>mes offres de services, dans le domaine des sciences des données, de la recherche scientifique, et comme intervenant pour des enseignements (à venir) ;</li>
+                    <li>mes offres de services, dans le domaine des sciences des données, de la recherche scientifique, et comme intervenant pour des enseignements ;</li>
                     <li>mon portrait professionnel et légèrement personnel (à venir) ;</li>
                     <li>mes actualités et ma vitrine de projets.</li>
                 </ul>
@@ -106,12 +119,79 @@
                     <li style="margin-bottom: 0.55rem;">Nous travaillons en toute transparence, nous informant de tous contretemps ou imprévus.</li>
                     <li>Nous réduisons nos charges administratives respectives au maximum en passant par du portage salarial ou un EoR, et réduisons nos réunions au nécessaire.</li>
                 </ol>
-                <p style="margin-bottom: 0;"><strong>Vous pourrez trouver mes principaux services dans la rubrique « Mes services » (à venir), mais je suis d'ores et déjà prêt à vous aider !</strong></p>
+                <p style="margin-bottom: 0;"><strong>Vous pourrez trouver mes principaux services dans la rubrique « Mes services », et je suis d'ores et déjà prêt à vous aider !</strong></p>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="intro-cadre">
+                <h2>Mes services</h2>
+                <p>Je décrirai mon offre de services plus amplement à l'avenir ; en attendant, permettez-moi de vous en présenter les grandes lignes. Merci de me contacter (<a href="mailto:nicolas0dupuy@gmail.com" style="color: #82b1ff;">nicolas0dupuy@gmail.com</a>) pour vos besoins en :</p>
+
+                <div class="services-two-cols">
+                    <div class="service-col-box">
+                        <h3>Données &amp; Environnements numériques</h3>
+                        <ul>
+                            <li><strong>Science des données</strong> : de la collecte et du nettoyage à l'analyse, la modélisation par méthodes numériques, le machine learning et les tests d'hypothèses.</li>
+                            <li><strong>Développement agentique et modèles génératifs</strong> : établissement de pipelines locaux ou avec appels cloud, de traitements par agents. Cela inclut les pipelines LLM, mais aussi d'images et vidéos (ComfyUI), et le développement en deep learning. J'attache une grande attention à vous guider vers l'efficacité énergétique pour minimiser l'impact environnemental.</li>
+                            <li><strong>Environnements Google Cloud (GCP)</strong> : mise en place d'environnements Google Cloud Platform pour l'analyse de données, le machine learning et la BI.</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-col-box">
+                        <h3>Recherche, Maths &amp; Pédagogie</h3>
+                        <ul>
+                            <li><strong>Assistance mathématique</strong> : développement de méthodes numériques en vision par ordinateur, imagerie médicale, traitement du signal, mathématiques financières, modèles génératifs...</li>
+                            <li><strong>Veille scientifique</strong> : assistance à l'étude bibliographique et synthèse de littérature.</li>
+                            <li><strong>Matériel pédagogique</strong> : assistance à la production de supports universitaires et professionnels dans les domaines scientifiques et numériques.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Parcours académique (aperçu)</h3>
+                <p>Je décrirai mon parcours académique plus tard. En attendant, je vous dirai que :</p>
+                <ul style="padding-left: 1.4rem; margin-bottom: 1rem;">
+                    <li>je suis PhD en physique, spécialisé en méthodes Monte Carlo quantique ;</li>
+                    <li>j'ai aussi un parcours en mathématiques fondamentales complété jusqu'en 4ᵉ année à la Sorbonne (avec un pied dans la 5ᵉ aux côtés des Normaliens, pour qui j'ai une profonde admiration) ;</li>
+                    <li>j'ai un peu plus de 25 ans d'expériences post-lycée variées, voire chaotiques, la plus pertinente à présenter étant le cours <em>CS236 — Deep Generative Models</em> de Stanford suivi en ligne en 2021, juste avant la sortie de ChatGPT. Il y a aussi beaucoup de langues, ma passion, mais ça me desservirait de m'en vanter car je les pratique avec plus d'enthousiasme que de maîtrise.</li>
+                </ul>
+
+                <h3>État d'esprit</h3>
+                <ul style="padding-left: 1.4rem; margin-bottom: 0;">
+                    <li>Je suis sans doute expert en quelque chose, mais je ne sais pas quoi, et je ne cherche pas de reconnaissance. Je cherche à aider en apportant tout ce que j'ai d'utile, expertises ou non.</li>
+                    <li>J'ai un ego, mais je le laisse de côté, et je souhaite davantage apprendre jusqu'à mon dernier souffle plutôt que de récolter des lauriers.</li>
+                    <li>Je ne cherche pas de gros salaires ou de gros TJM. Je ne les refuse pas ! Mais je favorise le confort de pouvoir bien travailler et de prendre mon temps : ainsi nous fixons le coût de nos missions à la valeur réalisée en déterminant ensemble des critères objectifs de mesure de la valeur créée. Je considère mon travail réussi uniquement si vous rentrez dans vos frais.</li>
+                    <li>Je travaille surtout dans mon coin, mais je m'intéresse à mes collègues et à leur bien-être. Je suis là aussi pour les aider et leur apporter mon expérience à chaque fois que c'est utile !</li>
+                </ul>
             </div>
         </section>
 
         <section id="news">
             <h2>Actualités</h2>
+            <article class="news-article-card" style="margin-bottom: 1.5rem;">
+                <div class="news-article-header">
+                    <span class="news-card-date">2026-12-02</span>
+                    <h3 style="margin: 0.4rem 0 0 0;">Testez le Sudoku en 3 dimensions</h3>
+                    <p class="news-article-subtitle">Corps finis, exercice 5.15 de Skandalis et codage agentique sobre.</p>
+                </div>
+                <img src="../images/sudoku_3d.webp" alt="Testez le Sudoku en 3 dimensions" class="news-article-img">
+                <div class="news-article-body">
+                    <p>Je vous présente un projet débuté il y a 3 ans, laissé en suspens, puis terminé grâce au codage agentique, mais surtout grâce à un exercice de mathématiques.</p>
+                    <p><a href="../sudoku-3d/index.html" style="color: #82b1ff; font-weight: 600;">Vous pourrez jouer ici. &rarr;</a> Voici les règles :</p>
+                    <ul style="padding-left: 1.4rem; margin-bottom: 0.9rem;">
+                        <li>Vous disposez d'une grille de 8×8×8 cases.</li>
+                        <li>Chaque ligne suivant les 3 dimensions doit comporter les chiffres de 1 à 8.</li>
+                        <li>Comme pour la version plane, vous avez aussi des blocs, mais ceux-ci sont de taille 2×2×2 et doivent eux aussi comporter les chiffres de 1 à 8.</li>
+                    </ul>
+                    <p>La difficulté est moindre par rapport au Sudoku 9×9, contrairement aux apparences, car l'abondance de voisins rend plus facile de trouver le numéro d'une case vide. La complexité vient surtout du grand nombre de cases.</p>
+                    <p>Commençons par créditer le professeur de mathématiques, préparateur des futurs agrégés, Georges Skandalis, pour son excellent livre de préparation Algèbre - Agrégation Interne (Calvage et Mounet) : grâce à l'exercice 5.15 page 164, j'ai pu débloquer mon algorithme de génération de grilles. Les méthodes dites de backtracking, sans passer par les corps finis, génèrent les grilles à une vitesse très lente même avec une belle machine.</p>
+                    <p>Notons que les modèles de langage codent facilement cet algorithme, à condition de leur indiquer l'astuce ! Sinon, ils choisissent le backtracking par défaut.</p>
+                    <p>Parlons un peu écologie. Pour ce code, j'ai utilisé 15 % d'une réserve de 5 heures de tokens avec Gemini 4 Hydrogen en medium. À condition de lui indiquer d'utiliser les corps finis, vous parvenez à un bon résultat à ce coût. Aussi, j'ai précisé ne pas vouloir de redirections inutiles (pour des fontes par exemple) pour avoir un résultat léger en trafic web.</p>
+                    <p>L'interface reste assez peu maniable, je m'en excuse. Le but était surtout, pour moi, un exercice d'usage d'outils de code par agents, et d'explorer comment je peux associer mes connaissances en maths avec eux. Je l'offre dans ma vitrine, mais je ne veux pas polluer la planète à coup de millions de tokens pour de très légères améliorations cosmétiques qui ne vous profiteront que très peu. Mais j'espère que la découverte vous plaira !</p>
+                    <p style="margin-bottom: 0;"><strong>N'hésitez pas à passer voir ma future rubrique de services (et déjà « Comment nous travaillons »). J'ai aussi besoin de travailler de temps en temps. Merci de votre soutien ! — Nicolas</strong></p>
+                </div>
+            </article>
+
             <article class="news-article-card">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-01</span>

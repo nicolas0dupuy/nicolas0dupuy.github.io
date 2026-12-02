@@ -12,8 +12,9 @@
         <h1 class="sidebar-name">Nicolas Dupuy</h1>
         <p class="sidebar-title">Independent Researcher | PhD Computational Physics</p>
         <ul class="nav-links">
-            <li><a href="#home">Hem</a></li>
+            <li><a href="#home">Hemma</a></li>
             <li><a href="#work">Hur vi arbetar</a></li>
+            <li><a href="#services">Tjänster</a></li>
             <li><a href="#news">Nyheter</a></li>
             <li><a href="../sudoku-3d/index.html">Sudoku 3D</a></li>
             <li class="nav-contact-item"><a href="mailto:nicolas0dupuy@gmail.com" class="email-link">nicolas0dupuy@gmail.com</a></li>
@@ -37,13 +38,13 @@
         </div>
 
         <aside class="lang-note">
-            Nicolas är passionerad för språk och har studerat många av dem i över 20 år. Han ville översätta sina sidor till de språk han älskar. Han använder främst lokala språkmodeller för att minska sitt koldioxidavtryck, granskar så mycket han kan, fortsätter att lära sig, och anlitar mänskliga översättare när det är möjligt, eftersom de förtjänar en blomstrande ekonomi.
+            Nicolas är passionerad för språk och har studerat många av dem i mer än 20 år. Han ville översätta sina sidor till de språk han älskar. Han använder främst lokala språkmodeller för att minska sitt koldioxidavtryck, granskar så mycket som möjligt, fortsätter att lära sig och anlitar mänskliga översättare när det är möjligt, eftersom de förtjänar en blomstrande ekonomi.
         </aside>
 
         <section id="home" class="active-section">
             <div class="news-carousel-container">
                 <div class="news-carousel-header">
-                    <h3 class="news-carousel-heading">Senaste Nyheter</h3>
+                    <h3 class="news-carousel-heading">Senaste nyheter</h3>
                     <a href="#news" class="news-carousel-viewall" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">Visa alla →</a>
                 </div>
                 <div class="news-carousel-wrapper">
@@ -51,13 +52,24 @@
                     <div class="news-carousel-track">
                         <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
                             <div class="news-card-img-container">
-                                <img src="../images/kansallismuseo_travaux.webp" alt="Eftersom det nationalmuseum i Helsingfors avslutar sina renoveringar..." class="news-card-img">
+                                <img src="../images/sudoku_3d.webp" alt="Prova 3D Sudoku" class="news-card-img">
+                                <span class="news-card-badge">Projekt</span>
+                            </div>
+                            <div class="news-card-content">
+                                <span class="news-card-date">2026-12-02</span>
+                                <h4 class="news-card-title">Prova 3D Sudoku</h4>
+                                <p class="news-card-subtitle">Fält med ändliga dimensioner, Skandalis övning 5.15 och kostnadseffektivt agentiskt programmering.</p>
+                            </div>
+                        </a>
+                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                            <div class="news-card-img-container">
+                                <img src="../images/kansallismuseo_travaux.webp" alt="Eftersom det finska museet i Helsingfors avslutar sina renoveringar..." class="news-card-img">
                                 <span class="news-card-badge">Under konstruktion</span>
                             </div>
                             <div class="news-card-content">
                                 <span class="news-card-date">2026-12-01</span>
-                                <h4 class="news-card-title">Eftersom det nationalmuseum i Helsingfors avslutar sina renoveringar...</h4>
-                                <p class="news-card-subtitle">...börjar jag arbetet med min webbplats.</p>
+                                <h4 class="news-card-title">Eftersom det finska museet i Helsingfors avslutar sina renoveringar...</h4>
+                                <p class="news-card-subtitle">...börjar jag arbeta med min webbplats.</p>
                             </div>
                         </a>
                     </div>
@@ -65,20 +77,21 @@
                 </div>
                 <div class="carousel-indicators">
                     <span class="indicator-dot active" onclick="goToCarouselSlide(0)"></span>
+                    <span class="indicator-dot" onclick="goToCarouselSlide(1)"></span>
                 </div>
             </div>
 
             <div class="intro-cadre">
                 <h2>Välkommen...</h2>
-                <p style="color: #b0b0b0; margin-bottom: 1rem;">...till min webbplats under konstruktion — en presentation av mitt arbete som en oberoende ingenjör och forskare, och av mina personliga projekt.</p>
-                <p>Tack för att du besöker min sida. Här hittar du:</p>
+                <p style="color: #b0b0b0; margin-bottom: 1rem;">...till min webbplats som är under konstruktion — en presentation av mitt arbete som oberoende ingenjör och forskare, och av mina personliga projekt.</p>
+                <p>Tack för att du besöker mig. Här hittar du:</p>
                 <ul style="margin-top: 0.4rem; margin-bottom: 1rem; padding-left: 1.4rem;">
-                    <li>mina tjänster inom data science, vetenskaplig forskning och undervisning/föreläsningar (kommer snart);</li>
-                    <li>mitt professionella och något personliga porträtt (kommer snart);</li>
-                    <li>mina nyheter och projektpresentation.</li>
+                    <li>mina tjänster inom data science, vetenskaplig forskning och undervisning/föreläsning;</li>
+                    <li>mitt professionella och lite personliga porträtt (kommer snart);</li>
+                    <li>min nyhets- och projektsektion.</li>
                 </ul>
-                <p>Den här webbplatsen är byggd med hjälp av Google's Agenter-IDE Antigravity, huvudsakligen med Gemini 4 Hydrogen-modellen, tillsammans med lokala modeller vars författare jag vill ge kredit för, ut ur respekt för deras arbete: TranslateGemma och Gemma 3 (Google), Lapa (lapa-llm, för svenska), och EuroLLM (EuroLLM consortium) för våra europeiska tester.</p>
-                <p>Jag försöker att ha ett miljömässigt ansvarsfullt tillvägagångssätt genom att acceptera en viss grad av ofullkomlighet i mitt arbete, begränsa kosmetiska justeringar för att undvika onödiga tokenförbrukningar, välja lätta modeller, och fortfarande göra ansträngningen att koda mig själv ibland (jag har lärt mig att utveckla i JavaScript, och jag har till och med några minnen av PHP!). Tack för din tålamod — jag hoppas att ditt besök är behagligt och att du hittar det du letar efter.</p>
+                <p>Denna webbplats har skapats i tandem med hjälp av Googles agentiska IDE Antigravity, främst med Gemini 4 Hydrogen-modellen, tillsammans med lokala modeller vars författare jag vill ge kredit för ut ur respekt för deras arbete: TranslateGemma och Gemma 3 (Google), Lapa (lapa-llm, för Ukrainska) och EuroLLM (EuroLLM konsortium) för våra europeiska tester.</p>
+                <p>Jag försöker att ha ett ekologiskt ansvar genom att acceptera en viss grad av ofullkomlighet i mitt arbete, begränsa kosmetiska justeringar för att undvika onödig tokenförbrukning, välja lätta modeller och fortfarande göra ansträngningar för att koda ibland (jag har lärt mig att programmera i JavaScript och har till och med minnen av PHP!), Tack för din tålamod—jag hoppas att ditt besök är behagligt och att du hittar det du letar efter.</p>
                 <p style="margin-bottom: 0;"><strong>Njut av ditt besök! Kontakt: nicolas0dupuy@gmail.com</strong></p>
             </div>
 
@@ -86,7 +99,7 @@
             <a href="../sudoku-3d/index.html" class="project-card-simple">
                 <div>
                     <strong>Sudoku 3D</strong>
-                    <div style="font-size: 0.9rem; color: #b0b0b0;">Första projektet kommer snart i detta undermapp.</div>
+                    <div style="font-size: 0.9rem; color: #b0b0b0;">Första projektet kommer snart i den här mappen.</div>
                 </div>
                 <span>&rarr;</span>
             </a>
@@ -95,33 +108,100 @@
         <section id="work">
             <div class="intro-cadre">
                 <h2>Hur vi arbetar</h2>
-                <p>Överväger ett samarbete? Tack för ditt förtroende! Här är grunden för mitt arbete i några rader.</p>
+                <p>Fundera på ett samarbete? Tack för ditt förtroende! Här är grunderna för mitt arbete i några rader.</p>
                 <ol style="padding-left: 1.4rem; line-height: 1.65; margin-bottom: 1rem;">
-                    <li style="margin-bottom: 0.55rem;">Jag steg in som extern support för att hjälpa dig att hantera fler uppgifter tillsammans med ditt team, autonomt och asynkront.</li>
-                    <li style="margin-bottom: 0.55rem;">Jag föredrar ett långsamt och minutiöst tempo, och vi prissätter uppdrag efter värde snarare än efter dag. Detta gör att jag kan organisera min tid och mitt arbete bekvämt, utan extra kostnad för dig.</li>
-                    <li style="margin-bottom: 0.55rem;">Jag är glad att ta på mig en mängd olika uppgifter, från de enklaste till de mest komplexa, oavsett område.</li>
-                    <li style="margin-bottom: 0.55rem;">Jag arbetar utan ego, eftersom jag gillar att lära mig av alla och älskar att upptäcka nya domäner.</li>
-                    <li style="margin-bottom: 0.55rem;">Jag arbetar främst på distans, samtidigt som jag tar hand om mina kollegor och överlämnar mitt arbete på ett tydligt, pedagogiskt sätt.</li>
-                    <li style="margin-bottom: 0.55rem;">Jag använder AI-verktyg med fokus på säkerhet och miljömässigt ansvar. Som förväntat verifierar jag noggrant varje utdata—även mer än mitt eget arbete—och överför aldrig (direkt eller indirekt) någon av dina data till modeller som inte är isolerade på min lokala maskin.</li>
-                    <li style="margin-bottom: 0.55rem;">Vi arbetar med full transparens, och håller varandra informerade om alla förseningar eller oväntade händelser.</li>
-                    <li>Vi håller administrativa kostnader nere genom att arbeta genom ett paraplyföretag (portage salarial / EoR), och håller möten till det som verkligen är nödvändigt.</li>
+                    <li style="margin-bottom: 0.55rem;">Jag tar mig an som extern support för att hjälpa dig hantera fler uppgifter tillsammans med dina team, autonomt och asynkront.</li>
+                    <li style="margin-bottom: 0.55rem;">Jag föredrar ett långsamt och minutiöst tempo, och vi prissätter uppdrag efter värde snarare än efter dag. Detta gör att jag kan organisera min tid och arbeta bekvämt, utan extra kostnad för dig.</li>
+                    <li style="margin-bottom: 0.55rem;">Jag är villig att ta på mig ett brett utbud av uppgifter, från enklast till mest komplex, oavsett område.</li>
+                    <li style="margin-bottom: 0.55rem;">Jag arbetar utan ego, eftersom jag tycker om att lära mig av alla och älskar att upptäcka nya områden.</li>
+                    <li style="margin-bottom: 0.55rem;">Jag arbetar främst på distans, samtidigt som jag tar hand om mina kollegor och överlämnar mitt arbete på ett tydligt och pedagogiskt sätt.</li>
+                    <li style="margin-bottom: 0.55rem;">Jag använder AI-verktyg med fokus på säkerhet och ekologisk ansvar, som förväntat verifierar jag varje utdata—även mer än mitt eget arbete—och överför aldrig (direkt eller indirekt) någon av dina data till modeller som inte körs på min lokala maskin.</li>
+                    <li style="margin-bottom: 0.55rem;">Vi arbetar med full transparens, och håller varandra informerade om alla eventuella förseningar eller oväntade händelser.</li>
+                    <li>Vi håller administrativa kostnader minimala genom att arbeta genom ett paraplyföretag (portage salarial / EoR), och håller möten till det som verkligen är nödvändigt.</li>
                 </ol>
-                <p style="margin-bottom: 0;"><strong>Du hittar mina huvudsakliga erbjudanden i sektionen 'Tjänster' (kommer snart), men jag är redan redo att hjälpa!</strong></p>
+                <p style="margin-bottom: 0;"><strong>Du hittar mina huvudtjänster i sektionen 'Tjänster', och jag är redan redo att hjälpa!</strong></p>
+            </div>
+        </section>
+
+                <section id="services">
+            <div class="intro-cadre">
+                <h2>Tjänster</h2>
+                <p>Jag kommer att beskriva mina tjänster i större detalj i framtiden; tills dess, låt mig sammanfatta de huvudsakliga områdena. Kontakta mig gärna för behov inom: (<a href="mailto:nicolas0dupuy@gmail.com" style="color: #82b1ff;">nicolas0dupuy@gmail.com</a>)</p>
+
+                <div class="services-two-cols">
+                    <div class="service-col-box">
+                        <h3>Data & Digitala Miljöer</h3>
+                        <ul>
+                            <li><strong>Data science</strong>: från initial datainsamling och rensning till analys, numerisk modellering, maskininlärning och hypotesprövning.</li>
+                            <li><strong>Agentutveckling & generativa modeller</strong>: byggande av lokala eller molnbundna agentpipelines, inklusive LLM-flöden, bild- och videopipelines (ComfyUI) och djupinlärningsutveckling. Jag lägger stor vikt vid att guida dig mot energieffektivitet för att minimera miljöpåverkan.</li>
+                            <li><strong>Google Cloud (GCP) miljöer</strong>: Konfigurera Google Cloud Platform-miljöer för dataanalys, maskininlärning och BI.</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-col-box">
+                        <h3>Forsknings-, Matematik- och Undervisningsrelaterat</h3>
+                        <ul>
+                            <li><strong>Matematisk hjälp</strong>: Utveckla numeriska metoder inom datorseende, medicinsk bildbehandling, signalbehandling, kvantitativ finans och generativa modeller...</li>
+                            <li><strong>Vetenskaplig övervakning</strong>: Hjälp med litteraturforskning och litteratursyntes.</li>
+                            <li><strong>Undervisningsmaterial</strong>: Hjälp med att skapa universitets- och professionella kursmaterial inom vetenskapliga och digitala områden.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Akademisk bakgrund (översikt)</h3>
+                <p>Jag kommer att beskriva min akademiska resa mer i detalj senare. Under tiden, här är en snabb sammanfattning:</p>
+                <ul style="padding-left: 1.4rem; margin-bottom: 1rem;">
+                    <li>Jag har en doktorsexamen i fysik, med specialisering i kvant Monte Carlo-metoder;</li>
+                    <li>Jag har också studerat ren matematik genom det 4:e året vid Sorbonne (med anknytning till de som studerade på École Normale Supérieure, vilka jag har stor respekt för);</li>
+                    <li>Jag har över 25 års varierande, till och med kaotisk, erfarenhet efter gymnasiet – den mest relevanta att nämna är CS236 Deep Generative Models från Stanford, som jag tog online år 2021, precis innan ChatGPT dök upp. Jag har också många språk, vilket är mitt intresse, även om jag inte vill hylla dem för mycket eftersom jag praktiserar dem med mer entusiasm än fullständig behärskning.</li>
+                </ul>
+
+                <h3>Attityd</h3>
+                <ul style="padding-left: 1.4rem; margin-bottom: 0;">
+                    <li>Jag är förmodligen expert på något, även om jag inte vet vad, och jag söker inte efter erkännande. Jag vill bara hjälpa genom att bidra med det som är användbart, oavsett om det är expertis eller inte.</li>
+                    <li>Jag har en ego, men jag lägger den åt sidan, och jag föredrar att fortsätta lära mig tills jag dör, snarare än att samla priser.</li>
+                    <li>Jag jagar inte höga löner eller höga dagspriser. Jag tackar nej till dem! Men jag prioriterar att göra bra arbete och ta mig tid: vi prissätter uppdrag utifrån det uppnådda värdet, och vi kommer överens om objektiva kriterier för att mäta det skapade värdet. Jag anser bara att mitt arbete är framgångsrikt om du får tillbaka vad du betalat för.</li>
+                    <li>Jag arbetar främst självständigt, men jag bryr mig om mina kollegor och deras välbefinnande. Jag är också där för att hjälpa dem och dela med mig av min erfarenhet när det är användbart!</li>
+                </ul>
             </div>
         </section>
 
         <section id="news">
             <h2>Nyheter</h2>
+            <article class="news-article-card" style="margin-bottom: 1.5rem;">
+                <div class="news-article-header">
+                    <span class="news-card-date">2026-12-02</span>
+                    <h3 style="margin: 0.4rem 0 0 0;">Prova 3D Sudoku</h3>
+                    <p class="news-article-subtitle">Fält med ändliga dimensioner, Skandalis övning 5.15 och kostnadseffektivt agentiskt programmering.</p>
+                </div>
+                <img src="../images/sudoku_3d.webp" alt="Prova 3D Sudoku" class="news-article-img">
+                <div class="news-article-body">
+                    <p>Här är ett projekt jag startade för 3 år sedan, som har ställts in och till slut har slutförts tack vare agentiskt programmering—och framför allt tack vare en matematisk övning.</p>
+                    <p><a href="../sudoku-3d/index.html" style="color: #82b1ff; font-weight: 600;">Du kan spela här. &rarr;</a> Här är reglerna:</p>
+                    <ul style="padding-left: 1.4rem; margin-bottom: 0.9rem;">
+                        <li>Du har ett 8×8×8 rutnät.</li>
+                        <li>Varje rad längs alla tre dimensionerna måste innehålla siffrorna 1 till 8.</li>
+                        <li>Precis som i den 2D-versionen finns det också block, här av storlek 2×2×2, som alla måste innehålla siffrorna 1 till 8.</li>
+                    </ul>
+                    <p>Trots utseendet är svårigheten lägre än den klassiska 9×9 Sudoku, eftersom överflöd av grannar gör det lättare att härleda värdet av en tom cell. Komplexiteten kommer främst från det stora antalet celler.</p>
+                    <p>Först vill jag ge kredit till matematikprofessor Georges Skandalis för hans utmärkta bok Algèbre - Agrégation Interne (Calvage et Mounet): tack vare övning 5.15 på sida 164, kunde jag låsa upp mitt algoritm för att generera rut, även om man använder backtracking metoder utan ändliga dimensioner, genererar man rut väldigt långsamt, även på en snabb maskin.</p>
+                    <p>Observera att språkmodeller kan koda denna algoritm enkelt, förutsatt att du pekar dem på knepet! Annars använder de sig av backtracking.</p>
+                    <p>Ett kort ord om ekologi. För denna kod använde jag 15 % av en 5-timmars tokenbudget med Gemini 4 Hydrogen (medium). Så länge du ber om det får du ett bra resultat till den kostnaden. Jag har också specificerat att inga onödiga externa omdirigeringar (som webbfont) ska användas för att hålla webbtrafiken låg.</p>
+                    <p>Gränssnittet är fortfarande lite grovt, och jag ber om ursäkt för det. Mitt mål var främst att utforska agentiska programmeringsverktyg och hur man kan kombinera min matematiska bakgrund med dem. Jag delar det här med mig i min showcase, men jag vill inte förorena planeten med miljoner tokens för små kosmetiska justeringar. Jag hoppas ändå att du kommer att uppskatta att utforska det!</p>
+                    <p style="margin-bottom: 0;"><strong>Var vänlig och kolla in min kommande Services-sektion (och 'Hur vi arbetar' som redan finns online). Jag behöver också arbeta ibland. Tack för ditt stöd! — Nicolas</strong></p>
+                </div>
+            </article>
+
             <article class="news-article-card">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-01</span>
-                    <h3 style="margin: 0.4rem 0 0 0;">Eftersom det nationalmuseum i Helsingfors avslutar sina renoveringar...</h3>
-                    <p class="news-article-subtitle">...börjar jag arbetet med min webbplats.</p>
+                    <h3 style="margin: 0.4rem 0 0 0;">Eftersom det finska museet i Helsingfors avslutar sina renoveringar...</h3>
+                    <p class="news-article-subtitle">...börjar jag arbeta med min webbplats.</p>
                 </div>
-                <img src="../images/kansallismuseo_travaux.webp" alt="Eftersom det nationalmuseum i Helsingfors avslutar sina renoveringar..." class="news-article-img">
-                <p class="news-article-caption">Nationalmuseum of Finland (Kansallismuseo), Helsinki. Photo: Mikkoau (Wikimedia Commons, CC BY-SA 4.0).</p>
+                <img src="../images/kansallismuseo_travaux.webp" alt="Eftersom det finska museet i Helsingfors avslutar sina renoveringar..." class="news-article-img">
+                <p class="news-article-caption">Det finska museet (Kansallismuseo), Helsingfors. Foto: Mikkoau (Wikimedia Commons, CC BY-SA 4.0).</p>
                 <div class="news-article-body">
-                    <p style="margin: 0;">Jag valde fotografiet av det finska nationalmuseum i Helsingfors eftersom jag har vänt på det under många år, och som jag skriver dessa rader, finns det bara några få månader kvar. För min webbplats kommer arbetet att vara permanent, och jag kommer att vara öppen under hela tiden, och vara någon i evig konstruktion och återkonstruktion. Trots detta vill jag välkomna dig med vänlighet och jag hoppas att du kommer att uppskatta det du hittar här!</p>
+                    <p style="margin: 0;">Jag valde bilden av det finska museet i Helsingfors eftersom jag har väntat i flera år på dess återöppning, och som jag skriver dessa rader, finns det bara några månader kvar. För min webbplats kommer arbetet att vara permanent, och jag kommer att vara öppet, och jag kommer att vara någon som ständigt är under konstruktion och ombyggnad. Trots detta vill jag välkomna dig med vänlighet, och jag hoppas att du kommer att uppskatta det du hittar här!</p>
                 </div>
             </article>
         </section>

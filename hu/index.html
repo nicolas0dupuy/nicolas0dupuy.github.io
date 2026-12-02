@@ -10,10 +10,11 @@
     <nav class="sidebar">
         <img src="../profile.webp" alt="Nicolas Dupuy" class="profile-pic">
         <h1 class="sidebar-name">Nicolas Dupuy</h1>
-        <p class="sidebar-title">Independent Researcher | PhD Computational Physics</p>
+        <p class="sidebar-title">Oktatókutató | Doktorandusz számítási fizikában</p>
         <ul class="nav-links">
-            <li><a href="#home">Otthon</a></li>
-            <li><a href="#work">Hogyan dolgozom</a></li>
+            <li><a href="#home">Hely</a></li>
+            <li><a href="#work">Hogyan dolgozunk</a></li>
+            <li><a href="#services">Szolgáltatások</a></li>
             <li><a href="#news">Hírek</a></li>
             <li><a href="../sudoku-3d/index.html">Sudoku 3D</a></li>
             <li class="nav-contact-item"><a href="mailto:nicolas0dupuy@gmail.com" class="email-link">nicolas0dupuy@gmail.com</a></li>
@@ -37,27 +38,38 @@
         </div>
 
         <aside class="lang-note">
-            Nicolas lelkeskedik a nyelven, és több mint 20 éve tanulja őket. Szeretett nyelveiben szeretné lefordítani a saját oldalait. Elsősorban helyi nyelvi modelokat használ, hogy csökkentse a saját környezeti lábnyomát, minél többet ellenőrzi, folyamatosan tanul, és ha lehetséges, foglalkoztatja azokat a nyelvi szakértőket, mert azoknak értékes gazdaságot kell biztosítani.
+            Nicolas szenvedélyesen szereti a nyelveket, és több mint 20 éve tanulja őket. Szerette volna, ha a kedvét szerező nyelveken is lefordítja a saját oldalait. Elsősorban helyi nyelvi modelokat használ, hogy csökkentse a szén-dioxid-lábnyomát, amennyire csak lehetséges, folyamatosan tanul, és amikor csak lehetséges, foglalkoztatja a személyes fordítókat, mert azok megérdemlik egy virágzó gazdaságot.
         </aside>
 
         <section id="home" class="active-section">
             <div class="news-carousel-container">
                 <div class="news-carousel-header">
                     <h3 class="news-carousel-heading">Legfrissebb hírek</h3>
-                    <a href="#news" class="news-carousel-viewall" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">Összes →</a>
+                    <a href="#news" class="news-carousel-viewall" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">Mindent megtekint →</a>
                 </div>
                 <div class="news-carousel-wrapper">
                     <button class="carousel-btn prev-btn" onclick="moveCarousel(-1)" aria-label="Prev">&lsaquo;</button>
                     <div class="news-carousel-track">
                         <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
                             <div class="news-card-img-container">
-                                <img src="../images/kansallismuseo_travaux.webp" alt="Ahogy a Helsinbikói Nemzeti Múzeum befejezi felújítását..." class="news-card-img">
+                                <img src="../images/sudoku_3d.webp" alt="Próbáld ki a 3D Sudoku" class="news-card-img">
+                                <span class="news-card-badge">Projekt</span>
+                            </div>
+                            <div class="news-card-content">
+                                <span class="news-card-date">2026-12-02</span>
+                                <h4 class="news-card-title">Próbáld ki a 3D Sudoku</h4>
+                                <p class="news-card-subtitle">Szűrt mezők, Skandalis feladat 5.15, és költszetességű kódolás.</p>
+                            </div>
+                        </a>
+                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                            <div class="news-card-img-container">
+                                <img src="../images/kansallismuseo_travaux.webp" alt="Ahogy a Helsinbeli Nemzeti Múzeum befejezi felújítását..." class="news-card-img">
                                 <span class="news-card-badge">Építés alatt</span>
                             </div>
                             <div class="news-card-content">
                                 <span class="news-card-date">2026-12-01</span>
-                                <h4 class="news-card-title">Ahogy a Helsinbikói Nemzeti Múzeum befejezi felújítását...</h4>
-                                <p class="news-card-subtitle">...megkezdem a saját weboldal fejlesztését.</p>
+                                <h4 class="news-card-title">Ahogy a Helsinbeli Nemzeti Múzeum befejezi felújítását...</h4>
+                                <p class="news-card-subtitle">...elkezdem a weboldalamon a munkát.</p>
                             </div>
                         </a>
                     </div>
@@ -65,20 +77,21 @@
                 </div>
                 <div class="carousel-indicators">
                     <span class="indicator-dot active" onclick="goToCarouselSlide(0)"></span>
+                    <span class="indicator-dot" onclick="goToCarouselSlide(1)"></span>
                 </div>
             </div>
 
             <div class="intro-cadre">
                 <h2>Üdvözöljük...</h2>
-                <p style="color: #b0b0b0; margin-bottom: 1rem;">...a fejlesztés alatt álló weboldalamon – egy önálló mérnök és kutatóként, valamint személyes projekteim bemutatására.</p>
-                <p>Köszönjük, hogy meglátogattál. Itt megtalálod:</p>
+                <p style="color: #b0b0b0; margin-bottom: 1rem;">...a weboldalam, mely folyamatosan fejlesztődik – egy bemutató az én munkámról, mint független mérnök és kutató, valamint a személyes projekteimről.</p>
+                <p>Köszönjük, hogy meglátogatta oldalam. Itt megtalálja:</p>
                 <ul style="margin-top: 0.4rem; margin-bottom: 1rem; padding-left: 1.4rem;">
-                    <li>az adat tudomány, tudományos kutatás és oktatás szolgáltatásaimat (hamarosan);</li>
-                    <li>a személyes és enyhén személyes portrémat (hamarosan);</li>
-                    <li>a híreimet és projekteimet.</li>
+                    <li>a számítástudomány, a tudományos kutatás és a tanítás/előadás területein kínált szolgáltatásaim;</li>
+                    <li>a szakmai és egyben személyes bemutatást (jövőben);</li>
+                    <li>a hírek és a projektek bemutatását.</li>
                 </ul>
-                <p>Ez a weboldal tandem módon épül, a Google Antigravity agentikus IDE-jével, elsősorban a Gemini 4 Hydrogen modellel, valamint helyi modellekkel, akiknek munkáját szeretném megköszönni: TranslateGemma és Gemma 3 (Google), Lapa (lapa-llm, ukrán nyelvre), és EuroLLM (EuroLLM konszern) a mi európai tesztjeinkre.</p>
-                <p>Megpróbálok környezetbarát megközelítést alkalmazni, elfogadva a munkámban lévő bizonyos hiányosságokat, korlátozva a koszmetikai módosításokat, hogy elkerüljem a felesleges token-felhasználást, választva a könnyű modelleket, és mégis arra törekszem, hogy néha magam is kódoljak (megtanultam JavaScriptet, és még vannak emlékeim a PHP-ről!). Köszönjük a türelmed — remélem, hogy kellemes lesz a látogatásod, és megtalálod, amit keresel.</p>
+                <p>Ez az oldal a Google agentic IDE Antigravity segítségével épült, elsősorban a Gemini 4 Hydrogen modell segítségével, valamint helyi modellek segítségével, melyek szerzőit szeretném megemlíteni, azért hogy tisztelem a munkájukat: TranslateGemma és Gemma 3 (Google), Lapa (lapa-llm, ukrán nyelvre), és EuroLLM (EuroLLM konszern) a mi európai tesztjeinkre.</p>
+                <p>Szeretlek fenntartható módon dolgozni, elfogadva a munkámban lévő hibákat, korlátozva a felesleges token felhasználást, kiválasztva a könnyű modelleket, és mégis folyamatosan kísérletelek a kódolással (tanultam JavaScriptet, és vannak még emlékek a PHP-ről is!). Köszönjük a türelmet – remélem, hogy az oldal látogatása kellemes és megtalálja, amit keres.</p>
                 <p style="margin-bottom: 0;"><strong>Jó látogatást! Kapcsolat: nicolas0dupuy@gmail.com</strong></p>
             </div>
 
@@ -86,7 +99,7 @@
             <a href="../sudoku-3d/index.html" class="project-card-simple">
                 <div>
                     <strong>Sudoku 3D</strong>
-                    <div style="font-size: 0.9rem; color: #b0b0b0;">Első projekt hamarosan ebben a mappában.</div>
+                    <div style="font-size: 0.9rem; color: #b0b0b0;">Első projekt hamarosan ebben a könyvtárban.</div>
                 </div>
                 <span>&rarr;</span>
             </a>
@@ -94,34 +107,101 @@
 
         <section id="work">
             <div class="intro-cadre">
-                <h2>Hogyan dolgozom</h2>
-                <p>Közös munkára gondolkodsz? Köszönjük a bizalmat! Néhány szóban összefoglalva:</p>
+                <h2>Hogyan dolgozunk</h2>
+                <p>Gondolja meg a közös munkát? Köszönjük a bizalmat! Íme, a munkám alapjai néhány mondatban.</p>
                 <ol style="padding-left: 1.4rem; line-height: 1.65; margin-bottom: 1rem;">
-                    <li style="margin-bottom: 0.55rem;">Külső támogatást nyújtok, hogy segítsem a csapatodat a feladatok elvégzésében, önállóan és aszinkron módon.</li>
-                    <li style="margin-bottom: 0.55rem;">Preferálom a lassú és gondos tempót, és a feladatokat érték alapján, nem pedig napi díj alapján adom. Ez lehetővé teszi, hogy jól szervezhessem az időmet, és a munkám során, hogy a te költségeid ne növekedjenek.</li>
-                    <li style="margin-bottom: 0.55rem;">Önállóan fogom elvégezni a legkívülsimtől a legkomplexebb feladatokig, a területtől függetlenül.</li>
-                    <li style="margin-bottom: 0.55rem;">Én nem vagyok túlságkötő, mert szeretem mindenkinek tanulni, és új területeket felfedezni.</li>
-                    <li style="margin-bottom: 0.55rem;">Főként távolról dolgozom, miközben gondoskodom a kollégáimról, és a munkáimat egyértelmű, didaktikus módon adom át.</li>
-                    <li style="margin-bottom: 0.55rem;">AI eszközöket használok, a biztonság és a környezetvédelem szempontjából. Ahogy várható, a kimeneteket alaposan ellenőrizem – még a saját munkáimnál is – és soha nem fogok továbbítani (direkt vagy indirekt módon) semmilyen adatot olyan modellemekre, amelyek nem helyileg vannak a saját gépen.</li>
-                    <li style="margin-bottom: 0.55rem;">Teljes átláthatóságot biztosítunk, egymást értesítve minden visszaesről vagy váratlan eseményről.</li>
-                    <li>Minimálissá tesszük a διοικητικό overhead-et, működve egy umbrella company-n keresztül (portage salarial / EoR), és a találkozókat csak a valóban szükségesre korlátozva.</li>
+                    <li style="margin-bottom: 0.55rem;">Segítök külső támogatást nyújtva, hogy több feladatot kezelhessétek a csapatoktokkal, önállóan és aszinkron módon.</li>
+                    <li style="margin-bottom: 0.55rem;">Előnyben tartom a lassú és gondos tempót, és az egyes feladatok árát érték alapján határozzuk meg, nem pedig naponként. Ez lehetővé teszi, hogy kényelmesen szervezzem az időmet, anélkül, hogy további költségeket terhetne rátok.</li>
+                    <li style="margin-bottom: 0.55rem;">Készen állok a legkülönbözőbb feladatokra, a legegyszerűbbtől a legkomplexebbig, bármely területen.</li>
+                    <li style="margin-bottom: 0.55rem;">Önállóan dolgozom, mert szeretem tanulni a többiektől, és szeretem a különböző területeken való felfedezést.</li>
+                    <li style="margin-bottom: 0.55rem;">Főként távolról dolgozom, miközben gondoskodom a kollégáimról, és egyértelmű, oktatási módon adom át a munkáimat.</li>
+                    <li style="margin-bottom: 0.55rem;">AI eszközöket használok, a biztonság és az ökológiai felelősségre összpontosítva. Ahogy várható, gondosan ellenőrzöm minden kimenetet – még a saját munkámat is –, és soha nem továbbítom (közvetlenül vagy közvetetten) semmilyen adatot olyan modelokhoz, amelyek a saját helyi gépen nem vannak elkülönítve.</li>
+                    <li style="margin-bottom: 0.55rem;">Teljes átláthatóságban dolgozunk, ahol egymást tájékoztatjuk minden visszaesésről vagy váratlan eseményről.</li>
+                    <li>A vezetési költségeket minimalizáljuk egy közös vállalkozáson keresztül (portage salarial / EoR), és a találkozókat csak a szükséges mértékig tartjuk.</li>
                 </ol>
-                <p style="margin-bottom: 0;"><strong>A fő szolgáltatásaimat a 'Szolgáltatások' szakaszban találod (hamarosan), de már most is segíteni tudok!</strong></p>
+                <p style="margin-bottom: 0;"><strong>A fő szolgáltatásaimat a 'Szolgáltatások' szakción találja, és már készen állok segíteni!</strong></p>
+            </div>
+        </section>
+
+                <section id="services">
+            <div class="intro-cadre">
+                <h2>Szolgáltatások</h2>
+                <p>A jövőben részletesebben leírom a szolgáltatásaimat; addig is, engedje meg, hogy a fő területeket áttekintem. Bármilyen igénye бойынша kapcsolatba léphet: (<a href="mailto:nicolas0dupuy@gmail.com" style="color: #82b1ff;">nicolas0dupuy@gmail.com</a>)</p>
+
+                <div class="services-two-cols">
+                    <div class="service-col-box">
+                        <h3>Adat- és digitális környezetek</h3>
+                        <ul>
+                            <li><strong>Számítástudomány</strong>: az adatok kezdeti gyűjtésétől és tisztításától kezdve, át a elemzésen, a számszerű modellezésen, a gépi tanuláson és a hipotézisek tesztelésén keresztül.</li>
+                            <li><strong>Agentikus fejlesztés és generatív modellek</strong>: a helyi vagy felhőhez kapcsolódó agentikus folyamatok építése, beleértve az LLM-ekkel való munkát, valamint a képek és videók folyamatait (ComfyUI), valamint a mély tanulás fejlesztését. Figyelembe veszem, hogy a lehető legkevesebb energia felhasználásával, a környezeti hatást minimalizáljuk.</li>
+                            <li><strong>Google Cloud (GCP) környezetek</strong>: Google Cloud Platform környezetek beállítása adatelemzéshez, gépi tanuláshoz és BI-hez.</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-col-box">
+                        <h3>Kutatás, Matematika & Oktatás</h3>
+                        <ul>
+                            <li><strong>Matematikai segítség</strong>: számítógépes látás, orvosi képalkotás, jel feldolgozás, kvantitatív pénzügy, generatív modellek területén számszerű módszerek fejlesztése...</li>
+                            <li><strong>Tudományos figyelem</strong>: segítség a bibliográfiai kutatásban és a szakirotat összegzésben.</li>
+                            <li><strong>Tanulási anyagok</strong>: segítség a tudományos és digitális területeken egyetemi és szakmai tananyagok létrehozásában.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Akadémiai háttér (összefoglaló)</h3>
+                <p>Részletesebben leírom az akadémiai útra később. Addig is, itt van egy gyors összefoglaló:</p>
+                <ul style="padding-left: 1.4rem; margin-bottom: 1rem;">
+                    <li>Magamnak fizikában doktori fokot szerzett, a kvantum Monte Carlo módszerekben specializálódott;</li>
+                    <li>Emellett a 4. évben matematikát is tanultam a Sorbonne-ban (ahol a 5. évben is részt vettem, hasonlóan az École Normale Supérieure hallgatóihoz, akiknek nagyra tartom őket);</li>
+                    <li>Több mint 25 évnyi változatos, akár kaotikus tapasztalatom van – a legfontosabb, amit említve kell, az a Stanford CS236 Deep Generative Models, amit 2021-ben online vettem, közvetlenül a ChatGPT megjelenése előtt. Számos nyelvet is tudok, ami a szenvedélyem, de ha erről beszél, az nem lenne igazságos, mert a gyakorlásnak adok nagyobb hangsúlyt, mint a tökéletességnek.</li>
+                </ul>
+
+                <h3>Elgondolás</h3>
+                <ul style="padding-left: 1.4rem; margin-bottom: 0;">
+                    <li>Valószínűleg valamilyen területen vagyok szakértő, de nem tudom, hogy melyik, és nem keresek elismerést. Egyszerűen szeretnék segíteni, bármit is tudok, szakértelmet vagy nem.</li>
+                    <li>Van egy önismeretem, de figyel el, és inkább tanulni szeretnék, amíg az utolsó lélegemig, mint ahogy a koronákat.</li>
+                    <li>Nem keresek magas fizetést vagy magas napi díjat. Nem elutasítom! De a jó munkát végezni és időt szánni fontos számomra: a feladatok árát a létrehozott érték alapján állapodunk meg, egyetértve az objektív kritériumokat, amelyek az érték mérésére szolgálnak. Csak akkor tartom sikeresnek a munkámat, ha Ön megkapja, amit megér.</li>
+                    <li>A legtöbb időt önállóan töltök, de törődöm kollégáimmal és a jólétükkel. Ismét segíteni és tapasztalatomat megosztani is szeretnék, ha az hasznos!</li>
+                </ul>
             </div>
         </section>
 
         <section id="news">
             <h2>Hírek</h2>
+            <article class="news-article-card" style="margin-bottom: 1.5rem;">
+                <div class="news-article-header">
+                    <span class="news-card-date">2026-12-02</span>
+                    <h3 style="margin: 0.4rem 0 0 0;">Próbáld ki a 3D Sudoku</h3>
+                    <p class="news-article-subtitle">Szűrt mezők, Skandalis feladat 5.15, és költszetességű kódolás.</p>
+                </div>
+                <img src="../images/sudoku_3d.webp" alt="Próbáld ki a 3D Sudoku" class="news-article-img">
+                <div class="news-article-body">
+                    <p>Itt egy projekt, melyet 3 éve elindítottam, majd egy matematikai feladat segítségével sikerült befejezni, amíg nem</p>
+                    <p><a href="../sudoku-3d/index.html" style="color: #82b1ff; font-weight: 600;">Itt játszhatsz. &rarr;</a> Íme a szabályok:</p>
+                    <ul style="padding-left: 1.4rem; margin-bottom: 0.9rem;">
+                        <li>Van egy 8×8×8-as háló.</li>
+                        <li>Minden sor az összes dimenzióban tartalmazza a 1-8 számokat.</li>
+                        <li>Mint a 2D verzióban, itt is vannak blokkok, amelyek 2×2×2-esek, és amelyeknek minden egyesében a 1-8 számoknak kell szerepelnie.</li>
+                    </ul>
+                    <p>A megjelenés ellenére, a nehézség alacsonyabb, mint a klasszikus 9×9-es Sudoku-nál, mert a sok szomszéd miatt könnyebb egy üres cella számát megállapítani. A komplexitás elsősorban a nagy számú cellákból adódik.</p>
+                    <p>Először szeretnék megköszönni a matematikatanáré, Georges Skandalise, kiváló Algèbre - Agrégation Interne (Calvage et Mounet) könyvért: az 5.15. feladat a 164. oldalon lehetővé tette, hogy megoldjam a hálógeneráló algoritmusomat. A visszatérési módszerek, amelyek nem használják a végtelen mezőket, nagyon lassúak, még egy gyors gépen.</p>
+                    <p>Figyelem, hogy a nyelvi modellek könnyen megvalósíthatják ezt az algoritmust, ha megfelelő irányítást biztosítanak! Máskülönben, visszaesnek.</p>
+                    <p>Egy rövid szó a környezetről. Ezen az algoritmon 15% egy 5 órás token-szabályzatból, a Gemini 4 Hydrogen (medium) használatával. Ha azt utasítják, hogy használja a végtelen mezőket, akkor megkapja a jó eredményt. Ezenkívül megemlítettem, hogy ne használjon felesleges külső irányításokat (pl. web betöltése), hogy a web-forgalom minimalizálva legyen.</p>
+                    <p>Az interfész még mindig kicsit hibás, és elnézést kérök érte. Az én célom elsősorban a vezető programok használatának gyakorlása és az, hogy a matematikában szerzett tudásom hogyan kombinálható velük. Ezt megosztom a bemutatóban, de nem akarom a világot milliók token-okkal terhelni a kis esztétikai módosítások miatt. Mindazonáltal, remélem, hogy élvezitek!</p>
+                    <p style="margin-bottom: 0;"><strong>Kérlek, nézze meg a közelgő Services szakaszomat (és a 'How we work' is már elérhető). Ezenkívül időnként dolgoznom kell. Köszönjük a támogatást! — Nicolas</strong></p>
+                </div>
+            </article>
+
             <article class="news-article-card">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-01</span>
-                    <h3 style="margin: 0.4rem 0 0 0;">Ahogy a Helsinbikói Nemzeti Múzeum befejezi felújítását...</h3>
-                    <p class="news-article-subtitle">...megkezdem a saját weboldal fejlesztését.</p>
+                    <h3 style="margin: 0.4rem 0 0 0;">Ahogy a Helsinbeli Nemzeti Múzeum befejezi felújítását...</h3>
+                    <p class="news-article-subtitle">...elkezdem a weboldalamon a munkát.</p>
                 </div>
-                <img src="../images/kansallismuseo_travaux.webp" alt="Ahogy a Helsinbikói Nemzeti Múzeum befejezi felújítását..." class="news-article-img">
-                <p class="news-article-caption">Finnországi Nemzeti Múzeum (Kansallismuseo), Helsinbik. Fotó: Mikkoau (Wikimedia Commons, CC BY-SA 4.0).</p>
+                <img src="../images/kansallismuseo_travaux.webp" alt="Ahogy a Helsinbeli Nemzeti Múzeum befejezi felújítását..." class="news-article-img">
+                <p class="news-article-caption">Finn Nemzeti Múzeum (Kansallismuseo), Helsinbel. Kép: Mikkoau (Wikimedia Commons, CC BY-SA 4.0).</p>
                 <div class="news-article-body">
-                    <p style="margin: 0;">A Finnországi Nemzeti Múzeum képét választottam, mert évek óta vártam a megnyitását, és ahogy ezeket az sorokat írom, csak néhány hónap marad. A saját weboldalam esetén, a munka végleges lesz, és folyamatosan elérhető lesz, mint egy folyamatosan építkező és felújító személy. Ugyanakkor szeretnélek szeretettel várni, és remélem, hogy örömet okoz!</p>
+                    <p style="margin: 0;">Azok kiváló képet a Finn Nemzeti Múzeumáról, Helsinbel, választottam, mert évek óta várom, hogy újra megnyíljon, és ahogy írom ezeket a sorokat, csak néhány hónap maradt. A weboldalamon a munkám végtelen lesz, és folyamatosan elérhető leszek, mintha én is folyamatosan építenék és felújítanék. Mindazonáltal, szeretnék Önnel vendégszeretettel fogadni, és remélem, hogy élvezni fogja, amit itt megtalál!</p>
                 </div>
             </article>
         </section>

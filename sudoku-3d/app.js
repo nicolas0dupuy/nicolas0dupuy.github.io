@@ -631,9 +631,11 @@
     ctx.clearRect(0, 0, w, h);
 
     const cx = w * 0.5;
-    const cy = h * 0.5;
-    const mobileScaleBoost = w < 600 ? 1.18 : 1.0;
-    const scale = Math.min(w, h) * (currentVariant === 'crystal5' ? 0.088 : 0.068) * mobileScaleBoost * zoom;
+    const isNarrow = w < 600;
+    const cy = isNarrow ? h * 0.47 : h * 0.5;
+    const safeW = isNarrow ? Math.max(180, w - 32) : w;
+    const safeH = isNarrow ? Math.max(180, h - 145) : h;
+    const scale = Math.min(safeW, safeH) * (currentVariant === 'crystal5' ? 0.088 : 0.068) * zoom;
     const camDist = 22;
 
     const cosY = Math.cos(rotY);
@@ -875,6 +877,19 @@
   zoomOutBtn.addEventListener('click', () => setZoom(zoom - 0.15));
   zoomResetBtn.addEventListener('click', () => setZoom(1.0));
   zoomInBtn.addEventListener('click', () => setZoom(zoom + 0.15));
+
+  // Infobulles règles (?) des variantes (clic sur mobile + fermeture au clic extérieur)
+  document.querySelectorAll('.variant-help').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const wasOpen = btn.classList.contains('is-open');
+      document.querySelectorAll('.variant-help.is-open').forEach((el) => el.classList.remove('is-open'));
+      if (!wasOpen) btn.classList.add('is-open');
+    });
+  });
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.variant-help.is-open').forEach((el) => el.classList.remove('is-open'));
+  });
 
   // Modes de vue
   document.querySelectorAll('[data-view]').forEach((btn) => {

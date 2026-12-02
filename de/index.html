@@ -10,10 +10,11 @@
     <nav class="sidebar">
         <img src="../profile.webp" alt="Nicolas Dupuy" class="profile-pic">
         <h1 class="sidebar-name">Nicolas Dupuy</h1>
-        <p class="sidebar-title">Unabhängiger Forscher | PhD Computational Physics</p>
+        <p class="sidebar-title">Independent Researcher | PhD Computational Physics</p>
         <ul class="nav-links">
-            <li><a href="#home">Startseite</a></li>
+            <li><a href="#home">Home</a></li>
             <li><a href="#work">Wie wir arbeiten</a></li>
+            <li><a href="#services">Services</a></li>
             <li><a href="#news">Nachrichten</a></li>
             <li><a href="../sudoku-3d/index.html">Sudoku 3D</a></li>
             <li class="nav-contact-item"><a href="mailto:nicolas0dupuy@gmail.com" class="email-link">nicolas0dupuy@gmail.com</a></li>
@@ -37,7 +38,7 @@
         </div>
 
         <aside class="lang-note">
-            Nicolas ist leidenschaftlich an Sprachen interessiert und studiert sie seit über 20 Jahren. Er möchte seine Seiten in den Sprachen übersetzen, die er liebt. Er verwendet hauptsächlich lokale Sprachmodelle, um seinen CO2-Fußabdruck zu reduzieren, prüft alles sorgfältig, lernt immer weiter und engagiert menschliche Übersetzer, wann immer er kann, da sie eine florierende Wirtschaft verdienen.
+            Nicolas ist leidenschaftlich für Sprachen und studiert seit über 20 Jahren viele davon. Er möchte seine Seiten in den Sprachen übersetzen, die er liebt. Er verwendet hauptsächlich lokale Sprachmodelle, um seinen CO2-Fußabdruck zu reduzieren, proofread so viel wie möglich, lernt ständig dazu und engagiert menschliche Übersetzer, wenn immer möglich, da er glaubt, dass sie eine florierende Wirtschaft verdienen.
         </aside>
 
         <section id="home" class="active-section">
@@ -49,6 +50,17 @@
                 <div class="news-carousel-wrapper">
                     <button class="carousel-btn prev-btn" onclick="moveCarousel(-1)" aria-label="Prev">&lsaquo;</button>
                     <div class="news-carousel-track">
+                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                            <div class="news-card-img-container">
+                                <img src="../images/sudoku_3d.webp" alt="Spiele 3D-Sudoku" class="news-card-img">
+                                <span class="news-card-badge">Projekt</span>
+                            </div>
+                            <div class="news-card-content">
+                                <span class="news-card-date">2026-12-02</span>
+                                <h4 class="news-card-title">Spiele 3D-Sudoku</h4>
+                                <p class="news-card-subtitle">Finite Fields, Skandalis Übung 5.15 und sparsamer agenter Code.</p>
+                            </div>
+                        </a>
                         <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
                             <div class="news-card-img-container">
                                 <img src="../images/kansallismuseo_travaux.webp" alt="Da das Nationalmuseum in Helsinki seine Renovierungsarbeiten abschließt..." class="news-card-img">
@@ -65,20 +77,21 @@
                 </div>
                 <div class="carousel-indicators">
                     <span class="indicator-dot active" onclick="goToCarouselSlide(0)"></span>
+                    <span class="indicator-dot" onclick="goToCarouselSlide(1)"></span>
                 </div>
             </div>
 
             <div class="intro-cadre">
                 <h2>Willkommen...</h2>
-                <p style="color: #b0b0b0; margin-bottom: 1rem;">...auf meiner Website, die sich noch in der Entwicklung befindet — eine Präsentation meiner Arbeit als unabhängiger Ingenieur und Forscher, sowie meiner persönlichen Projekte.</p>
-                <p>Vielen Dank, dass Sie meine Seite besuchen. Hier finden Sie:</p>
+                <p style="color: #b0b0b0; margin-bottom: 1rem;">...auf meiner Website, die sich noch in der Entwicklung befindet – eine Präsentation meiner Arbeit als unabhängiger Ingenieur und Forscher sowie meiner persönlichen Projekte.</p>
+                <p>Vielen Dank für Ihren Besuch. Hier finden Sie:</p>
                 <ul style="margin-top: 0.4rem; margin-bottom: 1rem; padding-left: 1.4rem;">
-                    <li>meine Dienstleistungen im Bereich Data Science, wissenschaftliche Forschung und Lehre/Vorlesungen (bald verfügbar);</li>
-                    <li>mein professionelles und leicht persönliches Porträt (bald verfügbar);</li>
+                    <li>meine Leistungen in den Bereichen Datenwissenschaft, wissenschaftliche Forschung und Lehre/Dozentät;</li>
+                    <li>mein professionelles und leicht persönliches Porträt (steht noch bevor);</li>
                     <li>meine Nachrichten und Projektpräsentation.</li>
                 </ul>
-                <p>Diese Seite wird parallel mit Google's agentic IDE Antigravity erstellt, hauptsächlich mit dem Gemini 4 Hydrogen-Modell, zusammen mit lokalen Modellen, deren Autoren ich aus Respekt für ihre Arbeit auszeichnen möchte: TranslateGemma und Gemma 3 (Google), Lapa (lapa-llm, für Ukrainisch) und EuroLLM (EuroLLM consortium) für unsere europäischen Tests.</p>
-                <p>Ich versuche, einen umweltfreundlichen Ansatz zu verfolgen, indem ich eine gewisse Unvollkommenheit in meiner Arbeit akzeptiere, unnötige Token-Konsum zu vermeiden, leichte Modelle auswähle und dennoch die Anstrengung aufwende, gelegentlich selbst zu programmieren (Ich habe gelernt, in JavaScript zu programmieren, und habe sogar Erinnerungen an PHP!). Vielen Dank für Ihre Geduld — Ich hoffe, Ihr Besuch ist angenehm und dass Sie das finden, was Sie suchen.</p>
+                <p>Diese Seite wird parallel mit Google's agenter IDE Antigravity erstellt, hauptsächlich mit dem Gemini 4 Hydrogen-Modell, sowie mit lokalen Modellen, deren Autoren ich aus Respekt für ihre Arbeit erwähnen möchte: TranslateGemma und Gemma 3 (Google), Lapa (lapa-llm, für Ukrainisch) und EuroLLM (EuroLLM consortium) für unsere europäischen Tests.</p>
+                <p>Ich versuche, einen umweltfreundlichen Ansatz zu verfolgen, indem ich demzufolge auch etwas Toleranz für Unvollkommenheiten in meiner Arbeit akzeptiere, indem ich kosmetische Anpassungen auf ein Minimum beschränke, um unnötigen Tokenverbrauch zu vermeiden, leichte Modelle wähle und dennoch die Anstrengung aufwende, mich gelegentlich selbst zu programmieren (ich habe gelernt, in JavaScript zu programmieren, und habe sogar noch Erinnerungen an PHP), Vielen Dank für Ihre Geduld – ich hoffe, Ihr Besuch ist angenehm und dass Sie das finden, wonach Sie suchen.</p>
                 <p style="margin-bottom: 0;"><strong>Genießen Sie Ihren Besuch! Kontakt: nicolas0dupuy@gmail.com</strong></p>
             </div>
 
@@ -86,7 +99,7 @@
             <a href="../sudoku-3d/index.html" class="project-card-simple">
                 <div>
                     <strong>Sudoku 3D</strong>
-                    <div style="font-size: 0.9rem; color: #b0b0b0;">Erstes Projekt bald in diesem Subordner.</div>
+                    <div style="font-size: 0.9rem; color: #b0b0b0;">Erstes Projekt steht bald in diesem Unterordner zur Verfügung.</div>
                 </div>
                 <span>&rarr;</span>
             </a>
@@ -95,23 +108,90 @@
         <section id="work">
             <div class="intro-cadre">
                 <h2>Wie wir arbeiten</h2>
-                <p>Über eine Zusammenarbeit nachzudenken? Vielen Dank für Ihr Vertrauen! Hier sind die Grundlagen meiner Arbeit in ein paar Zeilen.</p>
+                <p>Interessiert an einer Zusammenarbeit? Vielen Dank für Ihr Vertrauen! Hier sind die Grundlagen meiner Arbeit in wenigen Zeilen.</p>
                 <ol style="padding-left: 1.4rem; line-height: 1.65; margin-bottom: 1rem;">
-                    <li style="margin-bottom: 0.55rem;">Ich stehe als externer Support zur Verfügung, um Ihnen und Ihrem Team bei der Bewältigung weiterer Aufgaben zu helfen, autonom und asynchron.</li>
-                    <li style="margin-bottom: 0.55rem;">Ich bevorzuge einen langsamen und sorgfältigen Ansatz, und wir verpreisen Projekte auf Basis von Wert, anstatt pro Tag. Dies ermöglicht es mir, meine Zeit und meine Arbeit bequem zu organisieren, ohne zusätzliche Kosten für Sie.</li>
-                    <li style="margin-bottom: 0.55rem;">Ich stehe gerne für eine breite Palette von Aufgaben zur Verfügung, von den einfachsten bis zu den komplexesten, unabhängig vom Bereich.</li>
-                    <li style="margin-bottom: 0.55rem;">Ich arbeite ohne Ego, weil ich von jedem lernen und neue Bereiche entdecken möchte.</li>
+                    <li style="margin-bottom: 0.55rem;">Ich stehe als externer Support zur Verfügung, um Ihnen bei der Bewältigung zusätzlicher Aufgaben zusammen mit Ihrem Team zu helfen, autonom und asynchron.</li>
+                    <li style="margin-bottom: 0.55rem;">Ich bevorzuge einen langsamen und methodischen Ansatz, und wir kalkulieren Projekte nach Wert, anstatt pro Tag. Dies ermöglicht es mir, meine Zeit und meine Arbeit bequem zu organisieren, ohne zusätzliche Kosten für Sie.</li>
+                    <li style="margin-bottom: 0.55rem;">Ich bin gerne bereit, eine Vielzahl von Aufgaben zu übernehmen, von den einfachsten bis zu den komplexesten, unabhängig vom Bereich.</li>
+                    <li style="margin-bottom: 0.55rem;">Ich arbeite ohne Ego, da ich von jedem lerne und gerne neue Bereiche erkunde.</li>
                     <li style="margin-bottom: 0.55rem;">Ich arbeite hauptsächlich remote und kümmere mich um meine Kollegen und übergebe meine Arbeit auf klare, pädagogische Weise.</li>
-                    <li style="margin-bottom: 0.55rem;">Ich verwende KI-Tools mit Schwerpunkt auf Sicherheit und ökologischer Verantwortung. Wie erwartet, überprüfe ich jede Ausgabe sorgfältig — sogar mehr als meine eigene Arbeit — und übertrage (direkt oder indirekt) keine Ihrer Daten an Modelle, die nicht auf meiner lokalen Maschine isoliert sind.</li>
+                    <li style="margin-bottom: 0.55rem;">Ich verwende KI-Tools mit dem Fokus auf Sicherheit und ökologischer Verantwortung. Wie erwartet überprüfe ich jede Ausgabe – sogar noch gründlicher als meine eigene Arbeit – und übergebe niemals (direkt oder indirekt) Ihre Daten an Modelle, die auf meiner lokalen Maschine isoliert sind.</li>
                     <li style="margin-bottom: 0.55rem;">Wir arbeiten mit vollständiger Transparenz, wobei wir uns gegenseitig über alle Rückschläge oder unerwarteten Ereignisse informieren.</li>
-                    <li>Wir halten den administrativen Aufwand auf ein Minimum, indem wir über ein Umbrella Company (portage salarial / EoR) arbeiten, und begrenzen die Meetings auf das Wesentliche.</li>
+                    <li>Wir halten die administrativen Kosten auf ein Minimum, indem wir über ein Umbrella-Unternehmen (portage salarial / EoR) arbeiten und Treffen auf das Notwendigste beschränken.</li>
                 </ol>
-                <p style="margin-bottom: 0;"><strong>Sie finden meine Hauptangebote im Abschnitt 'Dienstleistungen' (bald verfügbar), obwohl ich bereits bereit bin zu helfen!</strong></p>
+                <p style="margin-bottom: 0;"><strong>Sie finden meine Hauptangebote im Abschnitt 'Services', und ich stehe Ihnen bereits zur Verfügung!</strong></p>
+            </div>
+        </section>
+
+                <section id="services">
+            <div class="intro-cadre">
+                <h2>Services</h2>
+                <p>Ich werde meine Dienstleistungen in Zukunft detaillierter beschreiben; in der Zwischenzeit möchte ich die Hauptbereiche umreißen. Bitte kontaktieren Sie mich für Anforderungen in: (<a href="mailto:nicolas0dupuy@gmail.com" style="color: #82b1ff;">nicolas0dupuy@gmail.com</a>)</p>
+
+                <div class="services-two-cols">
+                    <div class="service-col-box">
+                        <h3>Daten- und digitale Umgebungen</h3>
+                        <ul>
+                            <li><strong>Datenwissenschaft</strong>: von der anfänglichen Datenerfassung und -bereinigung bis hin zu Analyse, numerischer Modellierung, maschinellem Lernen und Hypothesentests.</li>
+                            <li><strong>Entwicklung und generative Modelle</strong>: Aufbau lokaler oder cloud-verbundener Agent Pipelines, einschließlich LLM Workflows, Bild- und Video Pipelines (ComfyUI) und Deep Learning Entwicklung. Ich lege großen Wert auf die Anleitung, um Energieeffizienz zu gewährleisten und die Umweltauswirkungen zu minimieren.</li>
+                            <li><strong>Google Cloud (GCP) Umgebungen</strong>: Einrichten von Google Cloud Platform-Umgebungen für Datenanalyse, maschinelles Lernen und BI.</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-col-box">
+                        <h3>Forschung, Mathematik & Lehre</h3>
+                        <ul>
+                            <li><strong>Mathematische Unterstützung</strong>: Entwicklung numerischer Methoden in Computer Vision, medizinischer Bildgebung, Signalverarbeitung, quantitativer Finanzanalyse, generativen Modellen...</li>
+                            <li><strong>Wissenschaftliche Beobachtung</strong>: Unterstützung bei der bibliografischen Recherche und der Literaturübersicht.</li>
+                            <li><strong>Lehrmaterialien</strong>: Unterstützung bei der Erstellung von Universitäts- und Berufskursmaterialien in den Bereichen Wissenschaft und Digitales.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Akademischer Hintergrund (Überblick)</h3>
+                <p>Ich werde meinen akademischen Weg später genauer beschreiben. In der Zwischenzeit ist hier eine kurze Zusammenfassung:</p>
+                <ul style="padding-left: 1.4rem; margin-bottom: 1rem;">
+                    <li>Ich habe einen Doktortitel in Physik, mit Schwerpunkt auf Quanten-Monte-Carlo-Methoden;</li>
+                    <li>Ich habe auch reine Mathematik bis zum 4. Jahr an der Sorbonne studiert (mit einer Fußnote im 5. Jahr, neben den Studierenden der École Normale Supérieure, die ich sehr bewundere);</li>
+                    <li>Ich habe mehr als 25 Jahre vielfältige, sogar chaotische Erfahrungen nach dem Gymnasium – wobei die relevanteste die Online-Teilnahme an CS236 Deep Generative Models von Stanford im Jahr 2021 ist, kurz bevor ChatGPT herauskam. Außerdem beherrsche ich viele Sprachen, obwohl ich es nicht hervorheben möchte, da ich sie mit mehr Begeisterung als mit Meisterschaft praktiziere.</li>
+                </ul>
+
+                <h3>Denken</h3>
+                <ul style="padding-left: 1.4rem; margin-bottom: 0;">
+                    <li>Ich bin wahrscheinlich Experte in etwas, aber ich weiß nicht, was, und ich suche keine Anerkennung. Ich möchte einfach helfen, indem ich das nutze, was nützlich ist, ob es sich um Fachwissen handelt oder nicht.</li>
+                    <li>Ich habe ein Ego, aber ich lasse es hinten an und würde lieber bis zu meinem letzten Atemzug lernen, anstatt mich mit Auszeichnungen zu rüsten.</li>
+                    <li>Ich suche keine hohen Gehälter oder hohe Tageshonorare. Ich lehne sie nicht ab! Aber ich lege Wert auf die Freude, gute Arbeit zu leisten und mir Zeit zu nehmen: Wir kalkulieren die Kosten anhand des erzielten Wertes und vereinbaren gemeinsam objektive Kriterien zur Messung des erzeugten Wertes. Ich betrachte meine Arbeit nur als erfolgreich, wenn Sie Ihren Preis zahlen.</li>
+                    <li>Ich arbeite hauptsächlich selbstständig, aber ich kümmer mich um meine Kollegen und ihr Wohlbefinden. Ich stehe ihnen auch zur Verfügung, um ihnen zu helfen und meine Erfahrungen weiterzugeben, wenn sie nützlich sind!</li>
+                </ul>
             </div>
         </section>
 
         <section id="news">
             <h2>Nachrichten</h2>
+            <article class="news-article-card" style="margin-bottom: 1.5rem;">
+                <div class="news-article-header">
+                    <span class="news-card-date">2026-12-02</span>
+                    <h3 style="margin: 0.4rem 0 0 0;">Spiele 3D-Sudoku</h3>
+                    <p class="news-article-subtitle">Finite Fields, Skandalis Übung 5.15 und sparsamer agenter Code.</p>
+                </div>
+                <img src="../images/sudoku_3d.webp" alt="Spiele 3D-Sudoku" class="news-article-img">
+                <div class="news-article-body">
+                    <p>Hier ist ein Projekt, das ich vor 3 Jahren begonnen habe, das auf Eis gelegt und schließlich dank agenter Programmierung fertiggestellt wurde – und vor allem dank einer mathematischen Übung.</p>
+                    <p><a href="../sudoku-3d/index.html" style="color: #82b1ff; font-weight: 600;">Du kannst es hier spielen. &rarr;</a> Hier sind die Regeln:</p>
+                    <ul style="padding-left: 1.4rem; margin-bottom: 0.9rem;">
+                        <li>Du hast ein 8×8×8-Gitter.</li>
+                        <li>Jede Linie entlang aller drei Dimensionen muss die Ziffern 1 bis 8 enthalten.</li>
+                        <li>Wie in der 2D-Version gibt es auch hier Blöcke, hier von der Größe 2×2×2, die jeweils die Ziffern 1 bis 8 enthalten müssen.</li>
+                    </ul>
+                    <p>Trotz der Aussehen kann die Schwierigkeit geringer sein als bei klassischem 9×9-Sudoku, da die Fülle von Nachbarn die Ableitung der Ziffer einer leeren Zelle erleichtert. Die Komplexität rührt hauptsächlich von der großen Anzahl von Zellen her.</p>
+                    <p>Zuerst möchte ich Mathematiklehrer Georges Skandalis für sein hervorragendes Buch Algèbre - Agrégation Interne (Calvage et Mounet) danken: Dank Übung 5.15 auf Seite 164 konnte ich meinen Algorithmus zur Generierung von Gitter entsperren. Backtracking-Methoden ohne finite Felder erzeugen Gitter sehr langsam, selbst auf einer schnellen Maschine.</p>
+                    <p>Beachten Sie, dass Sprachmodelle diesen Algorithmus leicht programmieren, vorausgesetzt, Sie weisen sie auf den Trick hin. Andernfalls greifen sie auf Backtracking zurück.</p>
+                    <p>Ein kurzes Wort zur Ökologie. Für diesen Code habe ich 15 % eines 5-Stunden-Tokenbudgets mit Gemini 4 Hydrogen (medium) verwendet. Wenn Sie es dazu sagen, dass es finite Felder verwendet, erhalten Sie ein solides Ergebnis zu diesem Preis. Ich habe auch festgelegt, dass keine unnötigen externen Umleitungen (wie Web-Schriftarten) verwendet werden, um den Web-Traffic zu reduzieren.</p>
+                    <p>Die Benutzeroberfläche ist immer noch etwas rau um die Kanten, und ich entschuldige mich dafür. Für mich war das Ziel hauptsächlich eine Übung im Einsatz von agenter Programmierung und der Erforschung, wie ich mein mathematisches Hintergrundwissen mit ihnen kombinieren kann. Ich teile es in meiner Präsentation, aber ich möchte den Planeten nicht mit Millionen von Tokens für kleine kosmetische Anpassungen verschmutzen. Dennoch hoffe ich, dass Sie es genießen!</p>
+                    <p style="margin-bottom: 0;"><strong>Bitte schauen Sie sich meinen kommenden Dienstabteilung (und 'Wie wir arbeiten' bereits online) an. Ich benötige auch manchmal Arbeit. Vielen Dank für Ihre Unterstützung! — Nicolas</strong></p>
+                </div>
+            </article>
+
             <article class="news-article-card">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-01</span>
@@ -121,7 +201,7 @@
                 <img src="../images/kansallismuseo_travaux.webp" alt="Da das Nationalmuseum in Helsinki seine Renovierungsarbeiten abschließt..." class="news-article-img">
                 <p class="news-article-caption">Nationalmuseum von Finnland (Kansallismuseo), Helsinki. Foto: Mikkoau (Wikimedia Commons, CC BY-SA 4.0).</p>
                 <div class="news-article-body">
-                    <p style="margin: 0;">Ich habe das Foto des Nationalmuseums von Finnland in Helsinki gewählt, weil ich seit Jahren auf seine Wiedereröffnung warte und, wie ich diese Zeilen schreibe, sind nur noch wenige Monate verblieben. Für meine Website wird die Arbeit dauerhaft sein, und ich werde kontinuierlich aktiv sein, indem ich mich selbst ständig in einem Zustand der Konstruktion und Umbau befinde. Dennoch möchte ich Sie herzlich willkommen heißen und hoffe, dass Ihnen hier viel Freude bereitet!</p>
+                    <p style="margin: 0;">Ich habe das Foto des Nationalmuseums von Finnland in Helsinki gewählt, weil ich schon seit Jahren auf seine Wiedereröffnung warte, und wie ich diese Zeilen schreibe, sind nur noch ein paar Monate vergangen. Für meine Website wird die Arbeit dauerhaft sein, und ich werde dauerhaft geöffnet bleiben, und somit auch ständig im Aufbau und der Rekonstruktion sein. Dennoch möchte ich Sie herzlich willkommen heißen, und ich hoffe, dass Sie hier etwas finden!</p>
                 </div>
             </article>
         </section>

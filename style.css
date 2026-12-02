@@ -1101,3 +1101,45 @@ section {
     opacity: 1;
     visibility: visible;
 }
+
+/* ==========================================================================
+   Services 2-Column Layout
+   ========================================================================== */
+.services-two-cols {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 1rem 0 1.25rem 0;
+}
+
+.service-col-box {
+    background-color: #181818;
+    border: 1px solid #333333;
+    border-radius: 6px;
+    padding: 0.9rem 1.15rem;
+}
+
+.service-col-box h3 {
+    margin: 0 0 0.65rem 0;
+    font-size: 1.02rem;
+    color: #82b1ff;
+}
+
+.service-col-box ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.service-col-box li {
+    margin-bottom: 0.55rem;
+}
+
+.service-col-box li:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 820px) {
+    .services-two-cols {
+        grid-template-columns: 1fr;
+    }
+}

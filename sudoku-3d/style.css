@@ -458,4 +458,79 @@ code {
     padding: 5px 9px;
     font-size: 0.74rem;
   }
+  .hint-text {
+    display: none;
+  }
+}
+
+.variant-card-wrap {
+  position: relative;
+  display: flex;
+}
+
+.variant-card-wrap .variant-card {
+  width: 100%;
+  padding-right: 26px;
+}
+
+.variant-help {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 5;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: help;
+  padding: 0;
+}
+
+.variant-help:hover,
+.variant-help:focus {
+  border-color: var(--accent, #82b1ff);
+  color: var(--text);
+  outline: none;
+}
+
+.variant-rules-tooltip {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 225px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.76rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.16s ease, visibility 0.16s ease;
+  z-index: 30;
+}
+
+.variant-rules-tooltip-right {
+  left: auto;
+  right: 0;
+}
+
+.variant-help:hover .variant-rules-tooltip,
+.variant-help:focus .variant-rules-tooltip,
+.variant-help.is-open .variant-rules-tooltip {
+  opacity: 1;
+  visibility: visible;
 }
