@@ -44,6 +44,41 @@
     .meta-step { color: var(--muted); font-size: 0.9rem; }
     .gen-link { font-size: 0.88rem; color: var(--accent); text-decoration: none; font-weight: 600; }
     .gen-link:hover { text-decoration: underline; }
+    .cc-wrap { position: relative; display: inline-block; }
+    .cc-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 0.16rem 0.55rem;
+      font: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .cc-btn:hover, .cc-wrap.open .cc-btn { color: var(--ink); border-color: var(--ink); }
+    .cc-pop {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      width: min(360px, 88vw);
+      max-height: 55vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+      z-index: 50;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .cc-wrap:hover .cc-pop,
+    .cc-wrap.open .cc-pop { display: block; }
+    .cc-pop p { margin: 0 0 0.45rem; font-weight: 650; }
+    .cc-pop ul { margin: 0; padding-left: 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+    .cc-pop a { color: var(--accent); }
 
     /* Tabs */
     .mode-tabs {
@@ -398,6 +433,13 @@
           </div>
         </div>
         <span class="meta-step" id="stepLabel">Loading…</span>
+        <div class="cc-wrap" id="ccWrap">
+          <button type="button" class="cc-btn" id="ccBtn" aria-expanded="false" aria-controls="ccPop">(CC)</button>
+          <div class="cc-pop" id="ccPop" role="region" aria-label="Artwork credits">
+            <p>Used in this project:</p>
+            <ul id="ccList"></ul>
+          </div>
+        </div>
         <a class="gen-link" href="generator.html">+ Generator</a>
       </div>
     </header>
@@ -1107,8 +1149,44 @@
     });
     syncAudienceUI();
 
+    function buildCredits(data) {
+      const seen = new Map();
+      const add = (w) => {
+        if (!w || !w.image || seen.has(w.image)) return;
+        seen.set(w.image, w);
+      };
+      (data.pairs || []).forEach((p) => { add(p.helsinki); add(p.tallinn); });
+      (data.mcq_pairs || []).forEach((p) => { add(p.helsinki); add(p.tallinn); });
+      (data.oldest_pairs || []).forEach((p) => { add(p.helsinki); add(p.tallinn); });
+      (data.trio_pairs || []).forEach((t) => (t.items || []).forEach(add));
+
+      const ul = $("#ccList");
+      ul.innerHTML = "";
+      seen.forEach((w) => {
+        const li = document.createElement("li");
+        const title = w.title_en || w.title || w.image;
+        const lic = w.license || "Public domain (Wikimedia Commons)";
+        const link = w.source_url ? ` · <a href="${w.source_url}" target="_blank" rel="noopener">Source</a>` : "";
+        li.innerHTML = `<strong>${w.author || ""}</strong> — <em>${title}</em> (${lic})${link}`;
+        ul.appendChild(li);
+      });
+    }
+
+    $("#ccBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = $("#ccWrap").classList.toggle("open");
+      $("#ccBtn").setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => {
+      if (!$("#ccWrap").contains(e.target)) {
+        $("#ccWrap").classList.remove("open");
+        $("#ccBtn").setAttribute("aria-expanded", "false");
+      }
+    });
+
     function initWithQuiz(data) {
       app.quiz = data;
+      buildCredits(data);
       buildQueues(data);
       renderCurrent();
     }
