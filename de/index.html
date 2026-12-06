@@ -17,6 +17,7 @@
             <li><a href="#services">Services</a></li>
             <li><a href="#news">Nachrichten</a></li>
             <li><a href="../sudoku-3d/index.html">Sudoku 3D</a></li>
+                        <li><a href="../helsinki-tallinn/index.html">Helsinki oder Tallinn</a></li>
             <li class="nav-contact-item"><a href="mailto:nicolas0dupuy@gmail.com" class="email-link">nicolas0dupuy@gmail.com</a></li>
         </ul>
     </nav>
@@ -52,6 +53,17 @@
                     <div class="news-carousel-track">
                         <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
                             <div class="news-card-img-container">
+                                <img src="../images/webapp_museums.webp" alt="Quiz-Prototyp für Museen" class="news-card-img">
+                                <span class="news-card-badge">Projekt</span>
+                            </div>
+                            <div class="news-card-content">
+                                <span class="news-card-date">2026-12-06</span>
+                                <h4 class="news-card-title">Quiz-Prototyp für Museen</h4>
+                                <p class="news-card-subtitle">Entworfen hauptsächlich für Tallinn und Helsinki.</p>
+                            </div>
+                        </a>
+                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                            <div class="news-card-img-container">
                                 <img src="../images/sudoku_3d.webp" alt="Spiele 3D-Sudoku" class="news-card-img">
                                 <span class="news-card-badge">Projekt</span>
                             </div>
@@ -78,6 +90,7 @@
                 <div class="carousel-indicators">
                     <span class="indicator-dot active" onclick="goToCarouselSlide(0)"></span>
                     <span class="indicator-dot" onclick="goToCarouselSlide(1)"></span>
+                    <span class="indicator-dot" onclick="goToCarouselSlide(2)"></span>
                 </div>
             </div>
 
@@ -103,23 +116,61 @@
                 </div>
                 <span>&rarr;</span>
             </a>
+            <a href="../helsinki-tallinn/index.html" class="project-card-simple" style="margin-top: 0.75rem;">
+                <div>
+                    <strong>Helsinki oder Tallinn</strong>
+                    <div style="font-size: 0.9rem; color: #b0b0b0;">Farben- und Museumsquiz mit über 40 gemeinfreien Kunstwerken.</div>
+                </div>
+                <span>&rarr;</span>
+            </a>
         </section>
 
-        <section id="work">
+                <section id="work">
             <div class="intro-cadre">
                 <h2>Wie wir arbeiten</h2>
-                <p>Interessiert an einer Zusammenarbeit? Vielen Dank für Ihr Vertrauen! Hier sind die Grundlagen meiner Arbeit in wenigen Zeilen.</p>
-                <ol style="padding-left: 1.4rem; line-height: 1.65; margin-bottom: 1rem;">
-                    <li style="margin-bottom: 0.55rem;">Ich stehe als externer Support zur Verfügung, um Ihnen bei der Bewältigung zusätzlicher Aufgaben zusammen mit Ihrem Team zu helfen, autonom und asynchron.</li>
-                    <li style="margin-bottom: 0.55rem;">Ich bevorzuge einen langsamen und methodischen Ansatz, und wir kalkulieren Projekte nach Wert, anstatt pro Tag. Dies ermöglicht es mir, meine Zeit und meine Arbeit bequem zu organisieren, ohne zusätzliche Kosten für Sie.</li>
-                    <li style="margin-bottom: 0.55rem;">Ich bin gerne bereit, eine Vielzahl von Aufgaben zu übernehmen, von den einfachsten bis zu den komplexesten, unabhängig vom Bereich.</li>
-                    <li style="margin-bottom: 0.55rem;">Ich arbeite ohne Ego, da ich von jedem lerne und gerne neue Bereiche erkunde.</li>
-                    <li style="margin-bottom: 0.55rem;">Ich arbeite hauptsächlich remote und kümmere mich um meine Kollegen und übergebe meine Arbeit auf klare, pädagogische Weise.</li>
-                    <li style="margin-bottom: 0.55rem;">Ich verwende KI-Tools mit dem Fokus auf Sicherheit und ökologischer Verantwortung. Wie erwartet überprüfe ich jede Ausgabe – sogar noch gründlicher als meine eigene Arbeit – und übergebe niemals (direkt oder indirekt) Ihre Daten an Modelle, die auf meiner lokalen Maschine isoliert sind.</li>
-                    <li style="margin-bottom: 0.55rem;">Wir arbeiten mit vollständiger Transparenz, wobei wir uns gegenseitig über alle Rückschläge oder unerwarteten Ereignisse informieren.</li>
-                    <li>Wir halten die administrativen Kosten auf ein Minimum, indem wir über ein Umbrella-Unternehmen (portage salarial / EoR) arbeiten und Treffen auf das Notwendigste beschränken.</li>
-                </ol>
-                <p style="margin-bottom: 0;"><strong>Sie finden meine Hauptangebote im Abschnitt 'Services', und ich stehe Ihnen bereits zur Verfügung!</strong></p>
+                <p>Über eine Zusammenarbeit nachdenken? Vielen Dank für Ihr Vertrauen! Hier sind die Grundlagen unserer Zusammenarbeit in 4 Abschnitten.</p>
+
+                <div class="services-two-cols">
+                    <div class="service-col-box">
+                        <h3>Wie ich Ihnen helfen kann</h3>
+                        <p>Ich stehe als unabhängiger externer Stützpunkt neben Ihren Teams zur Verfügung.</p>
+                        <p>Ich unterstütze die Durchführung mehrer nicht dringlicher Aufgaben asynchron.</p>
+                        <p>Ich nehme gelegentlich Sprints an, abhängig von meiner Fähigkeit, qualitativ hochwertige Arbeit zu gewährleisten.</p>
+                        <p>Ich strebe ein ausgewogenes System an, das Sie am Anfang entriskt (geringe oder keine Kosten, wenn ich keinen Mehrwert bringe) und, umgekehrt, mich stark belohnt, wenn die Ergebnisse wesentliche Vorteile für Sie bringen.</p>
+                        <p>Ich setze auf langfristige Zusammenarbeit, um meine Fähigkeit, kognitiv anspruchsvolle Aufgaben zu bewältigen, die eine anhaltende Aufmerksamkeit oder tiefes Nachdenken erfordern, einsetzen zu können.</p>
+                        <p>Ich helfe auch bei einfacheren Aufgaben wie Datensammlung oder -bereinigung.</p>
+                    </div>
+
+                    <div class="service-col-box">
+                        <h3>Integration in Ihr Team</h3>
+                        <p>Auch wenn ich weiterhin extern dem Unternehmen zuhöre, strebe ich danach, ein guter Kollege zu sein – verfügbar und aufmerksam.</p>
+                        <p>Ich arbeite hauptsächlich isoliert, da ich Autismus habe. Ich habe eine geringe Ausdauer für längere soziale Meetings, aber ich unterbreche sie nicht vollständig.</p>
+                        <p>Ich genieße den gegenseitigen Austausch, sowohl beim Lernen als auch beim Unterrichten. Ich erledige meine eigenen Aufgaben, und ich bin ebenso bereit, einem Kollegen bei seiner Arbeit zu helfen, an Ihren Seminaren teilzunehmen, wenn möglich, und Sie persönlich zu besuchen, um uns besser kennenzulernen – als wäre ich vollständig Teil Ihres Teams.</p>
+                        <p>Ich schätze die internationale Perspektive, die sich in meiner Leidenschaft für Sprachen widerspiegelt. Ich kann Sie im Ausland gegenüber Frankreich vertreten oder umgekehrt in Ländern, die ich gut kenne, und im Namen Ihrer Organisation reisen.</p>
+                        <p>Ich kann Sie auch in akademischen Kreisen vertreten oder bei der Umsetzung Ihrer Forschung in praktische Bereiche unterstützen, wenn Sie Akademiker sind.</p>
+                    </div>
+
+                    <div class="service-col-box">
+                        <h3>Meine Ziele & Wünsche</h3>
+                        <p>Ich suche nach Freiheit und organisatorischem Komfort und akzeptiere die notwendigen Kompromisse. Ich möchte eine ideale Arbeitsweise finden, die meinen Bedürfnissen als Autist gerecht wird, ohne meine Kollegen einzuschränken.</p>
+                        <p>Ich möchte Aufgaben variieren zwischen formativer, lohnender, erfüllender und hochwirksamer Arbeit. Ich möchte vielfältige Bedürfnisse ansprechen und daraus vielfältige Vorteile ziehen.</p>
+                        <p>Ich möchte Zeit zum Studium vieler Bereiche ohne berufliche Notwendigkeit haben. Ich beschäftige mich mit fundamentaler Physik und Mathematik als Amateur, ohne darauf zu hoffen, mich zu profilieren, sowie mit angewandten Bereichen wie quantitativer Finanzierung oder digitalen Bildverarbeitungsmethoden, wo ich darauf hoffe, eine Karriere aufzubauen.</p>
+                    </div>
+
+                    <div class="service-col-box">
+                        <h3>Preisgestaltung und Transparenz</h3>
+                        <p>Wir legen unsere Preisstufen offen zu Beginn jeder Mission fest.</p>
+                        <p>Ich achte auf die unterschiedlichen finanziellen Situationen, die auftreten können. Wir streben eine nachhaltige Vereinbarung für Ihr Unternehmen und mich an, die es ermöglicht, meine Unterstützung effektiv einzusetzen.</p>
+                        <p>Wir schätzen den Wert der zugewiesenen Aufgaben sowie eine Leistungsbewertung objektiv ein, zusammen mit allen Faktoren, die sie beeinflussen – beginnend mit Dringlichkeit.</p>
+                        <p>Wir identifizieren potenziell lukrative Aufgaben, bei denen ich Sie erheblich unterstützen kann. Sie ermöglichen es mir, öffentliche Interessen oder persönliches Studium (ich habe kein Interesse an Luxusuhren, aber sehr teure Mathematikbücher – ja!) auszugleichen.</p>
+                    </div>
+                </div>
+
+                <ul style="padding-left: 1.4rem; margin-bottom: 0.9rem;">
+                    <li><strong>Sicherheit & KI</strong>: Ich verwende KI-Tools mit dem Schwerpunkt auf Sicherheit und ökologischer Verantwortung. Ich überprüfe jeden Output sorgfältig, und Ihre Daten werden nicht (direkt oder indirekt) an Modelle gesendet, die nicht auf meinem lokalen Rechner isoliert sind.</li>
+                    <li><strong>Rahmen & Transparenz</strong>: Wir halten den administrativen Aufwand durch ein Dachunternehmen (portage salarial / EoR) auf ein Minimum, beschränken Meetings auf das Notwendige und informieren uns gegenseitig transparent über alle unerwarteten Probleme.</li>
+                </ul>
+                <p style="margin-bottom: 0;"><strong>Sie finden meine Hauptangebote im Abschnitt 'Services', und ich stehe bereit, Ihnen zu helfen!</strong></p>
             </div>
         </section>
 
@@ -131,20 +182,17 @@
                 <div class="services-two-cols">
                     <div class="service-col-box">
                         <h3>Daten- und digitale Umgebungen</h3>
-                        <ul>
-                            <li><strong>Datenwissenschaft</strong>: von der anfänglichen Datenerfassung und -bereinigung bis hin zu Analyse, numerischer Modellierung, maschinellem Lernen und Hypothesentests.</li>
-                            <li><strong>Entwicklung und generative Modelle</strong>: Aufbau lokaler oder cloud-verbundener Agent Pipelines, einschließlich LLM Workflows, Bild- und Video Pipelines (ComfyUI) und Deep Learning Entwicklung. Ich lege großen Wert auf die Anleitung, um Energieeffizienz zu gewährleisten und die Umweltauswirkungen zu minimieren.</li>
-                            <li><strong>Google Cloud (GCP) Umgebungen</strong>: Einrichten von Google Cloud Platform-Umgebungen für Datenanalyse, maschinelles Lernen und BI.</li>
-                        </ul>
+                        <p><strong>Datenwissenschaft</strong>: von der anfänglichen Datenerfassung und -bereinigung bis hin zu Analyse, numerischer Modellierung, maschinellem Lernen und Hypothesentests.</p>
+                            <p><strong>Entwicklung und generative Modelle</strong>: Aufbau lokaler oder cloud-verbundener Agent Pipelines, einschließlich LLM Workflows, Bild- und Video Pipelines (ComfyUI) und Deep Learning Entwicklung. Ich lege großen Wert auf die Anleitung, um Energieeffizienz zu gewährleisten und die Umweltauswirkungen zu minimieren.</p>
+                            <p><strong>Google Cloud (GCP) Umgebungen</strong>: Einrichten von Google Cloud Platform-Umgebungen für Datenanalyse, maschinelles Lernen und BI.</p>
                     </div>
 
                     <div class="service-col-box">
                         <h3>Forschung, Mathematik & Lehre</h3>
-                        <ul>
-                            <li><strong>Mathematische Unterstützung</strong>: Entwicklung numerischer Methoden in Computer Vision, medizinischer Bildgebung, Signalverarbeitung, quantitativer Finanzanalyse, generativen Modellen...</li>
-                            <li><strong>Wissenschaftliche Beobachtung</strong>: Unterstützung bei der bibliografischen Recherche und der Literaturübersicht.</li>
-                            <li><strong>Lehrmaterialien</strong>: Unterstützung bei der Erstellung von Universitäts- und Berufskursmaterialien in den Bereichen Wissenschaft und Digitales.</li>
-                        </ul>
+                        <p><strong>Mathematische Unterstützung</strong>: Entwicklung numerischer Methoden in Computer Vision, medizinischer Bildgebung, Signalverarbeitung, quantitativer Finanzanalyse, generativen Modellen...</p>
+                            <p><strong>Wissenschaftliche Beobachtung</strong>: Unterstützung bei der bibliografischen Recherche und der Literaturübersicht.</p>
+                            <p><strong>Lehrmaterialien</strong>: Unterstützung bei der Erstellung von Universitäts- und Berufskursmaterialien in den Bereichen Wissenschaft und Digitales.</p>
+                        <p><strong>Vorbereitung für die Einarbeitung neuer Praktikanten</strong>: Ich bereite die theoretischen Grundlagen vor, bevor Ihre Praktikanten anfangen, damit sie ihre Zeit auf die Aufgaben konzentrieren können, die Sie bewerten möchten. Ich vermittle sowohl mathematische als auch technische Grundlagen in den Bereichen Datenwissenschaft und maschinelles Lernen.</p>
                     </div>
                 </div>
 
@@ -168,6 +216,23 @@
 
         <section id="news">
             <h2>Nachrichten</h2>
+            <article class="news-article-card" style="margin-bottom: 1.5rem;">
+                <div class="news-article-header">
+                    <span class="news-card-date">2026-12-06</span>
+                    <h3 style="margin: 0.4rem 0 0 0;">Quiz-Prototyp für Museen</h3>
+                    <p class="news-article-subtitle">Entworfen hauptsächlich für Tallinn und Helsinki.</p>
+                </div>
+                <img src="../images/webapp_museums.webp" alt="Quiz-Prototyp für Museen" class="news-article-img">
+                <div class="news-article-body">
+                    <p><a href="../helsinki-tallinn/index.html" style="color: #82b1ff; font-weight: 600;">Probieren Sie den Prototyp hier aus &rarr;</a> &nbsp;·&nbsp; <a href="../helsinki-tallinn/generator.html" style="color: #82b1ff; font-weight: 600;">Öffnen Sie den Frage-Generator &rarr;</a></p>
+                    <p>Helsinki und Tallinn waren meine Sommerziele fast zehn Jahre lang. Ich habe seit sieben Jahren Estnisch gelernt. Darüber hinaus sind ihre Museen Orte, zu denen ich jedes Jahr zurückkehren möchte, und auch heute noch wünsche ich mir, dass ich dort wäre.</p>
+                    <p>Helsinki und Tallinn sind durch eine zweistündige bis dreistündige Überfahrt auf dem Ostsee getrennt, und es dauert nicht lange, mit öffentlichen Verkehrsmitteln zu einem der Museen der Stadt zu gelangen (obwohl ich persönlich keine schnellen Überfahrten mag – ich bevorzuge es, mir Zeit zu nehmen). Das hat mir die Idee gegeben, meinen Quiz als ein interkulturelles Spiel zu organisieren.</p>
+                    <p>Ich wollte schon lange etwas für Museen entwickeln. Dieses Projekt soll kostenlos und einfach für technisch nicht versierte Personen nutzbar sein, auch wenn wahrscheinlich noch viel Arbeit zu leisten ist. Bitte lassen Sie mich wissen, wenn Sie es für Ihr Museum anpassen möchten, was Ihnen dabei helfen würde – ich würde mich sehr freuen!</p>
+                    <p>Die Beispiele wurden hauptsächlich mit KI (als Erinnerung: Ich arbeite mit Google Antigravity, hauptsächlich mit Gemini 4 Hydrogen in mittlerer Stufe, plus lokalen Modellen, und vor allem mit meinem eigenen Verstand, um meinen CO2-Fußabdruck so gering wie möglich zu halten für gleiche Arbeit) erstellt, und ich hätte es nicht besser machen können: Obwohl ich diese Kunstwerke sehr schätze, bin ich ein Amateur. Außerdem habe ich einen Frage-Generator eingebaut (der noch verbessert werden kann – sagen Sie mir, was Sie verbessern möchten!), mit der Idee, dass jedes Museum seine Mitarbeiter bitten kann, eigene Fragen zu erstellen, je nachdem, was es seinen Besuchern mitteilen möchte.</p>
+                    <p>Der Frage-Typ, der mir am meisten Spaß macht (und bei dem ich am meisten involviert bin), ist das Farpspiel – erraten Sie die Kunstwerke anhand ihrer Farbpalette. Standardmäßig schlägt der Generator drei Farben aus dem Bild vor, das Sie ihm geben, und Sie können diese danach anpassen. Diese Farben werden mathematisch aus dem Farbhistogramm des Bildes berechnet und spiegeln die häufigsten Farbregionen wider. Ich hoffe sehr, dass ich mein eigenes Spiel mit Fragen spielen kann, die von Kunstexperten verfasst wurden, und von ihnen viel lernen kann!</p>
+                    <p style="margin-bottom: 0;">Vielen Dank für Ihren Besuch, und zögern Sie nicht, die restliche Seite meiner Website zu erkunden, wenn Sie zusammenarbeiten möchten!<br>Vielen Dank für Ihre Unterstützung!<br>Nicolas</p>
+                </div>
+            </article>
             <article class="news-article-card" style="margin-bottom: 1.5rem;">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-02</span>

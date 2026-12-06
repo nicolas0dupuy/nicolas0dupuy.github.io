@@ -1143,3 +1143,29 @@ section {
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================================================
+   Work & Services 2x2 Grids — Justified paragraphs with alternating text colors
+   ========================================================================== */
+#work .service-col-box p,
+#services .service-col-box p {
+    text-align: justify;
+    hyphens: auto;
+    margin: 0 0 0.7rem 0;
+    line-height: 1.55;
+}
+
+#work .service-col-box p:last-child,
+#services .service-col-box p:last-child {
+    margin-bottom: 0;
+}
+
+#work .service-col-box p:nth-of-type(odd),
+#services .service-col-box p:nth-of-type(odd) {
+    color: #dadce0;
+}
+
+#work .service-col-box p:nth-of-type(even),
+#services .service-col-box p:nth-of-type(even) {
+    color: #cddcef;
+}

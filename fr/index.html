@@ -17,6 +17,7 @@
             <li><a href="#services">Mes services</a></li>
             <li><a href="#news">Actualités</a></li>
             <li><a href="../sudoku-3d/index.html">Sudoku 3D</a></li>
+                        <li><a href="../helsinki-tallinn/index.html">Helsinki ou Tallinn</a></li>
             <li class="nav-contact-item"><a href="mailto:nicolas0dupuy@gmail.com" class="email-link">nicolas0dupuy@gmail.com</a></li>
         </ul>
     </nav>
@@ -52,6 +53,17 @@
                     <div class="news-carousel-track">
                         <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
                             <div class="news-card-img-container">
+                                <img src="../images/webapp_museums.webp" alt="Prototype de pages de quiz à destination des musées" class="news-card-img">
+                                <span class="news-card-badge">Projet</span>
+                            </div>
+                            <div class="news-card-content">
+                                <span class="news-card-date">2026-12-06</span>
+                                <h4 class="news-card-title">Prototype de pages de quiz à destination des musées</h4>
+                                <p class="news-card-subtitle">Pensé avant tout pour Tallinn et Helsinki.</p>
+                            </div>
+                        </a>
+                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                            <div class="news-card-img-container">
                                 <img src="../images/sudoku_3d.webp" alt="Testez le Sudoku en 3 dimensions" class="news-card-img">
                                 <span class="news-card-badge">Projet</span>
                             </div>
@@ -78,6 +90,7 @@
                 <div class="carousel-indicators">
                     <span class="indicator-dot active" onclick="goToCarouselSlide(0)"></span>
                     <span class="indicator-dot" onclick="goToCarouselSlide(1)"></span>
+                    <span class="indicator-dot" onclick="goToCarouselSlide(2)"></span>
                 </div>
             </div>
 
@@ -103,22 +116,60 @@
                 </div>
                 <span>&rarr;</span>
             </a>
+            <a href="../helsinki-tallinn/index.html" class="project-card-simple" style="margin-top: 0.75rem;">
+                <div>
+                    <strong>Helsinki ou Tallinn</strong>
+                    <div style="font-size: 0.9rem; color: #b0b0b0;">Quiz couleurs et musées à partir de plus de 40 œuvres libres.</div>
+                </div>
+                <span>&rarr;</span>
+            </a>
         </section>
 
         <section id="work">
             <div class="intro-cadre">
                 <h2>Comment nous travaillons</h2>
-                <p>Vous envisagez une collaboration ? Je vous remercie de votre confiance ! Je vais vous présenter en quelques lignes les fondations de mon activité.</p>
-                <ol style="padding-left: 1.4rem; line-height: 1.65; margin-bottom: 1rem;">
-                    <li style="margin-bottom: 0.55rem;">J'interviens comme renfort externe pour vous aider à traiter plus de tâches en parallèle de vos équipes, de façon autonome et asynchrone.</li>
-                    <li style="margin-bottom: 0.55rem;">Je privilégie un rythme de travail lent et méticuleux, et nous fixons les tarifs de nos missions à la valeur, non à la journée. Je peux ainsi organiser mon temps pour travailler avec le confort que je souhaite, sans surcoût de votre côté.</li>
-                    <li style="margin-bottom: 0.55rem;">J'accepte de traiter une grande variété de tâches, de la plus simple à la plus complexe, quel que soit le domaine d'intervention.</li>
-                    <li style="margin-bottom: 0.55rem;">Je travaille sans ego, car j'aime apprendre de chacun, et adore découvrir de nouveaux domaines.</li>
-                    <li style="margin-bottom: 0.55rem;">Je travaille principalement à distance, mais avec un souci de mes collègues, envers qui je transmettrai mon travail de façon pédagogique.</li>
-                    <li style="margin-bottom: 0.55rem;">J'utilise les outils d'IA avec un souci de sécurité et de responsabilité écologique. Je vérifie méticuleusement, comme il se doit, chaque sortie — plus encore que pour mon propre travail — et ne transmets (directement ou indirectement) aucune donnée vous appartenant à des modèles non isolés sur ma machine.</li>
-                    <li style="margin-bottom: 0.55rem;">Nous travaillons en toute transparence, nous informant de tous contretemps ou imprévus.</li>
-                    <li>Nous réduisons nos charges administratives respectives au maximum en passant par du portage salarial ou un EoR, et réduisons nos réunions au nécessaire.</li>
-                </ol>
+                <p>Vous envisagez une collaboration ? Je vous remercie de votre confiance ! Voici en 4 blocs les fondations de notre fonctionnement.</p>
+
+                <div class="services-two-cols">
+                    <div class="service-col-box">
+                        <h3>Comment je vous aide</h3>
+                        <p>J'interviens comme renfort externe autonome en parallèle de vos équipes.</p>
+                        <p>J'aide à abattre plus de tâches non urgentes de façon asynchrone.</p>
+                        <p>J'accepte des sprints selon ma capacité à maintenir un travail de qualité, occasionnellement.</p>
+                        <p>Je cherche un système équilibré qui vous dérisque au départ (coût minime ou nul si je n'apporte pas de valeur) et qui, à l'inverse, me rémunère fortement si les résultats vous sont très bénéfiques.</p>
+                        <p>Je privilégie le temps long pour apporter ma capacité à traiter des tâches cognitivement exigeantes, nécessitant attention prolongée ou raisonnement profond.</p>
+                        <p>Je participe aussi aux tâches simples comme du nettoyage ou de la collecte de données.</p>
+                    </div>
+
+                    <div class="service-col-box">
+                        <h3>Intégration dans votre équipe</h3>
+                        <p>Si je reste externe à l'entreprise, je cherche à être un bon collègue disponible et à l'écoute.</p>
+                        <p>Je travaille isolé surtout étant autiste. J'ai une faible endurance aux réunions sociales prolongées, mais je ne les réduis pas pour autant à néant.</p>
+                        <p>J'aime partager dans les deux sens, apprendre et éduquer. J'accomplis mes tâches, mais je suis aussi heureux de débloquer un collègue dans les siennes, de participer à vos séminaires quand je le peux, de venir vous rendre visite pour mieux nous connaître, comme si j'étais pleinement des vôtres.</p>
+                        <p>J'aime avoir une dimension internationale, reflétée par ma passion pour les langues. Je peux vous représenter de l'étranger vers la France, ou l'inverse vers les pays que je connais bien, et me mobiliser pour vous.</p>
+                        <p>Je vous représente de même dans les milieux académiques, ou j'exporte vos connaissances sur divers terrains si vous êtes universitaires.</p>
+                    </div>
+
+                    <div class="service-col-box">
+                        <h3>Mes envies</h3>
+                        <p>Je cherche liberté et confort d'organisation en acceptant les contreparties nécessaires. Je veux trouver un fonctionnement idéal qui réponde à mes besoins d'autiste sans contraindre mes collaborateurs.</p>
+                        <p>Je souhaite varier les tâches entre formatrices, lucratives, épanouissantes et impactantes. Je veux pouvoir répondre à différents besoins pour en tirer des bénéfices diversifiés.</p>
+                        <p>Je souhaite garder du temps pour étudier de nombreux domaines, sans nécessité professionnelle. Je poursuis mes études de physique et mathématiques fondamentales en amateur sans espérer m'illustrer, et d'autres domaines comme les mathématiques financières ou les méthodes d'images numériques en y espérant une carrière.</p>
+                    </div>
+
+                    <div class="service-col-box">
+                        <h3>Tarification &amp; transparence</h3>
+                        <p>Nous établissons ouvertement nos barèmes en début de mission.</p>
+                        <p>Je suis à l'écoute des situations financières diverses pouvant survenir. Nous recherchons un fonctionnement pérenne pour votre activité comme pour la mienne, permettant de déployer efficacement mon aide.</p>
+                        <p>Nous estimons objectivement la valeur des tâches confiées ainsi qu'une échelle de performance, et tout paramètre pouvant la faire fluctuer, à commencer par leur niveau d'urgence.</p>
+                        <p>Nous identifions de façon isolée les tâches potentiellement lucratives où je peux significativement vous aider. Elles me permettent de contrebalancer des actions d'utilité publique ou mes études personnelles (je n'ai pas d'attrait pour les montres de luxe, mais pour des bouquins de maths qui coûtent très cher !).</p>
+                    </div>
+                </div>
+
+                <ul style="padding-left: 1.4rem; margin-bottom: 0.9rem;">
+                    <li><strong>Sécurité &amp; IA</strong> : j'utilise les outils d'IA avec un souci de sécurité et de responsabilité écologique. Je vérifie méticuleusement chaque sortie, et aucune donnée vous appartenant n'est transmise (directement ou indirectement) à des modèles non isolés sur ma machine.</li>
+                    <li><strong>Cadre &amp; transparence</strong> : nous réduisons nos charges administratives au minimum via portage salarial ou EoR, limitons les réunions au nécessaire, et nous informons en toute transparence de tout imprévu.</li>
+                </ul>
                 <p style="margin-bottom: 0;"><strong>Vous pourrez trouver mes principaux services dans la rubrique « Mes services », et je suis d'ores et déjà prêt à vous aider !</strong></p>
             </div>
         </section>
@@ -131,20 +182,17 @@
                 <div class="services-two-cols">
                     <div class="service-col-box">
                         <h3>Données &amp; Environnements numériques</h3>
-                        <ul>
-                            <li><strong>Science des données</strong> : de la collecte et du nettoyage à l'analyse, la modélisation par méthodes numériques, le machine learning et les tests d'hypothèses.</li>
-                            <li><strong>Développement agentique et modèles génératifs</strong> : établissement de pipelines locaux ou avec appels cloud, de traitements par agents. Cela inclut les pipelines LLM, mais aussi d'images et vidéos (ComfyUI), et le développement en deep learning. J'attache une grande attention à vous guider vers l'efficacité énergétique pour minimiser l'impact environnemental.</li>
-                            <li><strong>Environnements Google Cloud (GCP)</strong> : mise en place d'environnements Google Cloud Platform pour l'analyse de données, le machine learning et la BI.</li>
-                        </ul>
+                        <p><strong>Science des données</strong> : de la collecte et du nettoyage à l'analyse, la modélisation par méthodes numériques, le machine learning et les tests d'hypothèses.</p>
+                        <p><strong>Développement agentique et modèles génératifs</strong> : établissement de pipelines locaux ou avec appels cloud, de traitements par agents. Cela inclut les pipelines LLM, d'images et vidéos (ComfyUI), et le développement en deep learning. Grande attention à vous guider vers l'efficacité énergétique pour minimiser l'impact environnemental.</p>
+                        <p><strong>Environnements Google Cloud (GCP)</strong> : mise en place d'environnements Google Cloud Platform pour l'analyse de données, le machine learning et la BI.</p>
                     </div>
 
                     <div class="service-col-box">
                         <h3>Recherche, Maths &amp; Pédagogie</h3>
-                        <ul>
-                            <li><strong>Assistance mathématique</strong> : développement de méthodes numériques en vision par ordinateur, imagerie médicale, traitement du signal, mathématiques financières, modèles génératifs...</li>
-                            <li><strong>Veille scientifique</strong> : assistance à l'étude bibliographique et synthèse de littérature.</li>
-                            <li><strong>Matériel pédagogique</strong> : assistance à la production de supports universitaires et professionnels dans les domaines scientifiques et numériques.</li>
-                        </ul>
+                        <p><strong>Assistance mathématique</strong> : développement de méthodes numériques en vision par ordinateur, imagerie médicale, traitement du signal, mathématiques financières, modèles génératifs...</p>
+                        <p><strong>Veille scientifique</strong> : assistance à l'étude bibliographique et synthèse de littérature.</p>
+                        <p><strong>Matériel pédagogique</strong> : assistance à la production de supports universitaires et professionnels dans les domaines scientifiques et numériques.</p>
+                        <p><strong>Préparation à l'accueil de stagiaires</strong> : je prépare le terrain théorique avant l'arrivée de vos stagiaires afin d'optimiser leur temps sur les tâches sur lesquelles vous souhaitez les évaluer. Je couvre les aspects mathématiques et techniques en data et machine learning.</p>
                     </div>
                 </div>
 
@@ -168,6 +216,23 @@
 
         <section id="news">
             <h2>Actualités</h2>
+            <article class="news-article-card" style="margin-bottom: 1.5rem;">
+                <div class="news-article-header">
+                    <span class="news-card-date">2026-12-06</span>
+                    <h3 style="margin: 0.4rem 0 0 0;">Prototype de pages de quiz à destination des musées</h3>
+                    <p class="news-article-subtitle">Pensé avant tout pour Tallinn et Helsinki.</p>
+                </div>
+                <img src="../images/webapp_museums.webp" alt="Prototype de pages de quiz à destination des musées" class="news-article-img">
+                <div class="news-article-body">
+                    <p><a href="../helsinki-tallinn/index.html" style="color: #82b1ff; font-weight: 600;">Tester le prototype ici &rarr;</a> &nbsp;·&nbsp; <a href="../helsinki-tallinn/generator.html" style="color: #82b1ff; font-weight: 600;">Ouvrir le générateur de questions &rarr;</a></p>
+                    <p>Helsinki et Tallinn sont mes destinations estivales depuis presque dix ans. J'apprends l'estonien depuis 7 ans. Mais plus que ça, leurs musées sont des lieux que je retrouve chaque année avec impatience, et encore à ce jour, j'ai envie d'y être.</p>
+                    <p>Helsinki et Tallinn sont séparées de 2 à 3 heures de traversée par la mer Baltique, et du port, il ne faut pas longtemps avant de rejoindre l'un des musées de la ville en transports (même si, personnellement, je ne fais pas de traversées express : je préfère le temps long et prendre mon temps). Ça m'a donné l'idée d'organiser mon quiz en un jeu interculturel.</p>
+                    <p>Je voulais faire quelque chose pour les musées depuis longtemps. Ce travail est voulu libre, pensé pour être récupérable par des personnes non-tech, même si, peut-être, beaucoup de travail reste à faire. N'hésitez pas à me signaler, si vous souhaitez l'adapter pour vous, ce qui pourrait vous aider : j'en serais très heureux !</p>
+                    <p>Les exemples choisis ont principalement été générés par IA (pour rappel, je travaille avec Google Antigravity, le modèle Gemini 4 Hydrogen, majoritairement en medium, plus des modèles locaux, et surtout mon cerveau, en cherchant à modérer mon empreinte carbone au mieux à travail égal), et je n'aurais pas fait mieux, car autant j'adore ces œuvres, autant je suis profane. Mais j'ai intégré un générateur de quiz (perfectible — dites-moi quoi améliorer pour votre confort !) avec l'idée que chaque musée pourrait charger ses stagiaires de générer ses questions, en fonction de ce qu'il veut transmettre au public.</p>
+                    <p>Le type de question que je trouve le plus drôle (et où je me suis impliqué le plus) est le jeu des couleurs (deviner l'œuvre à sa palette). Le générateur propose 3 couleurs de l'image que vous lui présentez par défaut, et vous pouvez les adapter après. Ces couleurs sont déterminées mathématiquement à partir de l'histogramme de la palette de l'image. Les sélections reflètent les zones de couleurs les plus abondantes. J'espère vraiment jouer à mon propre jeu avec les questions d'experts de l'art, et y apprendre beaucoup !</p>
+                    <p style="margin-bottom: 0;">Merci pour votre visite, et pensez à visiter le reste de mon site pour me faire travailler !<br>Et merci de votre soutien !<br>Nicolas</p>
+                </div>
+            </article>
             <article class="news-article-card" style="margin-bottom: 1.5rem;">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-02</span>

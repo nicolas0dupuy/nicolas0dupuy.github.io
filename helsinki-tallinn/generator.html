@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Helsinki or Tallinn — Question Generator</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --card: #ffffff;
+      --border: #ddd8ce;
+      --ink: #222220;
+      --muted: #66625c;
+      --accent: #2457a6;
+      --ok: #1f7a4c;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      padding: 1.5rem 1rem 3rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    main { max-width: 1120px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    h1 { margin: 0; font-size: 1.4rem; }
+    a { color: var(--accent); }
+    .pair-meta, .artwork-card, .save-bar, .refine-box {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+    }
+    .pair-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .pair-meta .full { grid-column: 1 / -1; }
+    .artworks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 820px) {
+      .artworks-grid, .pair-meta { grid-template-columns: 1fr; }
+    }
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    input[type="text"], textarea, select {
+      font: inherit;
+      font-weight: 400;
+      color: var(--ink);
+      padding: 0.45rem 0.6rem;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      width: 100%;
+    }
+    textarea { min-height: 68px; resize: vertical; }
+    .art-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-top: 0.9rem;
+    }
+    .art-fields .full { grid-column: 1 / -1; }
+    .pick-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+    .preview-img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #f2efe9;
+      margin-bottom: 0.85rem;
+    }
+    .bubbles-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 0.5rem 0;
+    }
+    .bubble-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .bubble-item canvas {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0, 0, 0, 0.22);
+    }
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 7px;
+      padding: 0.45rem 0.9rem;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    button.small { padding: 0.28rem 0.65rem; font-size: 0.8rem; }
+    .type-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .type-bar span { font-size: 0.88rem; font-weight: 600; color: var(--muted); }
+    .type-btn[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .mcq-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+    @media (max-width: 600px) { .mcq-choices { grid-template-columns: 1fr; } }
+    .flags {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+    .save-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .status { font-size: 0.9rem; color: var(--muted); }
+    .status.ok { color: var(--ok); font-weight: 600; }
+
+    /* Refine modal */
+    dialog {
+      border: none;
+      border-radius: 14px;
+      padding: 0;
+      max-width: 760px;
+      width: 95vw;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+      background: var(--card);
+    }
+    dialog::backdrop { background: rgba(20, 20, 18, 0.5); }
+    .refine-box { border: none; padding: 1.25rem; }
+    .refine-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .refine-head h2 { margin: 0; font-size: 1.15rem; }
+    .refine-body {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (max-width: 680px) {
+      .refine-body { grid-template-columns: 1fr; }
+    }
+    .disk-editor {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      margin: 0 auto;
+    }
+    .disk-editor canvas {
+      width: 260px;
+      height: 260px;
+      display: block;
+    }
+    .pt-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      padding: 0;
+      border: 2.5px solid #fff;
+      box-shadow: 0 0 0 1.5px #222;
+      font-size: 10px;
+      line-height: 1;
+      color: #fff;
+      text-shadow: 0 1px 2px #000;
+    }
+    .pt-btn.active {
+      box-shadow: 0 0 0 3px var(--accent);
+      transform: translate(-50%, -50%) scale(1.18);
+    }
+    .picker-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .sv-hue-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: stretch;
+    }
+    #svCanvas {
+      width: 200px;
+      height: 180px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      cursor: crosshair;
+      touch-action: none;
+    }
+    #hueCanvas {
+      width: 26px;
+      height: 180px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      cursor: ns-resize;
+      touch-action: none;
+    }
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem 0.65rem;
+    }
+    .sliders-grid label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .sliders-grid input[type="number"] {
+      padding: 0.25rem 0.35rem;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Question Generator — Helsinki or Tallinn</h1>
+      <div style="display:flex;gap:1rem;">
+        <a href="index.html">&larr; Back to Museum Explorer</a>
+      </div>
+    </header>
+
+    <div class="type-bar" role="group" aria-label="Question type">
+      <span>Question type:</span>
+      <button type="button" class="type-btn" data-type="color" aria-pressed="true">Color Palette Quiz</button>
+      <button type="button" class="type-btn" data-type="mcq" aria-pressed="false">Artwork QCM</button>
+      <button type="button" class="type-btn" data-type="oldest" aria-pressed="false">Which is older?</button>
+      <button type="button" class="type-btn" data-type="trio" aria-pressed="false">Guest Artist</button>
+    </div>
+
+    <div id="colorMode">
+    <section class="pair-meta">
+      <label class="field">Pair ID
+        <input type="text" id="pairId" value="pair-05-new">
+      </label>
+      <label class="field">Theme
+        <input type="text" id="pairTheme" placeholder="e.g. Winter landscapes">
+      </label>
+      <label class="field full">Question prompt (English)
+        <input type="text" id="pairPrompt" placeholder="Based solely on their three main colors, can you recognize the paintings and tell which is exhibited in Helsinki and which in Tallinn?">
+      </label>
+    </section>
+
+    <section class="artworks-grid">
+      <article class="artwork-card" data-slot="0">
+        <div class="pick-row">
+          <button type="button" class="primary pick-btn" data-slot="0">Pick image 1</button>
+          <input type="file" accept="image/*" class="file-pick" data-slot="0" hidden>
+          <span class="status" id="imgStatus-0">No image selected</span>
+        </div>
+        <img class="preview-img" id="preview-0" hidden alt="Artwork 1 preview">
+        <div class="bubbles-row" id="bubbles-0"></div>
+        <div class="art-fields">
+          <label class="field">City
+            <select id="city-0"><option>Helsinki</option><option>Tallinn</option></select>
+          </label>
+          <label class="field">Era / Year
+            <input type="text" id="era-0" placeholder="e.g. 1905">
+          </label>
+          <label class="field">Title (English)
+            <input type="text" id="titleEn-0">
+          </label>
+          <label class="field">Original title
+            <input type="text" id="titleOrig-0">
+          </label>
+          <label class="field">Artist
+            <input type="text" id="author-0">
+          </label>
+          <label class="field">Museum
+            <input type="text" id="museum-0" placeholder="Ateneum / Kumu">
+          </label>
+          <label class="field">Image path in collection/
+            <input type="text" id="imgPath-0" placeholder="images/...">
+          </label>
+          <label class="field">License
+            <input type="text" id="license-0" value="Public domain (Wikimedia Commons)">
+          </label>
+          <label class="field full">Source URL
+            <input type="text" id="sourceUrl-0" placeholder="https://...">
+          </label>
+          <div class="flags full">
+            <label><input type="checkbox" id="nudity-0"> Nudity</label>
+            <label><input type="checkbox" id="violence-0"> Violence</label>
+          </div>
+          <label class="field full">Description (English)
+            <textarea id="descEn-0"></textarea>
+          </label>
+        </div>
+      </article>
+
+      <article class="artwork-card" data-slot="1">
+        <div class="pick-row">
+          <button type="button" class="primary pick-btn" data-slot="1">Pick image 2</button>
+          <input type="file" accept="image/*" class="file-pick" data-slot="1" hidden>
+          <span class="status" id="imgStatus-1">No image selected</span>
+        </div>
+        <img class="preview-img" id="preview-1" hidden alt="Artwork 2 preview">
+        <div class="bubbles-row" id="bubbles-1"></div>
+        <div class="art-fields">
+          <label class="field">City
+            <select id="city-1"><option>Tallinn</option><option>Helsinki</option></select>
+          </label>
+          <label class="field">Era / Year
+            <input type="text" id="era-1" placeholder="e.g. 1912">
+          </label>
+          <label class="field">Title (English)
+            <input type="text" id="titleEn-1">
+          </label>
+          <label class="field">Original title
+            <input type="text" id="titleOrig-1">
+          </label>
+          <label class="field">Artist
+            <input type="text" id="author-1">
+          </label>
+          <label class="field">Museum
+            <input type="text" id="museum-1" placeholder="Kumu / Ateneum">
+          </label>
+          <label class="field">Image path in collection/
+            <input type="text" id="imgPath-1" placeholder="images/...">
+          </label>
+          <label class="field">License
+            <input type="text" id="license-1" value="Public domain (Wikimedia Commons)">
+          </label>
+          <label class="field full">Source URL
+            <input type="text" id="sourceUrl-1" placeholder="https://...">
+          </label>
+          <div class="flags full">
+            <label><input type="checkbox" id="nudity-1"> Nudity</label>
+            <label><input type="checkbox" id="violence-1"> Violence</label>
+          </div>
+          <label class="field full">Description (English)
+            <textarea id="descEn-1"></textarea>
+          </label>
+        </div>
+      </article>
+    </section>
+    </div>
+
+    <div id="mcqMode" hidden>
+      <section class="pair-meta">
+        <label class="field">QCM Pair ID
+          <input type="text" id="mcqId" value="mcq-03-new">
+        </label>
+        <label class="field">Theme
+          <input type="text" id="mcqTheme" placeholder="e.g. Mythical voyages">
+        </label>
+      </section>
+
+      <section class="artworks-grid">
+        <article class="artwork-card">
+          <div class="pick-row">
+            <button type="button" class="primary mcq-pick-btn" data-slot="0">Pick Helsinki image</button>
+            <input type="file" accept="image/*" class="mcq-file-pick" data-slot="0" hidden>
+            <span class="status" id="mcqImgStatus-0">No image selected</span>
+          </div>
+          <img class="preview-img" id="mcqPreview-0" hidden alt="Helsinki QCM preview">
+          <div class="art-fields">
+            <label class="field">Title (English)<input type="text" id="mcqTitle-0"></label>
+            <label class="field">Artist<input type="text" id="mcqAuthor-0"></label>
+            <label class="field">Era / Year<input type="text" id="mcqEra-0"></label>
+            <label class="field">Museum<input type="text" id="mcqMuseum-0" value="Ateneum (Finnish National Gallery)"></label>
+            <label class="field full">Image path in collection/<input type="text" id="mcqImgPath-0" placeholder="images/..."></label>
+            <label class="field full">Question (English)<textarea id="mcqQ-0"></textarea></label>
+            <div class="mcq-choices full">
+              <label class="field">Choice a)<input type="text" id="mcqC0-0"></label>
+              <label class="field">Choice b)<input type="text" id="mcqC1-0"></label>
+              <label class="field">Choice c)<input type="text" id="mcqC2-0"></label>
+              <label class="field">Choice d)<input type="text" id="mcqC3-0"></label>
+            </div>
+            <label class="field">Correct answer
+              <select id="mcqAns-0">
+                <option value="0">a)</option><option value="1">b)</option>
+                <option value="2">c)</option><option value="3">d)</option>
+              </select>
+            </label>
+            <label class="field full">Explanation (English)<textarea id="mcqExp-0"></textarea></label>
+          </div>
+        </article>
+
+        <article class="artwork-card">
+          <div class="pick-row">
+            <button type="button" class="primary mcq-pick-btn" data-slot="1">Pick Tallinn image</button>
+            <input type="file" accept="image/*" class="mcq-file-pick" data-slot="1" hidden>
+            <span class="status" id="mcqImgStatus-1">No image selected</span>
+          </div>
+          <img class="preview-img" id="mcqPreview-1" hidden alt="Tallinn QCM preview">
+          <div class="art-fields">
+            <label class="field">Title (English)<input type="text" id="mcqTitle-1"></label>
+            <label class="field">Artist<input type="text" id="mcqAuthor-1"></label>
+            <label class="field">Era / Year<input type="text" id="mcqEra-1"></label>
+            <label class="field">Museum<input type="text" id="mcqMuseum-1" value="Kumu (Eesti Kunstimuuseum)"></label>
+            <label class="field full">Image path in collection/<input type="text" id="mcqImgPath-1" placeholder="images/..."></label>
+            <label class="field full">Question (English)<textarea id="mcqQ-1"></textarea></label>
+            <div class="mcq-choices full">
+              <label class="field">Choice a)<input type="text" id="mcqC0-1"></label>
+              <label class="field">Choice b)<input type="text" id="mcqC1-1"></label>
+              <label class="field">Choice c)<input type="text" id="mcqC2-1"></label>
+              <label class="field">Choice d)<input type="text" id="mcqC3-1"></label>
+            </div>
+            <label class="field">Correct answer
+              <select id="mcqAns-1">
+                <option value="0">a)</option><option value="1">b)</option>
+                <option value="2">c)</option><option value="3">d)</option>
+              </select>
+            </label>
+            <label class="field full">Explanation (English)<textarea id="mcqExp-1"></textarea></label>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <div id="oldestMode" hidden>
+      <section class="pair-meta">
+        <label class="field">Pair ID
+          <input type="text" id="oldId" value="oldest-05-new">
+        </label>
+        <label class="field">Theme
+          <input type="text" id="oldTheme" placeholder="e.g. Portraits & modernism">
+        </label>
+      </section>
+
+      <section class="artworks-grid">
+        <article class="artwork-card">
+          <div class="pick-row">
+            <button type="button" class="primary old-pick-btn" data-slot="0">Pick Helsinki image</button>
+            <input type="file" accept="image/*" class="old-file-pick" data-slot="0" hidden>
+            <span class="status" id="oldImgStatus-0">No image selected</span>
+          </div>
+          <img class="preview-img" id="oldPreview-0" hidden alt="Helsinki artwork preview">
+          <div class="art-fields">
+            <label class="field">Title (English)<input type="text" id="oldTitle-0"></label>
+            <label class="field">Artist<input type="text" id="oldAuthor-0"></label>
+            <label class="field">Museum<input type="text" id="oldMuseum-0" value="Ateneum (Finnish National Gallery)"></label>
+            <label class="field">Image path in collection/<input type="text" id="oldImgPath-0" placeholder="images/..."></label>
+            <label class="field">Year (number, for comparison)<input type="text" id="oldYear-0" placeholder="e.g. 1882"></label>
+            <label class="field">Era label (shown after answer)<input type="text" id="oldEra-0" placeholder="e.g. 1882 (Late 19th century)"></label>
+            <label class="field full">Clue description (NO dates!)<textarea id="oldClue-0"></textarea></label>
+            <label class="field full">Historical &amp; creation context<textarea id="oldContext-0"></textarea></label>
+            <label class="field full">Author biography<textarea id="oldBio-0"></textarea></label>
+          </div>
+        </article>
+
+        <article class="artwork-card">
+          <div class="pick-row">
+            <button type="button" class="primary old-pick-btn" data-slot="1">Pick Tallinn image</button>
+            <input type="file" accept="image/*" class="old-file-pick" data-slot="1" hidden>
+            <span class="status" id="oldImgStatus-1">No image selected</span>
+          </div>
+          <img class="preview-img" id="oldPreview-1" hidden alt="Tallinn artwork preview">
+          <div class="art-fields">
+            <label class="field">Title (English)<input type="text" id="oldTitle-1"></label>
+            <label class="field">Artist<input type="text" id="oldAuthor-1"></label>
+            <label class="field">Museum<input type="text" id="oldMuseum-1" value="Kumu (Eesti Kunstimuuseum)"></label>
+            <label class="field">Image path in collection/<input type="text" id="oldImgPath-1" placeholder="images/..."></label>
+            <label class="field">Year (number, for comparison)<input type="text" id="oldYear-1" placeholder="e.g. 1917"></label>
+            <label class="field">Era label (shown after answer)<input type="text" id="oldEra-1" placeholder="e.g. 1917 (Early 20th century)"></label>
+            <label class="field full">Clue description (NO dates!)<textarea id="oldClue-1"></textarea></label>
+            <label class="field full">Historical &amp; creation context<textarea id="oldContext-1"></textarea></label>
+            <label class="field full">Author biography<textarea id="oldBio-1"></textarea></label>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <div id="trioMode" hidden>
+      <section class="pair-meta">
+        <label class="field">Trio ID
+          <input type="text" id="trioId" value="trio-05-new">
+        </label>
+        <label class="field">Theme
+          <input type="text" id="trioTheme" placeholder="e.g. Landscapes & brushwork">
+        </label>
+        <label class="field">Pair artist name
+          <input type="text" id="trioPairName">
+        </label>
+        <label class="field">Guest artist name
+          <input type="text" id="trioGuestName">
+        </label>
+        <label class="field">Pair artist bio (English)
+          <textarea id="trioPairBio"></textarea>
+        </label>
+        <label class="field">Guest artist bio (English)
+          <textarea id="trioGuestBio"></textarea>
+        </label>
+      </section>
+
+      <section class="artworks-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+        <article class="artwork-card">
+          <div class="pick-row">
+            <button type="button" class="primary trio-pick-btn" data-slot="0">Pick Pair #1</button>
+            <input type="file" accept="image/*" class="trio-file-pick" data-slot="0" hidden>
+            <span class="status" id="trioImgStatus-0">No image</span>
+          </div>
+          <img class="preview-img" id="trioPreview-0" hidden alt="Pair 1 preview">
+          <div class="art-fields">
+            <label class="field full">Title (English)<input type="text" id="trioTitle-0"></label>
+            <label class="field">Era<input type="text" id="trioEra-0"></label>
+            <label class="field">Museum<input type="text" id="trioMuseum-0"></label>
+            <label class="field full">Image path<input type="text" id="trioImgPath-0" placeholder="images/..."></label>
+          </div>
+        </article>
+        <article class="artwork-card">
+          <div class="pick-row">
+            <button type="button" class="primary trio-pick-btn" data-slot="1">Pick Pair #2</button>
+            <input type="file" accept="image/*" class="trio-file-pick" data-slot="1" hidden>
+            <span class="status" id="trioImgStatus-1">No image</span>
+          </div>
+          <img class="preview-img" id="trioPreview-1" hidden alt="Pair 2 preview">
+          <div class="art-fields">
+            <label class="field full">Title (English)<input type="text" id="trioTitle-1"></label>
+            <label class="field">Era<input type="text" id="trioEra-1"></label>
+            <label class="field">Museum<input type="text" id="trioMuseum-1"></label>
+            <label class="field full">Image path<input type="text" id="trioImgPath-1" placeholder="images/..."></label>
+          </div>
+        </article>
+        <article class="artwork-card">
+          <div class="pick-row">
+            <button type="button" class="primary trio-pick-btn" data-slot="2">Pick Guest</button>
+            <input type="file" accept="image/*" class="trio-file-pick" data-slot="2" hidden>
+            <span class="status" id="trioImgStatus-2">No image</span>
+          </div>
+          <img class="preview-img" id="trioPreview-2" hidden alt="Guest preview">
+          <div class="art-fields">
+            <label class="field full">Title (English)<input type="text" id="trioTitle-2"></label>
+            <label class="field">Era<input type="text" id="trioEra-2"></label>
+            <label class="field">Museum<input type="text" id="trioMuseum-2"></label>
+            <label class="field full">Image path<input type="text" id="trioImgPath-2" placeholder="images/..."></label>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <section class="save-bar">
+      <div>
+        <span class="status" id="jsonStatus">Checking existing collection/quiz.json…</span>
+      </div>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+        <button type="button" id="loadJsonBtn">Load JSON…</button>
+        <input type="file" id="jsonFileInput" accept=".json" hidden>
+        <button type="button" class="primary" id="saveJsonBtn">Save / Append to JSON</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="refineDialog">
+    <div class="refine-box">
+      <div class="refine-head">
+        <h2 id="refineTitle">Refine bubble</h2>
+        <button type="button" id="closeRefineBtn">Done</button>
+      </div>
+      <div class="refine-body">
+        <div>
+          <div class="disk-editor">
+            <canvas id="refineCanvas" width="260" height="260"></canvas>
+            <button type="button" class="pt-btn active" id="ptOrigin" data-pt="origin" style="left:50%;top:50%;" title="Origin (0, 0)">0</button>
+            <button type="button" class="pt-btn" id="ptX" data-pt="x" style="left:88%;top:50%;" title="X extreme (1, 0)">X</button>
+            <button type="button" class="pt-btn" id="ptY" data-pt="y" style="left:50%;top:12%;" title="Y extreme (0, 1)">Y</button>
+          </div>
+          <p class="status" style="text-align:center;margin-top:0.5rem;">Click 0, X, or Y then pick a color</p>
+        </div>
+        <div class="picker-panel">
+          <div class="sv-hue-row">
+            <canvas id="svCanvas" width="200" height="180"></canvas>
+            <canvas id="hueCanvas" width="26" height="180"></canvas>
+          </div>
+          <div class="sliders-grid">
+            <label>H (0-360)<input type="number" id="inH" min="0" max="360"></label>
+            <label>S (0-100)<input type="number" id="inS" min="0" max="100"></label>
+            <label>V (0-100)<input type="number" id="inV" min="0" max="100"></label>
+            <label>R (0-255)<input type="number" id="inR" min="0" max="255"></label>
+            <label>G (0-255)<input type="number" id="inG" min="0" max="255"></label>
+            <label>B (0-255)<input type="number" id="inB" min="0" max="255"></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="collection/quiz_data.js"></script>
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+    const genState = {
+      mode: "color",
+      gmm3: [[], []],
+      existingQuiz: null,
+      fileHandle: null,
+      refine: { slot: 0, bubble: 0, point: "origin", hsv: [0, 0.5, 0.5] },
+    };
+
+    $$(".type-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        genState.mode = btn.dataset.type;
+        $$(".type-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        $("#colorMode").hidden = genState.mode !== "color";
+        $("#mcqMode").hidden = genState.mode !== "mcq";
+        $("#oldestMode").hidden = genState.mode !== "oldest";
+        $("#trioMode").hidden = genState.mode !== "trio";
+      });
+    });
+
+    $$(".trio-pick-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $(`.trio-file-pick[data-slot="${btn.dataset.slot}"]`).click();
+      });
+    });
+
+    $$(".trio-file-pick").forEach((inp) => {
+      inp.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const slot = Number(inp.dataset.slot);
+        $(`#trioImgStatus-${slot}`).textContent = file.name;
+        if (!$(`#trioImgPath-${slot}`).value) $(`#trioImgPath-${slot}`).value = `images/${file.name}`;
+        const url = URL.createObjectURL(file);
+        const img = $(`#trioPreview-${slot}`);
+        img.onload = () => URL.revokeObjectURL(url);
+        img.src = url;
+        img.hidden = false;
+      });
+    });
+
+    $$(".old-pick-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $(`.old-file-pick[data-slot="${btn.dataset.slot}"]`).click();
+      });
+    });
+
+    $$(".old-file-pick").forEach((inp) => {
+      inp.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const slot = Number(inp.dataset.slot);
+        $(`#oldImgStatus-${slot}`).textContent = file.name;
+        if (!$(`#oldImgPath-${slot}`).value) $(`#oldImgPath-${slot}`).value = `images/${file.name}`;
+        const url = URL.createObjectURL(file);
+        const img = $(`#oldPreview-${slot}`);
+        img.onload = () => URL.revokeObjectURL(url);
+        img.src = url;
+        img.hidden = false;
+      });
+    });
+
+    $$(".mcq-pick-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $(`.mcq-file-pick[data-slot="${btn.dataset.slot}"]`).click();
+      });
+    });
+
+    $$(".mcq-file-pick").forEach((inp) => {
+      inp.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const slot = Number(inp.dataset.slot);
+        $(`#mcqImgStatus-${slot}`).textContent = file.name;
+        if (!$(`#mcqImgPath-${slot}`).value) $(`#mcqImgPath-${slot}`).value = `images/${file.name}`;
+        const url = URL.createObjectURL(file);
+        const img = $(`#mcqPreview-${slot}`);
+        img.onload = () => URL.revokeObjectURL(url);
+        img.src = url;
+        img.hidden = false;
+      });
+    });
+
+    // --- Color conversions ---
+    function rgb255ToHsv01(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+      let h = 0;
+      if (d > 1e-8) {
+        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+        else if (max === g) h = ((b - r) / d + 2) / 6;
+        else h = ((r - g) / d + 4) / 6;
+      }
+      return [h, max === 0 ? 0 : d / max, max];
+    }
+
+    function hsv01ToRgb255(h, s, v) {
+      h = ((h % 1) + 1) % 1;
+      s = Math.max(0, Math.min(1, s));
+      v = Math.max(0, Math.min(1, v));
+      const i = Math.floor(h * 6), f = h * 6 - i;
+      const p = v * (1 - s), q = v * (1 - f * s), t = v * (1 - (1 - f) * s);
+      let r, g, b;
+      switch (i % 6) {
+        case 0: r = v; g = t; b = p; break;
+        case 1: r = q; g = v; b = p; break;
+        case 2: r = p; g = v; b = t; break;
+        case 3: r = p; g = q; b = v; break;
+        case 4: r = t; g = p; b = v; break;
+        case 5: r = v; g = p; b = q; break;
+      }
+      return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
+    }
+
+    function wrapHueDiff(a, b) {
+      return ((a - b + 1.5) % 1) - 0.5;
+    }
+
+    // --- 3x3 linear algebra & 3D HSV GMM (k=3) ---
+    function invDet3(m) {
+      const a = m[0][0], b = m[0][1], c = m[0][2];
+      const d = m[1][0], e = m[1][1], f = m[1][2];
+      const g = m[2][0], h = m[2][1], i = m[2][2];
+      const det = a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g);
+      const safeDet = Math.max(det, 1e-18);
+      const inv = [
+        [(e * i - f * h) / safeDet, (c * h - b * i) / safeDet, (b * f - c * e) / safeDet],
+        [(f * g - d * i) / safeDet, (a * i - c * g) / safeDet, (c * d - a * f) / safeDet],
+        [(d * h - e * g) / safeDet, (b * g - a * h) / safeDet, (a * e - b * d) / safeDet],
+      ];
+      return { inv, det: safeDet };
+    }
+
+    function top2Jacobi3(cov) {
+      const A = cov.map((r) => r.slice());
+      const V = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+      for (let it = 0; it < 20; it++) {
+        let p = 0, q = 1, maxv = Math.abs(A[0][1]);
+        if (Math.abs(A[0][2]) > maxv) { p = 0; q = 2; maxv = Math.abs(A[0][2]); }
+        if (Math.abs(A[1][2]) > maxv) { p = 1; q = 2; maxv = Math.abs(A[1][2]); }
+        if (maxv < 1e-10) break;
+        const app = A[p][p], aqq = A[q][q], apq = A[p][q];
+        const phi = 0.5 * Math.atan2(2 * apq, aqq - app);
+        const c = Math.cos(phi), s = Math.sin(phi);
+        for (let r = 0; r < 3; r++) {
+          if (r !== p && r !== q) {
+            const arp = A[r][p], arq = A[r][q];
+            A[r][p] = A[p][r] = c * arp - s * arq;
+            A[r][q] = A[q][r] = s * arp + c * arq;
+          }
+        }
+        A[p][p] = c * c * app - 2 * c * s * apq + s * s * aqq;
+        A[q][q] = s * s * app + 2 * c * s * apq + c * c * aqq;
+        A[p][q] = A[q][p] = 0;
+        for (let r = 0; r < 3; r++) {
+          const vrp = V[r][p], vrq = V[r][q];
+          V[r][p] = c * vrp - s * vrq;
+          V[r][q] = s * vrp + c * vrq;
+        }
+      }
+      const idx = [0, 1, 2].sort((i, j) => A[j][j] - A[i][i]);
+      const l1 = Math.max(A[idx[0]][idx[0]], 1e-6);
+      const l2 = Math.max(A[idx[1]][idx[1]], 1e-6);
+      return {
+        axis1: [V[0][idx[0]], V[1][idx[0]], V[2][idx[0]]].map((v) => 2.0 * Math.sqrt(l1) * v),
+        axis2: [V[0][idx[1]], V[1][idx[1]], V[2][idx[1]]].map((v) => 2.0 * Math.sqrt(l2) * v),
+      };
+    }
+
+    function computeGmm3FromImage(imgEl) {
+      const c = document.createElement("canvas");
+      const maxSide = 160;
+      const scale = Math.min(1, maxSide / Math.max(imgEl.naturalWidth, imgEl.naturalHeight));
+      c.width = Math.max(1, Math.round(imgEl.naturalWidth * scale));
+      c.height = Math.max(1, Math.round(imgEl.naturalHeight * scale));
+      const ctx = c.getContext("2d");
+      ctx.drawImage(imgEl, 0, 0, c.width, c.height);
+      const px = ctx.getImageData(0, 0, c.width, c.height).data;
+
+      const B = 12, N = B * B * B;
+      const hist = new Float64Array(N);
+      const total = px.length / 4;
+      for (let i = 0; i < px.length; i += 4) {
+        const [h, s, v] = rgb255ToHsv01(px[i], px[i + 1], px[i + 2]);
+        const bh = Math.min(B - 1, Math.floor(h * B));
+        const bs = Math.min(B - 1, Math.floor(s * B));
+        const bv = Math.min(B - 1, Math.floor(v * B));
+        hist[(bh * B + bs) * B + bv] += 1 / total;
+      }
+
+      const pts = [], wts = [];
+      for (let bh = 0; bh < B; bh++) {
+        for (let bs = 0; bs < B; bs++) {
+          for (let bv = 0; bv < B; bv++) {
+            const w = hist[(bh * B + bs) * B + bv];
+            if (w > 0) {
+              pts.push([(bh + 0.5) / B, (bs + 0.5) / B, (bv + 0.5) / B]);
+              wts.push(w);
+            }
+          }
+        }
+      }
+
+      const M = pts.length, K = 3, reg = (0.5 / B) ** 2;
+      let maxIdx = 0;
+      for (let m = 1; m < M; m++) if (wts[m] > wts[maxIdx]) maxIdx = m;
+      const means = [pts[maxIdx].slice()];
+      for (let k = 1; k < K; k++) {
+        let best = 0, bestScore = -1;
+        for (let m = 0; m < M; m++) {
+          let d2 = Infinity;
+          for (let j = 0; j < k; j++) {
+            const dx = pts[m][0] - means[j][0], dy = pts[m][1] - means[j][1], dz = pts[m][2] - means[j][2];
+            d2 = Math.min(d2, dx * dx + dy * dy + dz * dz);
+          }
+          if (wts[m] * d2 > bestScore) { bestScore = wts[m] * d2; best = m; }
+        }
+        means.push(pts[best].slice());
+      }
+
+      const covs = Array.from({ length: K }, () => [[0.04, 0, 0], [0, 0.04, 0], [0, 0, 0.04]]);
+      const weights = [1 / 3, 1 / 3, 1 / 3];
+      const resp = Array.from({ length: M }, () => new Float64Array(K));
+
+      for (let step = 0; step < 30; step++) {
+        const invDets = covs.map(invDet3);
+        for (let m = 0; m < M; m++) {
+          let sum = 0;
+          for (let k = 0; k < K; k++) {
+            const d0 = pts[m][0] - means[k][0], d1 = pts[m][1] - means[k][1], d2 = pts[m][2] - means[k][2];
+            const inv = invDets[k].inv;
+            const maha = d0 * (inv[0][0] * d0 + inv[0][1] * d1 + inv[0][2] * d2)
+                       + d1 * (inv[1][0] * d0 + inv[1][1] * d1 + inv[1][2] * d2)
+                       + d2 * (inv[2][0] * d0 + inv[2][1] * d1 + inv[2][2] * d2);
+            const norm = 1 / (Math.pow(2 * Math.PI, 1.5) * Math.sqrt(invDets[k].det));
+            const p = weights[k] * norm * Math.exp(-0.5 * maha);
+            resp[m][k] = p;
+            sum += p;
+          }
+          const denom = Math.max(sum, 1e-30);
+          for (let k = 0; k < K; k++) resp[m][k] /= denom;
+        }
+
+        for (let k = 0; k < K; k++) {
+          let nk = 1e-12, m0 = 0, m1 = 0, m2 = 0;
+          for (let m = 0; m < M; m++) {
+            const w = wts[m] * resp[m][k];
+            nk += w;
+            m0 += w * pts[m][0]; m1 += w * pts[m][1]; m2 += w * pts[m][2];
+          }
+          weights[k] = nk;
+          means[k] = [m0 / nk, m1 / nk, m2 / nk];
+          const C = [[reg, 0, 0], [0, reg, 0], [0, 0, reg]];
+          for (let m = 0; m < M; m++) {
+            const w = wts[m] * resp[m][k];
+            const d = [pts[m][0] - means[k][0], pts[m][1] - means[k][1], pts[m][2] - means[k][2]];
+            for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) C[a][b] += w * d[a] * d[b] / nk;
+          }
+          covs[k] = C;
+        }
+        const wSum = weights[0] + weights[1] + weights[2];
+        for (let k = 0; k < K; k++) weights[k] /= wSum;
+      }
+
+      return [0, 1, 2]
+        .map((k) => {
+          const { axis1, axis2 } = top2Jacobi3(covs[k]);
+          return {
+            weight: Number(weights[k].toFixed(4)),
+            mean_hsv: means[k].map((v) => Number(v.toFixed(4))),
+            axis1: axis1.map((v) => Number(v.toFixed(5))),
+            axis2: axis2.map((v) => Number(v.toFixed(5))),
+          };
+        })
+        .sort((a, b) => b.weight - a.weight);
+    }
+
+    // --- Disk rendering ---
+    function drawPcaDisk(canvas, comp, withAxes = false) {
+      const size = canvas.width;
+      const ctx = canvas.getContext("2d");
+      const img = ctx.createImageData(size, size);
+      const data = img.data;
+      const rPx = size / 2;
+      const [mh, ms, mv] = comp.mean_hsv;
+      const [a1h, a1s, a1v] = comp.axis1;
+      const [a2h, a2s, a2v] = comp.axis2;
+
+      for (let y = 0; y < size; y++) {
+        const dy = -(y - rPx + 0.5) / rPx;
+        for (let x = 0; x < size; x++) {
+          const dx = (x - rPx + 0.5) / rPx;
+          const idx = (y * size + x) * 4;
+          if (dx * dx + dy * dy <= 1.0) {
+            const [r, g, b] = hsv01ToRgb255(
+              mh + dx * a1h + dy * a2h,
+              ms + dx * a1s + dy * a2s,
+              mv + dx * a1v + dy * a2v
+            );
+            data[idx] = r; data[idx + 1] = g; data[idx + 2] = b; data[idx + 3] = 255;
+          } else {
+            data[idx + 3] = 0;
+          }
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+
+      if (withAxes) {
+        ctx.strokeStyle = "rgba(255,255,255,0.75)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, rPx); ctx.lineTo(size, rPx);
+        ctx.moveTo(rPx, 0); ctx.lineTo(rPx, size);
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(0,0,0,0.28)";
+        ctx.beginPath();
+        ctx.arc(rPx, rPx, rPx - 1, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+
+    function renderBubbles(slot) {
+      const row = $(`#bubbles-${slot}`);
+      row.innerHTML = "";
+      genState.gmm3[slot].forEach((comp, idx) => {
+        const item = document.createElement("div");
+        item.className = "bubble-item";
+        const canvas = document.createElement("canvas");
+        canvas.width = 120; canvas.height = 120;
+        drawPcaDisk(canvas, comp, false);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "small";
+        btn.textContent = `Refine (${Math.round(comp.weight * 100)}%)`;
+        btn.addEventListener("click", () => openRefine(slot, idx));
+        item.append(canvas, btn);
+        row.appendChild(item);
+      });
+    }
+
+    // --- Pick image handlers ---
+    $$(".pick-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $(`.file-pick[data-slot="${btn.dataset.slot}"]`).click();
+      });
+    });
+
+    $$(".file-pick").forEach((inp) => {
+      inp.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const slot = Number(inp.dataset.slot);
+        $(`#imgStatus-${slot}`).textContent = file.name;
+        if (!$(`#imgPath-${slot}`).value) $(`#imgPath-${slot}`).value = `images/${file.name}`;
+        const url = URL.createObjectURL(file);
+        const img = $(`#preview-${slot}`);
+        img.onload = () => {
+          genState.gmm3[slot] = computeGmm3FromImage(img);
+          renderBubbles(slot);
+          URL.revokeObjectURL(url);
+        };
+        img.src = url;
+        img.hidden = false;
+      });
+    });
+
+    // --- Refine modal + Inkscape-style HSV/RGB picker ---
+    function getPointColor(comp, pt) {
+      if (pt === "origin") return comp.mean_hsv.slice();
+      const ax = pt === "x" ? comp.axis1 : comp.axis2;
+      return [
+        ((comp.mean_hsv[0] + ax[0]) % 1 + 1) % 1,
+        Math.max(0, Math.min(1, comp.mean_hsv[1] + ax[1])),
+        Math.max(0, Math.min(1, comp.mean_hsv[2] + ax[2])),
+      ];
+    }
+
+    function setPointColor(comp, pt, hsv) {
+      if (pt === "origin") {
+        comp.mean_hsv = hsv.map((v) => Number(v.toFixed(4)));
+      } else {
+        const ax = [
+          Number(wrapHueDiff(hsv[0], comp.mean_hsv[0]).toFixed(5)),
+          Number((hsv[1] - comp.mean_hsv[1]).toFixed(5)),
+          Number((hsv[2] - comp.mean_hsv[2]).toFixed(5)),
+        ];
+        if (pt === "x") comp.axis1 = ax;
+        else comp.axis2 = ax;
+      }
+    }
+
+    function drawPickerCanvases() {
+      const [h, s, v] = genState.refine.hsv;
+      // Hue bar
+      const hc = $("#hueCanvas"), hctx = hc.getContext("2d");
+      for (let y = 0; y < hc.height; y++) {
+        const [r, g, b] = hsv01ToRgb255(y / hc.height, 1, 1);
+        hctx.fillStyle = `rgb(${r},${g},${b})`;
+        hctx.fillRect(0, y, hc.width, 1);
+      }
+      const hy = Math.round(h * hc.height);
+      hctx.strokeStyle = "#fff"; hctx.lineWidth = 2;
+      hctx.strokeRect(1, hy - 2, hc.width - 2, 4);
+
+      // SV square
+      const sc = $("#svCanvas"), sctx = sc.getContext("2d");
+      const img = sctx.createImageData(sc.width, sc.height);
+      for (let y = 0; y < sc.height; y++) {
+        const vv = 1 - y / (sc.height - 1);
+        for (let x = 0; x < sc.width; x++) {
+          const ss = x / (sc.width - 1);
+          const [r, g, b] = hsv01ToRgb255(h, ss, vv);
+          const idx = (y * sc.width + x) * 4;
+          img.data[idx] = r; img.data[idx + 1] = g; img.data[idx + 2] = b; img.data[idx + 3] = 255;
+        }
+      }
+      sctx.putImageData(img, 0, 0);
+      const sx = s * (sc.width - 1), sy = (1 - v) * (sc.height - 1);
+      sctx.strokeStyle = v > 0.5 ? "#000" : "#fff";
+      sctx.lineWidth = 2;
+      sctx.beginPath(); sctx.arc(sx, sy, 6, 0, Math.PI * 2); sctx.stroke();
+    }
+
+    function refreshRefineUI() {
+      const { slot, bubble, point, hsv } = genState.refine;
+      const comp = genState.gmm3[slot][bubble];
+      drawPcaDisk($("#refineCanvas"), comp, true);
+      renderBubbles(slot);
+
+      [["origin", "#ptOrigin"], ["x", "#ptX"], ["y", "#ptY"]].forEach(([p, sel]) => {
+        const c = getPointColor(comp, p);
+        const [r, g, b] = hsv01ToRgb255(c[0], c[1], c[2]);
+        const btn = $(sel);
+        btn.style.background = `rgb(${r},${g},${b})`;
+        btn.classList.toggle("active", point === p);
+      });
+
+      drawPickerCanvases();
+      const [r, g, b] = hsv01ToRgb255(hsv[0], hsv[1], hsv[2]);
+      $("#inH").value = Math.round(hsv[0] * 360);
+      $("#inS").value = Math.round(hsv[1] * 100);
+      $("#inV").value = Math.round(hsv[2] * 100);
+      $("#inR").value = r; $("#inG").value = g; $("#inB").value = b;
+    }
+
+    function applyRefineColor(newHsv) {
+      genState.refine.hsv = newHsv;
+      const comp = genState.gmm3[genState.refine.slot][genState.refine.bubble];
+      setPointColor(comp, genState.refine.point, newHsv);
+      refreshRefineUI();
+    }
+
+    function openRefine(slot, bubble) {
+      genState.refine.slot = slot;
+      genState.refine.bubble = bubble;
+      genState.refine.point = "origin";
+      genState.refine.hsv = getPointColor(genState.gmm3[slot][bubble], "origin");
+      $("#refineTitle").textContent = `Refine Artwork ${slot + 1} — Bubble ${bubble + 1}`;
+      refreshRefineUI();
+      $("#refineDialog").showModal();
+    }
+
+    $$(".pt-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        genState.refine.point = btn.dataset.pt;
+        const comp = genState.gmm3[genState.refine.slot][genState.refine.bubble];
+        genState.refine.hsv = getPointColor(comp, genState.refine.point);
+        refreshRefineUI();
+      });
+    });
+
+    function bindDragCanvas(canvas, onPick) {
+      let down = false;
+      const handle = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+        onPick(x, y);
+      };
+      canvas.addEventListener("pointerdown", (e) => { down = true; canvas.setPointerCapture(e.pointerId); handle(e); });
+      canvas.addEventListener("pointermove", (e) => { if (down) handle(e); });
+      canvas.addEventListener("pointerup", () => { down = false; });
+    }
+
+    bindDragCanvas($("#svCanvas"), (x, y) => {
+      applyRefineColor([genState.refine.hsv[0], x, 1 - y]);
+    });
+    bindDragCanvas($("#hueCanvas"), (_, y) => {
+      applyRefineColor([y, genState.refine.hsv[1], genState.refine.hsv[2]]);
+    });
+
+    ["#inH", "#inS", "#inV"].forEach((sel) => {
+      $(sel).addEventListener("input", () => {
+        const h = Math.max(0, Math.min(360, Number($("#inH").value) || 0)) / 360;
+        const s = Math.max(0, Math.min(100, Number($("#inS").value) || 0)) / 100;
+        const v = Math.max(0, Math.min(100, Number($("#inV").value) || 0)) / 100;
+        applyRefineColor([h, s, v]);
+      });
+    });
+    ["#inR", "#inG", "#inB"].forEach((sel) => {
+      $(sel).addEventListener("input", () => {
+        const r = Math.max(0, Math.min(255, Number($("#inR").value) || 0));
+        const g = Math.max(0, Math.min(255, Number($("#inG").value) || 0));
+        const b = Math.max(0, Math.min(255, Number($("#inB").value) || 0));
+        applyRefineColor(rgb255ToHsv01(r, g, b));
+      });
+    });
+
+    $("#closeRefineBtn").addEventListener("click", () => $("#refineDialog").close());
+
+    // --- JSON Load & Save/Append ---
+    function buildArtworkObj(slot) {
+      const nudity = $(`#nudity-${slot}`).checked;
+      const violence = $(`#violence-${slot}`).checked;
+      const warnings = [];
+      if (nudity) warnings.push("nudity");
+      if (violence) warnings.push("violence");
+      return {
+        title: $(`#titleOrig-${slot}`).value || $(`#titleEn-${slot}`).value,
+        title_en: $(`#titleEn-${slot}`).value || $(`#titleOrig-${slot}`).value,
+        author: $(`#author-${slot}`).value,
+        era: $(`#era-${slot}`).value,
+        city: $(`#city-${slot}`).value,
+        museum: $(`#museum-${slot}`).value,
+        image: $(`#imgPath-${slot}`).value,
+        license: $(`#license-${slot}`).value,
+        source_url: $(`#sourceUrl-${slot}`).value,
+        nudity,
+        violence,
+        content_warnings: warnings,
+        gmm3: genState.gmm3[slot],
+        description_en: $(`#descEn-${slot}`).value,
+      };
+    }
+
+    function buildPairObj() {
+      const a0 = buildArtworkObj(0);
+      const a1 = buildArtworkObj(1);
+      const pair = {
+        id: $("#pairId").value.trim() || `pair-${Date.now()}`,
+        theme: $("#pairTheme").value.trim(),
+        prompt_en: $("#pairPrompt").value.trim(),
+      };
+      pair[a0.city.toLowerCase()] = a0;
+      pair[a1.city.toLowerCase()] = a1;
+      return pair;
+    }
+
+    function buildMcqItem(slot) {
+      return {
+        image: $(`#mcqImgPath-${slot}`).value,
+        title_en: $(`#mcqTitle-${slot}`).value,
+        author: $(`#mcqAuthor-${slot}`).value,
+        era: $(`#mcqEra-${slot}`).value,
+        museum: $(`#mcqMuseum-${slot}`).value,
+        question: $(`#mcqQ-${slot}`).value,
+        choices: [
+          $(`#mcqC0-${slot}`).value,
+          $(`#mcqC1-${slot}`).value,
+          $(`#mcqC2-${slot}`).value,
+          $(`#mcqC3-${slot}`).value,
+        ],
+        answer: Number($(`#mcqAns-${slot}`).value),
+        explanation: $(`#mcqExp-${slot}`).value,
+      };
+    }
+
+    function buildMcqPairObj() {
+      return {
+        id: $("#mcqId").value.trim() || `mcq-${Date.now()}`,
+        theme: $("#mcqTheme").value.trim(),
+        helsinki: buildMcqItem(0),
+        tallinn: buildMcqItem(1),
+      };
+    }
+
+    function buildOldestItem(slot, city) {
+      return {
+        city,
+        image: $(`#oldImgPath-${slot}`).value,
+        title_en: $(`#oldTitle-${slot}`).value,
+        author: $(`#oldAuthor-${slot}`).value,
+        museum: $(`#oldMuseum-${slot}`).value,
+        clue_en: $(`#oldClue-${slot}`).value,
+        year: Number($(`#oldYear-${slot}`).value) || 0,
+        era: $(`#oldEra-${slot}`).value,
+        context_en: $(`#oldContext-${slot}`).value,
+        bio_en: $(`#oldBio-${slot}`).value,
+      };
+    }
+
+    function buildOldestPairObj() {
+      return {
+        id: $("#oldId").value.trim() || `oldest-${Date.now()}`,
+        theme: $("#oldTheme").value.trim(),
+        helsinki: buildOldestItem(0, "Helsinki"),
+        tallinn: buildOldestItem(1, "Tallinn"),
+      };
+    }
+
+    function buildTrioObj() {
+      const pairName = $("#trioPairName").value.trim();
+      const guestName = $("#trioGuestName").value.trim();
+      return {
+        id: $("#trioId").value.trim() || `trio-${Date.now()}`,
+        theme: $("#trioTheme").value.trim(),
+        pair_artist: { name: pairName, bio_en: $("#trioPairBio").value.trim() },
+        guest_artist: { name: guestName, bio_en: $("#trioGuestBio").value.trim() },
+        items: [0, 1, 2].map((s) => ({
+          image: $(`#trioImgPath-${s}`).value,
+          title_en: $(`#trioTitle-${s}`).value,
+          author: s === 2 ? guestName : pairName,
+          era: $(`#trioEra-${s}`).value,
+          museum: $(`#trioMuseum-${s}`).value,
+          is_guest: s === 2,
+        })),
+      };
+    }
+
+    function setJsonLoaded(data) {
+      genState.existingQuiz = data;
+      const nPairs = (data.pairs || []).length;
+      const nMcq = (data.mcq_pairs || []).length;
+      const nOld = (data.oldest_pairs || []).length;
+      const nTrio = (data.trio_pairs || []).length;
+      $("#pairId").value = `pair-${String(nPairs + 1).padStart(2, "0")}-new`;
+      $("#mcqId").value = `mcq-${String(nMcq + 1).padStart(2, "0")}-new`;
+      $("#oldId").value = `oldest-${String(nOld + 1).padStart(2, "0")}-new`;
+      $("#trioId").value = `trio-${String(nTrio + 1).padStart(2, "0")}-new`;
+      $("#jsonStatus").textContent = `Existing JSON loaded (${nPairs} color, ${nMcq} QCM, ${nOld} oldest, ${nTrio} trio) — new item will be appended`;
+      $("#jsonStatus").className = "status ok";
+    }
+
+    fetch("collection/quiz.json")
+      .then((r) => { if (!r.ok) throw new Error(); return r.json(); })
+      .then(setJsonLoaded)
+      .catch(() => {
+        if (window.DEFAULT_QUIZ) setJsonLoaded(window.DEFAULT_QUIZ);
+        else $("#jsonStatus").textContent = "No quiz.json auto-loaded — load one or save a new JSON";
+      });
+
+    $("#loadJsonBtn").addEventListener("click", async () => {
+      if (window.showOpenFilePicker) {
+        try {
+          const [handle] = await window.showOpenFilePicker({
+            types: [{ description: "JSON", accept: { "application/json": [".json"] } }],
+          });
+          genState.fileHandle = handle;
+          const file = await handle.getFile();
+          setJsonLoaded(JSON.parse(await file.text()));
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+      $("#jsonFileInput").click();
+    });
+
+    $("#jsonFileInput").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      setJsonLoaded(JSON.parse(await file.text()));
+    });
+
+    $("#saveJsonBtn").addEventListener("click", async () => {
+      const base = genState.existingQuiz
+        ? JSON.parse(JSON.stringify(genState.existingQuiz))
+        : { meta: { title: "Helsinki or Tallinn", version: "0.1.0" }, pairs: [], mcq_pairs: [], oldest_pairs: [], trio_pairs: [] };
+      if (!base.pairs) base.pairs = [];
+      if (!base.mcq_pairs) base.mcq_pairs = [];
+      if (!base.oldest_pairs) base.oldest_pairs = [];
+      if (!base.trio_pairs) base.trio_pairs = [];
+
+      if (genState.mode === "color") {
+        const pair = buildPairObj();
+        const idx = base.pairs.findIndex((p) => p.id === pair.id);
+        if (idx >= 0) base.pairs[idx] = pair;
+        else base.pairs.push(pair);
+      } else if (genState.mode === "mcq") {
+        const mcqPair = buildMcqPairObj();
+        const idx = base.mcq_pairs.findIndex((p) => p.id === mcqPair.id);
+        if (idx >= 0) base.mcq_pairs[idx] = mcqPair;
+        else base.mcq_pairs.push(mcqPair);
+      } else if (genState.mode === "oldest") {
+        const oldPair = buildOldestPairObj();
+        const idx = base.oldest_pairs.findIndex((p) => p.id === oldPair.id);
+        if (idx >= 0) base.oldest_pairs[idx] = oldPair;
+        else base.oldest_pairs.push(oldPair);
+      } else {
+        const trioObj = buildTrioObj();
+        const idx = base.trio_pairs.findIndex((p) => p.id === trioObj.id);
+        if (idx >= 0) base.trio_pairs[idx] = trioObj;
+        else base.trio_pairs.push(trioObj);
+      }
+
+      const text = JSON.stringify(base, null, 2) + "\n";
+
+      if (genState.fileHandle && genState.fileHandle.createWritable) {
+        const writable = await genState.fileHandle.createWritable();
+        await writable.write(text);
+        await writable.close();
+        setJsonLoaded(base);
+        $("#jsonStatus").textContent = `Saved directly to file (${base.pairs.length} pairs)`;
+        return;
+      }
+
+      if (window.showSaveFilePicker) {
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: "quiz.json",
+            types: [{ description: "JSON", accept: { "application/json": [".json"] } }],
+          });
+          genState.fileHandle = handle;
+          const writable = await handle.createWritable();
+          await writable.write(text);
+          await writable.close();
+          setJsonLoaded(base);
+          $("#jsonStatus").textContent = `Saved (${base.pairs.length} pairs)`;
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+
+      const blob = new Blob([text], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "quiz.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      setJsonLoaded(base);
+    });
+  </script>
+</body>
+</html>

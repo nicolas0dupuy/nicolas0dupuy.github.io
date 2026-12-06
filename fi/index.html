@@ -17,6 +17,7 @@
             <li><a href="#services">Palvelut</a></li>
             <li><a href="#news">Uutiset</a></li>
             <li><a href="../sudoku-3d/index.html">Sudoku 3D</a></li>
+                        <li><a href="../helsinki-tallinn/index.html">Helsinki vai Tallinna</a></li>
             <li class="nav-contact-item"><a href="mailto:nicolas0dupuy@gmail.com" class="email-link">nicolas0dupuy@gmail.com</a></li>
         </ul>
     </nav>
@@ -52,6 +53,17 @@
                     <div class="news-carousel-track">
                         <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
                             <div class="news-card-img-container">
+                                <img src="../images/webapp_museums.webp" alt="Kyselyprototyyppi museoille" class="news-card-img">
+                                <span class="news-card-badge">Projekti</span>
+                            </div>
+                            <div class="news-card-content">
+                                <span class="news-card-date">2026-12-06</span>
+                                <h4 class="news-card-title">Kyselyprototyyppi museoille</h4>
+                                <p class="news-card-subtitle">Suunniteltu ensisijaisesti Tallinnaan ja Helsinkiin.</p>
+                            </div>
+                        </a>
+                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                            <div class="news-card-img-container">
                                 <img src="../images/sudoku_3d.webp" alt="Kokeile 3D Sudokua" class="news-card-img">
                                 <span class="news-card-badge">Projekti</span>
                             </div>
@@ -78,6 +90,7 @@
                 <div class="carousel-indicators">
                     <span class="indicator-dot active" onclick="goToCarouselSlide(0)"></span>
                     <span class="indicator-dot" onclick="goToCarouselSlide(1)"></span>
+                    <span class="indicator-dot" onclick="goToCarouselSlide(2)"></span>
                 </div>
             </div>
 
@@ -103,23 +116,61 @@
                 </div>
                 <span>&rarr;</span>
             </a>
+            <a href="../helsinki-tallinn/index.html" class="project-card-simple" style="margin-top: 0.75rem;">
+                <div>
+                    <strong>Helsinki vai Tallinna</strong>
+                    <div style="font-size: 0.9rem; color: #b0b0b0;">Väri- ja museovisa yli 40 vapaasta taideteoksesta.</div>
+                </div>
+                <span>&rarr;</span>
+            </a>
         </section>
 
-        <section id="work">
+                <section id="work">
             <div class="intro-cadre">
                 <h2>Miten me työskentelemme</h2>
-                <p>Mietitkö yhteistyötä? Kiitos luottamuksesta! Tässä muutamia linjoja, joissa esitän työtäni:</p>
-                <ol style="padding-left: 1.4rem; line-height: 1.65; margin-bottom: 1rem;">
-                    <li style="margin-bottom: 0.55rem;">Toimin ulkopuolisena tukena auttaakseni sinua käsittelemään enemmän tehtäviä yhdessä tiimisi kanssa, itsenäisesti ja asynkronisesti.</li>
-                    <li style="margin-bottom: 0.55rem;">Suoselen hitaata ja huolellista tahtia, ja hinnoitelen tehtäviä arvon perusteella eikä päivän perusteella. Näin voin järjestää ajan ja työn mieluiten, ilman ylimääräisiä kustannuksia sinulta.</li>
-                    <li style="margin-bottom: 0.55rem;">Olen valmis ottamaan vastaan laajan valikoiman tehtäviä, yksinkertaisista monimutkaisiin, riippumatta alasta.</li>
-                    <li style="margin-bottom: 0.55rem;">Työskentelen ilman itsekkyyttä, koska nautin oppimasta kaikilta ja rakastan löytää uusia aloja.</li>
-                    <li style="margin-bottom: 0.55rem;">Työskentelen pääasiassa etänä, huolellen ja selkeällä, opettavaisella tavalla.</li>
-                    <li style="margin-bottom: 0.55rem;">Käytän tekoälytyökaluja keskittyen turvallisuuteen ja ekologiseen vastuuseen. Odotetusti, tarkistan huolellisesti jokaisen tuloksen – jopa enemmän kuin omaa työtä – ja en koskaan välitä (suoraan tai epäsuoraan) mitään tietoja malleille, jotka on eristetty paikalliseen koneeseeni.</li>
-                    <li style="margin-bottom: 0.55rem;">Toimimme täysin läpinäkyvästi, pitäen toisiamme ajan tasalla kaikista mahdollisista haasteista tai yllättävistä tapahtumista.</li>
-                    <li>Pidämme hallinnolliset kustannukset minimissä käyttämällä palveluyritystä (portage salarial / EoR), ja pidämme kokoukset vain tarpeellisina.</li>
-                </ol>
-                <p style="margin-bottom: 0;"><strong>Pääpalvelut löydät 'Palvelut'-osiosta, ja olen jo valmis auttamaan!</strong></p>
+                <p>Haluatko tehdä yhteistyötä? Kiitos luottamuksestasi! Tässä ovat yhteistyömme perusteet 4 osassa.</p>
+
+                <div class="services-two-cols">
+                    <div class="service-col-box">
+                        <h3>Miten autan sinua</h3>
+                        <p>Toimin itsenäisen ulkoisen tukijoukkona tiimiesi rinnalla.</p>
+                        <p>Autan suorittamaan enemmän ei-kiireellisiä tehtäviä rinnakkain.</p>
+                        <p>Otammekin silloin tällöin vastaan sprintteja riippuen kyvystäni ylläpitää korkealaatuista työtä.</p>
+                        <p>Pyrin tasapainoiseen järjestelmään, joka vähentää riskejä alussa (pienet tai nollakustannukset, jos en tuo lisäarvoa), ja palkitsee minut vahvasti, kun tulokset tuottavat merkittäviä hyötyjä sinulle.</p>
+                        <p>Painotan pitkäaikaista yhteistyötä, jotta voin hyödyntää kykyä hoitaa kognitiivisesti haastavia tehtäviä, jotka vaativat jatkuvaa huomiota tai syvällistä päättelyä.</p>
+                        <p>Autan myös yksinkertaisemmissa tehtävissä, kuten tietojen puhdistuksessa tai tietojen keräämisessä.</p>
+                    </div>
+
+                    <div class="service-col-box">
+                        <h3>Yhteistyö tiimisi kanssa</h3>
+                        <p>Vaikka olen edelleen ulkopuolinen yrityksestä, pyrin olemaan hyvä kollega – käytettävissä ja huolellinen.</p>
+                        <p>Työskentelen pääasiassa erillään, koska olen autistinen. Minulla on vähäinen kestävyys pitkiin sosiaalisiin tapaamisiin, vaikka en niitä täysin poista.</p>
+                        <p>Nautin molemminpuolisesta tiedonvaihdosta, sekä oppimisesta että opettamisesta. Suoritan omat tehtäväni, ja olen yhtä hyvin valmis auttamaan kollegaansa, osallistumaan seminaareihin, kun mahdollista, ja vierailemaan kanssasi henkilökohtaisesti, jotta voisimme paremmin tutustua – kuin olisin täysin tiimisi osa.</p>
+                        <p>Pidän kansainvälisestä näkökulmasta, joka heijastuu kieliharrastukseeni. Voin edustaa sinua ulkomailla, esimerkiksi Ranskassa, tai päinvastoin, hyvin tunneissa maissa, ja matkustaa sinun puolestasi.</p>
+                        <p>Voin myös edustaa sinua akateemisissa piireissä, tai auttaa tuomaan tutkimustasi käytännön sovelluksiin, jos olet tutkija.</p>
+                    </div>
+
+                    <div class="service-col-box">
+                        <h3>Tavoitteeni & toiveeni</h3>
+                        <p>Etsin vapautta ja organisaation mukavuutta, samalla hyväksyen tarvittavat kompromissit. Haluan löytää ihanteellisen työskentelytavan, joka täyttää autismia sairastavan henkilön tarpeet, ilman, että se rajoittaisi yhteistyökumppaneitani.</p>
+                        <p>Haluan vaihdella tehtäviä, jotka ovat sekä muodollisia, kannattavia, tyydyttäviä että merkityksellisiä. Haluan huomioida erilaisia tarpeita ja hyötyä niistä.</p>
+                        <p>Haluan varata aikaa monien alojen opiskeluun ilman ammatillista tarvetta. Pyrin opiskelemaan fysiikkaa ja matematiikkaa harrastuksena, ilman, että pyrin saamaan itselleni mainetta, samalla kuin pyrin kehittämään uraa sovelletuissa aloilla, kuten kvantitatiivisessa finanssissa tai digitaalisissa kuvantamismenetelmissä.</p>
+                    </div>
+
+                    <div class="service-col-box">
+                        <h3>Hinnoittelu ja läpinäkyvyys</h3>
+                        <p>Asetamme hinnoittelutasomme avoimesti jokaisen projektin alussa.</p>
+                        <p>Olen tietoinen erilaisista taloudellisista tilanteista, jotka voivat ilmetä. Pyrimme kestävään järjestelyyn, joka hyödyttää sekä sinun että minun yritystäni, jotta voin tarjota tehokasta tukea.</p>
+                        <p>Arvioimme objektiivisesti määriteltyjen tehtävien arvon sekä suorituskyvyn, sekä kaikki mahdolliset vaikuttavat tekijät – aloittaen kiireellisyydestä.</p>
+                        <p>Etsimme potentiaalisesti kannattavia tehtäviä, joissa voin auttaa sinua merkittävästi. Ne mahdollistavat minun keskittymisen julkisen edun tai henkilökohtaiseen opiskeluun (minulla ei ole kiinnostusta ylellisiin kelloihin, mutta hyvin kalliisiin matematiikan kirjoihin – kyllä!).</p>
+                    </div>
+                </div>
+
+                <ul style="padding-left: 1.4rem; margin-bottom: 0.9rem;">
+                    <li><strong>Turvallisuus & tekoäly</strong>: Käytän tekoälytyökaluja keskittyen turvallisuuteen ja ekologiseen vastuuseen. Tarkistan jokaisen tuloksen huolellisesti, eikä mitään dataasi (suoraan tai epäsuorasti) lähetetä malleille, jotka eivät ole eristetty omalla koneellani.</li>
+                    <li><strong>Kehys ja läpinäkyvyys</strong>: Pidämme hallinnolliset kustannukset mahdollisimman pieninä käyttämällä suojatoimistoa (portage salarial / EoR), rajoitamme kokouksia tarpeellisiin, ja pidämme toisiamme läpinäkyvästi ajan tasalla kaikista odottamattomista ongelmista.</li>
+                </ul>
+                <p style="margin-bottom: 0;"><strong>Pääasialliset palveluni löydät 'Palvelut' -osiosta, ja olen jo valmis auttamaan!</strong></p>
             </div>
         </section>
 
@@ -131,20 +182,17 @@
                 <div class="services-two-cols">
                     <div class="service-col-box">
                         <h3>Data & Digitaaliset ympäristöt</h3>
-                        <ul>
-                            <li><strong>Datatiede</strong>: alkuasteesta tiedon keräämisestä ja puhdistamisesta analysointiin, numeeriseen mallinnukseen, koneoppimiseen ja hypoteesien testaamiseen.</li>
-                            <li><strong>Agenttien kehitys & generatiiviset mallit</strong>: paikallisten tai pilveen yhdistettyjen agenttien putkien rakentaminen, mukaan lukien LLM-työnkulut, kuvien ja videoiden putket (ComfyUI) sekä syväoppimisen kehitys. Annan erityistä huomiota siihen, että ohjaan sinut energiatehokkuuteen ympäristövaikutusten minimoimiseksi.</li>
-                            <li><strong>Google Cloud (GCP) ympäristöt</strong>: Google Cloud Platform -ympäristöjen asettaminen datan analysointiin, koneoppimiseen ja BI:hin.</li>
-                        </ul>
+                        <p><strong>Datatiede</strong>: alkuasteesta tiedon keräämisestä ja puhdistamisesta analysointiin, numeeriseen mallinnukseen, koneoppimiseen ja hypoteesien testaamiseen.</p>
+                            <p><strong>Agenttien kehitys & generatiiviset mallit</strong>: paikallisten tai pilveen yhdistettyjen agenttien putkien rakentaminen, mukaan lukien LLM-työnkulut, kuvien ja videoiden putket (ComfyUI) sekä syväoppimisen kehitys. Annan erityistä huomiota siihen, että ohjaan sinut energiatehokkuuteen ympäristövaikutusten minimoimiseksi.</p>
+                            <p><strong>Google Cloud (GCP) ympäristöt</strong>: Google Cloud Platform -ympäristöjen asettaminen datan analysointiin, koneoppimiseen ja BI:hin.</p>
                     </div>
 
                     <div class="service-col-box">
                         <h3>Tutkimus, Matematiikka & Opetus</h3>
-                        <ul>
-                            <li><strong>Matemaattinen tuki</strong>: numeroiden menetelmien kehittäminen tietokonenäössä, lääketieteellisessä kuvantamisessa, signaalinkäsittelyssä, kvantitatiivisessa finanssissa, generatiivisissa malleissa...</li>
-                            <li><strong>Tieteellinen seuranta</strong>: apua kirjallisuuden tutkimuksessa ja tietolähteiden yhdistämisessä.</li>
-                            <li><strong>Opetusmateriaali</strong>: apua tieteellisten ja digitaalisten alojen yliopisto- ja ammatillisten kurssimateriaalien tuottamisessa.</li>
-                        </ul>
+                        <p><strong>Matemaattinen tuki</strong>: numeroiden menetelmien kehittäminen tietokonenäössä, lääketieteellisessä kuvantamisessa, signaalinkäsittelyssä, kvantitatiivisessa finanssissa, generatiivisissa malleissa...</p>
+                            <p><strong>Tieteellinen seuranta</strong>: apua kirjallisuuden tutkimuksessa ja tietolähteiden yhdistämisessä.</p>
+                            <p><strong>Opetusmateriaali</strong>: apua tieteellisten ja digitaalisten alojen yliopisto- ja ammatillisten kurssimateriaalien tuottamisessa.</p>
+                        <p><strong>Harjoittelijoiden perehdyttämisen valmistelu</strong>: Valmistelen teoreettiset perusteet ennen harjoittelijoidenne saapumista, jotta he voivat käyttää harjoittelunsa keskittyen arvioitaviin tehtäviin. Käsittelen sekä matemaattisia että teknisiä perusteita data-analyysissa ja koneoppimisessa.</p>
                     </div>
                 </div>
 
@@ -168,6 +216,23 @@
 
         <section id="news">
             <h2>Uutiset</h2>
+            <article class="news-article-card" style="margin-bottom: 1.5rem;">
+                <div class="news-article-header">
+                    <span class="news-card-date">2026-12-06</span>
+                    <h3 style="margin: 0.4rem 0 0 0;">Kyselyprototyyppi museoille</h3>
+                    <p class="news-article-subtitle">Suunniteltu ensisijaisesti Tallinnaan ja Helsinkiin.</p>
+                </div>
+                <img src="../images/webapp_museums.webp" alt="Kyselyprototyyppi museoille" class="news-article-img">
+                <div class="news-article-body">
+                    <p><a href="../helsinki-tallinn/index.html" style="color: #82b1ff; font-weight: 600;">Kokeile prototyyppiä tässä &rarr;</a> &nbsp;·&nbsp; <a href="../helsinki-tallinn/generator.html" style="color: #82b1ff; font-weight: 600;">Avaa kysymysgeneraattori &rarr;</a></p>
+                    <p>Helsinki ja Tallinna ovat olleet minun kesätuotepaikkieni lähellä lähes kymmenen vuoden ajan. Olen opiskellut estialaa seitsemän vuotta. Lisäksi, niiden museot ovat paikkoja, joihin minulla on toivoa palata vuosittain, ja jopa tänään minun olisi ihanaa olla siellä.</p>
+                    <p>Helsinki ja Tallinna ovat erotettu kaksi-kolmen tunnin lauttamatkalla Baltin merellä, ja satamasta on lyhyt matka julkisilla kulkuvälineillä yhden kaupungin museoon (vaikka, henkilökohtaisesti, en pidä nopeista matkoista – minulla on parempi olo, kun otan asioita hitaasti). Tästä sain ajatuksen järjestää kyselyn kulttuuriseksi leikiksi.</p>
+                    <p>Olen pitkään halunnut tehdä jotain museoille. Tämä työ on tarkoitettu olemaan ilmaista ja helposti toteutettavaa ei-teknisille ihmisille, vaikka paljon työtä todennäköisesti on vielä tehtävä. Ole hyvä ja kerro minulle, jos haluat soveltaa sitä omaan museoon, mitä sinulle auttaisi – olisin erittäin iloinen!</p>
+                    <p>Valitut esimerkit on pääasiassa luotu tekoälyn avulla (muistakaa, että työskentelen Googlen Antigravityn kanssa, pääasiassa Gemini 4 Hydrogenin kanssa, keskitilassa, sekä paikallisten mallien, ja ennen kaikkein oman aivoni kanssa, pyrkien minimoimaan hiilijalanjälken saman työn aikana), ja en olisi voinut tehdä niitä paremmin itse: vaikka minulla on suuri intohimo näihin taideteoksiin, olen harrastaja. Olen myös rakentanut kysymysgeneraattorin (joka on edelleen parannettavissa – kerro, mitä sinun on parannettava, jotta se olisi sinulle miellyttävä), jotta jokainen museo voisi antaa sisäisten asiantuntijoidensa luoda kysymyksiä, riippuen siitä, mitä he haluavat jakaa vieraiden kanssa.</p>
+                    <p>Minun mielestäni onnistunein kysymystyyppi on väripeli – arvaamista taideteoksen väreistä. Oletuksena generaattori ehdottaa kolme väriä, jotka ovat otettu annetusta kuvasta, ja voit muokata niitä myöhemmin. Nämä värit lasketaan matemaattisesti kuvassa olevien värien histogramista, jotka heijastavat yleisimpiä väri-alueita. Toivon todella, että pääsen itse pelaamaan kysymyksiä, jotka on kirjoittaneet taiteen asiantuntijat, ja oppimaan heiltä paljon!</p>
+                    <p style="margin-bottom: 0;">Kiitos vierailusta, ja ole hyvä ja tutki loput sivustoni, jos haluat tehdä yhteistyötä!<br>Kiitos tuella!<br>Nicolas</p>
+                </div>
+            </article>
             <article class="news-article-card" style="margin-bottom: 1.5rem;">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-02</span>
