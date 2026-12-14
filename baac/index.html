@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accidents de la route en France (2005–2025) — BAAC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1 id="ui-title">Accidents de la route en France (2005–2025)</h1>
+        <p id="ui-subtitle" class="subtitle">
+          Bilan annuel cumulé entre deux 1er janvier (segments colorés par volume) et profil par âge rapporté à la population française (INSEE).
+        </p>
+      </div>
+      <div class="topbar-actions">
+        <a id="btn-back" href="../index.html" class="btn-back" onclick="if(document.referrer && new URL(document.referrer).origin === location.origin){history.back();return false;}">&larr; Retour</a>
+        <div class="lang-switch" role="group" aria-label="Langue">
+          <button type="button" class="btn-lang active" data-lang="fr">FR</button>
+          <button type="button" class="btn-lang" data-lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Contrôles de la visualisation">
+      <div class="control-group">
+        <span id="ui-series-label" class="control-label">Indicateur</span>
+        <div class="segmented" role="group" aria-labelledby="ui-series-label">
+          <button type="button" id="btn-deces" class="seg-btn active" data-series="deces">Décès</button>
+          <button type="button" id="btn-graves" class="seg-btn" data-series="graves">Décès + Blessés graves</button>
+        </div>
+      </div>
+
+      <div class="control-group" id="m2-group" hidden>
+        <label class="toggle-label">
+          <input type="checkbox" id="chk-m2">
+          <span id="ui-m2-label">Calibrer les hospitalisés sur les décès (×1,37 dès 2018)</span>
+        </label>
+      </div>
+
+      <div class="control-group">
+        <span id="ui-metric-label" class="control-label">Unité (âge)</span>
+        <div class="segmented" role="group" aria-labelledby="ui-metric-label">
+          <button type="button" id="btn-rate" class="seg-btn active" data-metric="rates">Pour 100 000 hab.</button>
+          <button type="button" id="btn-count" class="seg-btn" data-metric="counts">Effectifs</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="warning-banner" class="warning-banner" role="alert" hidden>
+      <strong id="ui-warn-title">Rupture de mesure (2018–2019) :</strong>
+      <span id="ui-warn-text">
+        à partir de 2018, des évolutions dans les procédures de saisie des forces de l'ordre ont conduit à classer certains blessés graves en blessés légers lors d'enregistrements précoces, créant une baisse artificielle. Le calibrage prolonge le ratio hospitalisés/décès d'avant 2018 (2013–2017) pour corriger la série.
+      </span>
+    </div>
+
+    <nav class="mobile-tabs" aria-label="Vue mobile">
+      <button type="button" id="tab-cumul" class="mobile-tab-btn active" data-tab="cumul">Cumul</button>
+      <button type="button" id="tab-age" class="mobile-tab-btn" data-tab="age">Âge (2025)</button>
+    </nav>
+
+    <main id="main-grid" class="grid" data-mobile-tab="cumul">
+      <section class="panel panel-main">
+        <div class="panel-head">
+          <h2 id="ui-cumul-title">Cumul des victimes &amp; rythme annuel</h2>
+          <span id="ui-cumul-hint" class="hint">Cliquer une année pour inspecter son profil par âge</span>
+        </div>
+        <div id="chart-cumul" class="chart-box"></div>
+      </section>
+
+      <aside class="panel panel-side">
+        <div class="panel-head">
+          <h2 id="ui-age-title">Profil par âge — <span id="active-year">2025</span></h2>
+          <div class="year-nav">
+            <button type="button" id="btn-prev-year" class="btn-icon" aria-label="Année précédente">◀</button>
+            <button type="button" id="btn-next-year" class="btn-icon" aria-label="Année suivante">▶</button>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi">
+            <span id="ui-kpi-total-label" class="kpi-label">Total annuel</span>
+            <strong id="kpi-total" class="kpi-value">—</strong>
+          </div>
+          <div class="kpi">
+            <span id="ui-kpi-rate-label" class="kpi-label">Taux global</span>
+            <strong id="kpi-rate" class="kpi-value">—</strong>
+          </div>
+          <div class="kpi">
+            <span id="ui-kpi-delta-label" class="kpi-label">vs année préc.</span>
+            <strong id="kpi-delta" class="kpi-value">—</strong>
+          </div>
+        </div>
+
+        <div id="chart-age" class="chart-box-age"></div>
+        <p id="ui-age-note" class="note-small"></p>
+      </aside>
+    </main>
+
+    <article class="panel story" aria-label="Présentation et lecture des données">
+      <div class="story-lang" data-story-lang="fr">
+        <p>
+          Se déplacer, c'est partager un espace commun le temps de nous rendre à destination, de flâner ou de nous promener. C'est un moment de vulnérabilité qu'il est important de suivre régulièrement pour s'adapter en continu aux évolutions de la société.
+        </p>
+        <p>
+          Depuis 2005, la sécurité automobile a progressé grâce aux airbags et plus récemment à l'électronique embarquée, la prévention encourage le port du casque à vélo, et les modes de déplacement individuels se sont diversifiés avec l'arrivée des trottinettes, motorisées ou non.
+        </p>
+        <p>
+          La surveillance des chiffres d'accidents routiers par les organismes publics compétents nous fournit un travail exceptionnellement bien documenté et une mine de renseignements précieux. Cette visualisation montre le nombre de personnes tuées sur la route en France entre 2005 et 2025 (décès sur le coup ou dans les 30 jours), ainsi que les blessés hospitalisés plus de 24 heures (dont certains décèdent malheureusement au-delà de ce délai de 30 jours). On constate la stabilité des chiffres autour de 3 500 décès par an depuis 2013, dernière baisse notable, exception faite des effets des confinements Covid de 2020 et 2021 (près d'un millier de décès en moins en cumulé).
+        </p>
+        <p>
+          Le détail par tranche d'âge permet de cerner les évolutions démographiques. Il y a toujours un gâchis dramatique auprès des plus jeunes que cette visualisation permet de quantifier. L'année 2025, par exemple, est une année parfaitement ordinaire, avec 257 adolescents de 15–19 ans fauchés sur les routes (un autre travail sur ces données montrerait le poids des deux-roues motorisés / mobylettes) et 420 jeunes de 20–24 ans. Parmi les jeunes adultes, c'est aussi l'une des tranches qui a le moins bénéficié de l'effet pare-feu des confinements (-11,5 % en 2020). Il reste à déterminer pourquoi.
+        </p>
+        <p>
+          La démographie ayant évolué depuis 2005, il est possible d'observer les décès et hospitalisations rapportés à 100 000 habitants selon les données annuelles de l'INSEE pour chaque tranche d'âge. Prenons l'exemple des 85 ans et plus : alors que le nombre absolu de décès routiers augmente de 2005 à 2025 pour cette catégorie (144 à 209), le taux rapporté à 100 000 habitants diminue nettement (12,5 à 8,8).
+        </p>
+        <p>
+          Notons aussi les changements de normes de collecte qui constituent un piège lors de la comparaison des blessés graves avant et après 2018. Un effet particulier, dû à la précocité des saisies après cette réforme, est une baisse artificielle des blessés graves classés en « légers », faute d'avoir pu vérifier à temps si le blessé resterait hospitalisé plus de 24 heures. Une renormalisation basée sur la proportion moyenne blessés graves / tués de 2013 à 2017 est proposée.
+        </p>
+        <p>
+          J'explorerai davantage ce jeu de données à l'avenir, car il apporte des retours utiles pour les politiques publiques et la sécurité routière. Ces données permettent par exemple d'étudier les effets du retrait des trottinettes en libre-service à Paris, ou l'impact chez les jeunes de 17 ans de l'abaissement de l'âge du permis auto en 2024.
+        </p>
+      </div>
+
+      <div class="story-lang" data-story-lang="en" hidden>
+        <p>
+          Moving around means sharing a common space while travelling to a destination, strolling, or taking a walk. It is a moment of vulnerability that must be monitored regularly to keep pace with societal changes.
+        </p>
+        <p>
+          Since 2005, vehicle safety has improved with airbags and, more recently, onboard electronics; road-safety campaigns encourage bicycle helmets; and personal mobility has diversified with the arrival of electric and non-electric scooters.
+        </p>
+        <p>
+          Road-accident monitoring by French public agencies provides an exceptionally well-documented dataset. This visualization shows road fatalities in France between 2005 and 2025 (deaths at the scene or within 30 days), as well as casualties hospitalized for more than 24 hours (some of whom unfortunately pass away beyond that 30-day window). Fatalities have remained relatively flat around 3,500 per year since 2013—the last notable decline—apart from the 2020 and 2021 Covid lockdowns (nearly 1,000 fewer deaths combined).
+        </p>
+        <p>
+          Breaking the figures down by age group highlights demographic shifts and quantifies the ongoing toll among younger people. Taking 2025 as a typical year, 257 teenagers aged 15–19 died on French roads (a closer look would show the heavy share of mopeds and motorized two-wheelers) alongside 420 young adults aged 20–24. Among young adults, this 20–24 group also benefited the least from the 2020 lockdown drop (-11.5%), a pattern worth investigating further.
+        </p>
+        <p>
+          Because demographics have shifted since 2005, deaths and hospitalizations can also be viewed per 100,000 inhabitants using annual INSEE population figures by age group. Among people aged 85 and over, for instance, raw road deaths rose between 2005 and 2025 (from 144 to 209), yet the rate per 100,000 inhabitants fell sharply (from 12.5 to 8.8).
+        </p>
+        <p>
+          Data-collection changes also create a pitfall when comparing hospitalized injuries before and after 2018. Earlier post-reform entries led to some severe injuries being initially recorded as slight, before confirming whether hospitalization exceeded 24 hours—causing an artificial drop. A renormalization based on the 2013–2017 average hospitalized-to-fatality ratio is provided to adjust for this.
+        </p>
+        <p>
+          I plan to explore this dataset further, as it offers valuable feedback for public policy and road safety—such as studying the removal of shared e-scooters in Paris, or the impact of lowering the solo driving-licence age to 17 in 2024.
+        </p>
+      </div>
+    </article>
+
+    <footer class="footer">
+      <span id="ui-source">Sources : base nationale BAAC (data.gouv.fr, France entière, 2005–2025) &amp; démographie INSEE. Rendu 100 % local (Plotly.js embarqué, zéro requête externe).</span>
+    </footer>
+  </div>
+
+  <script src="lib/plotly-basic.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
