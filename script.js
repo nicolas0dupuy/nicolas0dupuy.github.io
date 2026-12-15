@@ -376,8 +376,17 @@ function initTopControls() {
     topBar.appendChild(transitionWrap);
     topBar.appendChild(langWrap);
 
+    document.querySelectorAll('.info-tip').forEach(tip => {
+        tip.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const wasOpen = tip.classList.contains('is-open');
+            document.querySelectorAll('.info-tip.is-open').forEach(el => el.classList.remove('is-open'));
+            if (!wasOpen) tip.classList.add('is-open');
+        });
+    });
+
     document.addEventListener('click', () => {
-        document.querySelectorAll('.credit-help.is-open').forEach(el => el.classList.remove('is-open'));
+        document.querySelectorAll('.credit-help.is-open, .info-tip.is-open').forEach(el => el.classList.remove('is-open'));
     });
 }
 
