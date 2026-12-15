@@ -13,11 +13,11 @@
         <p class="sidebar-title">Chercheur Indépendant | PhD Physique Numérique</p>
         <ul class="nav-links">
             <li><a href="#home">Accueil</a></li>
-            <li><a href="#work">Comment nous travaillons</a></li>
             <li><a href="#services">Mes services</a></li>
+            <li><a href="#about">À propos</a></li>
             <li><a href="#news">Actualités</a></li>
             <li><a href="../sudoku-3d/index.html">Sudoku 3D</a></li>
-                        <li><a href="../helsinki-tallinn/index.html">Helsinki ou Tallinn</a></li>
+            <li><a href="../helsinki-tallinn/index.html">Helsinki ou Tallinn</a></li>
             <li><a href="../baac/index.html">BAAC (2005–2025)</a></li>
             <li class="nav-contact-item"><a href="mailto:nicolas0dupuy@gmail.com" class="email-link">nicolas0dupuy@gmail.com</a></li>
         </ul>
@@ -27,228 +27,331 @@
         <div class="lang-selector-container">
             <select class="lang-select" onchange="if(this.value) window.location.href=this.value;">
                 <option value="../index.html">English</option>
-                    <option value="" selected>Français</option>
-                    <option value="../de/index.html">Deutsch</option>
-                    <option value="../sv/index.html">Svenska</option>
-                    <option value="../et/index.html">Eesti</option>
-                    <option value="../fi/index.html">Suomi</option>
-                    <option value="../ru/index.html">Русский</option>
-                    <option value="../uk/index.html">Українська</option>
-                    <option value="../cs/index.html">Čeština</option>
-                    <option value="../hu/index.html">Magyar</option>
+                <option value="" selected>Français</option>
+                <option value="../de/index.html">Deutsch</option>
+                <option value="../sv/index.html">Svenska</option>
+                <option value="../et/index.html">Eesti</option>
+                <option value="../fi/index.html">Suomi</option>
+                <option value="../ru/index.html">Русский</option>
+                <option value="../uk/index.html">Українська</option>
+                <option value="../cs/index.html">Čeština</option>
+                <option value="../hu/index.html">Magyar</option>
             </select>
         </div>
 
         <aside class="lang-note">
-            Nicolas est passionné par les langues. Il en étudie beaucoup depuis plus de 20 ans. Il a tenu à traduire ses pages dans celles qu'il aime. Il utilise principalement des modèles de langages locaux par soucis d'empreinte carbone réduite, relit tant qu'il peut, continue d'apprendre, et fait appel à des traducteurs quand il le peut car ils méritent que leur économie fonctionne.
+            Nicolas est passionné par les langues. Il en étudie beaucoup depuis plus de 20 ans. Il a tenu à traduire ses pages dans celles qu'il aime. Il utilise principalement des modèles de langage locaux par souci d'empreinte carbone réduite, relit tant qu'il peut, continue d'apprendre, et fait appel à des traducteurs quand il le peut car ils méritent que leur économie fonctionne.
         </aside>
 
         <section id="home" class="active-section">
-            <div class="news-carousel-container">
-                <div class="news-carousel-header">
-                    <h3 class="news-carousel-heading">Dernières actualités</h3>
-                    <a href="#news" class="news-carousel-viewall" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">Voir tout →</a>
-                </div>
-                <div class="news-carousel-wrapper">
-                    <button class="carousel-btn prev-btn" onclick="moveCarousel(-1)" aria-label="Prev">&lsaquo;</button>
-                    <div class="news-carousel-track">
-                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
-                            <div class="news-card-img-container">
-                                <img src="../images/baac_2005_2025.webp" alt="Visualisation des données publiques d&#x27;accidents routiers en France de 2005 à 2025" class="news-card-img">
-                                <span class="news-card-badge">Projet</span>
-                            </div>
-                            <div class="news-card-content">
-                                <span class="news-card-date">2026-12-14</span>
-                                <h4 class="news-card-title">Visualisation des données publiques d&#x27;accidents routiers en France de 2005 à 2025</h4>
-                                <p class="news-card-subtitle">21 ans de données BAAC, profil par âge normalisé INSEE et rupture statistique de 2018.</p>
-                            </div>
-                        </a>
-                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
-                            <div class="news-card-img-container">
-                                <img src="../images/webapp_museums.webp" alt="Prototype de pages de quiz à destination des musées" class="news-card-img">
-                                <span class="news-card-badge">Projet</span>
-                            </div>
-                            <div class="news-card-content">
-                                <span class="news-card-date">2026-12-06</span>
-                                <h4 class="news-card-title">Prototype de pages de quiz à destination des musées</h4>
-                                <p class="news-card-subtitle">Pensé avant tout pour Tallinn et Helsinki.</p>
-                            </div>
-                        </a>
-                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
-                            <div class="news-card-img-container">
-                                <img src="../images/sudoku_3d.webp" alt="Testez le Sudoku en 3 dimensions" class="news-card-img">
-                                <span class="news-card-badge">Projet</span>
-                            </div>
-                            <div class="news-card-content">
-                                <span class="news-card-date">2026-12-02</span>
-                                <h4 class="news-card-title">Testez le Sudoku en 3 dimensions</h4>
-                                <p class="news-card-subtitle">Corps finis, exercice 5.15 de Skandalis et codage agentique sobre.</p>
-                            </div>
-                        </a>
-                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
-                            <div class="news-card-img-container">
-                                <img src="../images/kansallismuseo_travaux.webp" alt="Quand le Musée d'Helsinki termine ses travaux..." class="news-card-img">
-                                <span class="news-card-badge">En travaux</span>
-                            </div>
-                            <div class="news-card-content">
-                                <span class="news-card-date">2026-12-01</span>
-                                <h4 class="news-card-title">Quand le Musée d'Helsinki termine ses travaux...</h4>
-                                <p class="news-card-subtitle">... je commence ceux de mon site web.</p>
-                            </div>
-                        </a>
+            <div class="intro-cadre">
+                <h2>Appui scientifique &amp; science des données</h2>
+                <p class="lead-text">
+                    Docteur en physique numérique (Sorbonne Université), enseignant en science des données et mathématicien de formation, j'accompagne des laboratoires, startups et équipes techniques en Europe — en asynchrone et sur objectifs validés.
+                </p>
+
+                <div class="mini-offers">
+                    <div class="mini-offer">
+                        <h3>1. Renfort data continu</h3>
+                        <p>Vos tâches data en attente traitées au fil de l'eau, sans paiement d'avance : facturation uniquement à la validation (0 € si rien n'aboutit).</p>
                     </div>
-                    <button class="carousel-btn next-btn" onclick="moveCarousel(1)" aria-label="Next">&rsaquo;</button>
+                    <div class="mini-offer">
+                        <h3>2. Chercheur d'appoint</h3>
+                        <p>Un volume mensuel garanti sur un projet de fond + barème de primes sur critères de succès, avec appui pédagogique et préparation de stagiaires.</p>
+                    </div>
                 </div>
-                <div class="carousel-indicators">
-                    <span class="indicator-dot active" onclick="goToCarouselSlide(0)"></span>
-                    <span class="indicator-dot" onclick="goToCarouselSlide(1)"></span>
-                    <span class="indicator-dot" onclick="goToCarouselSlide(2)"></span>
+
+                <div class="action-row">
+                    <a href="#services" class="action-primary" onclick="document.querySelector('.nav-links a[href=\'#services\']').click(); return false;">Voir le détail des services &rarr;</a>
+                    <a href="#about" onclick="document.querySelector('.nav-links a[href=\'#about\']').click(); return false;">Parcours &amp; façon de travailler &rarr;</a>
+                    <a href="mailto:nicolas0dupuy@gmail.com?subject=Prise%20de%20contact">nicolas0dupuy@gmail.com</a>
                 </div>
             </div>
 
             <div class="intro-cadre">
-                <h2>Bienvenue...</h2>
-                <p style="color: #b0b0b0; margin-bottom: 1rem;">... sur mon site en travaux — vitrine de mes activités d'ingénieur et chercheur indépendant, et de mes projets personnels.</p>
-                <p>Je vous remercie pour votre passage sur ma page. Vous y trouverez :</p>
-                <ul style="margin-top: 0.4rem; margin-bottom: 1rem; padding-left: 1.4rem;">
-                    <li>mes offres de services, dans le domaine des sciences des données, de la recherche scientifique, et comme intervenant pour des enseignements ;</li>
-                    <li>mon portrait professionnel et légèrement personnel (à venir) ;</li>
-                    <li>mes actualités et ma vitrine de projets.</li>
-                </ul>
-                <p>Ce site est généré en tandem sur l'IDE agentique Antigravity de Google, majoritairement avec le modèle Gemini 4 Hydrogen, et des modèles locaux que je souhaite citer par respect du travail de leurs auteurs : TranslateGemma et Gemma 3 (Google), Lapa (lapa-llm, pour l'ukrainien), ainsi qu'EuroLLM (consortium EuroLLM) pour nos essais européens.</p>
-                <p>J'essaie d'adopter une attitude éco-responsable en acceptant une part d'imperfection dans mon travail, en limitant les retouches cosmétiques pour éviter une surconsommation inutile de tokens, en choisissant des modèles légers, et en faisant l'effort de coder encore moi-même occasionnellement (car j'ai appris à développer en JavaScript, il me reste même des souvenirs de PHP !). Je vous remercie de votre indulgence, j'espère que votre visite sera tout de même agréable et que vous trouverez ce que vous cherchez.</p>
-                <p style="margin-bottom: 0;"><strong>Agréable visite ! Contact : nicolas0dupuy@gmail.com</strong></p>
+                <h2>Réalisations &amp; démonstrateurs</h2>
+                <div class="home-project-list">
+                    <a href="../baac/index.html" class="home-project-card">
+                        <div>
+                            <strong>BAAC (2005–2025) — Analyse statistique de données publiques</strong>
+                            <div class="home-project-desc">21 ans d'accidents routiers en France : nettoyage de bases complexes, profil par âge normalisé INSEE et analyse de la rupture statistique de 2018.</div>
+                        </div>
+                        <span class="home-project-arrow">&rarr;</span>
+                    </a>
+
+                    <a href="../sudoku-3d/index.html" class="home-project-card">
+                        <div>
+                            <strong>Sudoku 3D (8×8×8) — Algèbre appliquée &amp; génération rapide</strong>
+                            <div class="home-project-desc">Générateur de grilles en 3 dimensions fondé sur les corps finis plutôt que le backtracking, en HTML/JS pur sans dépendances externes.</div>
+                        </div>
+                        <span class="home-project-arrow">&rarr;</span>
+                    </a>
+
+                    <a href="../helsinki-tallinn/index.html" class="home-project-card">
+                        <div>
+                            <strong>Helsinki ou Tallinn — Quiz culturel &amp; analyse d'images</strong>
+                            <div class="home-project-desc">Prototype libre pour musées (40+ œuvres) avec extraction mathématique des palettes dominantes par histogramme et générateur autonome.</div>
+                        </div>
+                        <span class="home-project-arrow">&rarr;</span>
+                    </a>
+                </div>
             </div>
 
-            <h3 style="margin-top: 2rem;">Projets personnels</h3>
-            <a href="../sudoku-3d/index.html" class="project-card-simple">
-                <div>
-                    <strong>Sudoku 3D</strong>
-                    <div style="font-size: 0.9rem; color: #b0b0b0;">Premier projet en préparation dans ce sous-dossier.</div>
-                </div>
-                <span>&rarr;</span>
-            </a>
-            <a href="../helsinki-tallinn/index.html" class="project-card-simple" style="margin-top: 0.75rem;">
-                <div>
-                    <strong>Helsinki ou Tallinn</strong>
-                    <div style="font-size: 0.9rem; color: #b0b0b0;">Quiz couleurs et musées à partir de plus de 40 œuvres libres.</div>
-                </div>
-                <span>&rarr;</span>
-            </a>
-            <a href="../baac/index.html" class="project-card-simple" style="margin-top: 0.75rem;">
-                <div>
-                    <strong>BAAC (2005–2025)</strong>
-                    <div style="font-size: 0.9rem; color: #b0b0b0;">Accidents de la route en France (2005–2025) : cumul &amp; profil par âge.</div>
-                </div>
-                <span>&rarr;</span>
-            </a>
-        </section>
-
-        <section id="work">
             <div class="intro-cadre">
-                <h2>Comment nous travaillons</h2>
-                <p>Vous envisagez une collaboration ? Je vous remercie de votre confiance ! Voici en 4 blocs les fondations de notre fonctionnement.</p>
+                <h2>Dernières actualités</h2>
+                <div class="home-news-grid">
+                    <a href="#news" class="home-news-item" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                        <img src="../images/baac_2005_2025.webp" alt="Visualisation BAAC 2005–2025" class="home-news-thumb">
+                        <div class="home-news-body">
+                            <span class="home-news-date">2026-12-14</span>
+                            <h3>Accidents routiers en France (2005–2025)</h3>
+                            <p>21 ans de données BAAC, profil par âge normalisé INSEE et rupture de 2018.</p>
+                        </div>
+                    </a>
 
-                <div class="services-two-cols">
-                    <div class="service-col-box">
-                        <h3>Comment je vous aide</h3>
-                        <p>J'interviens comme renfort externe autonome en parallèle de vos équipes.</p>
-                        <p>J'aide à abattre plus de tâches non urgentes de façon asynchrone.</p>
-                        <p>J'accepte des sprints selon ma capacité à maintenir un travail de qualité, occasionnellement.</p>
-                        <p>Je cherche un système équilibré qui vous dérisque au départ (coût minime ou nul si je n'apporte pas de valeur) et qui, à l'inverse, me rémunère fortement si les résultats vous sont très bénéfiques.</p>
-                        <p>Je privilégie le temps long pour apporter ma capacité à traiter des tâches cognitivement exigeantes, nécessitant attention prolongée ou raisonnement profond.</p>
-                        <p>Je participe aussi aux tâches simples comme du nettoyage ou de la collecte de données.</p>
-                    </div>
+                    <a href="#news" class="home-news-item" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                        <img src="../images/webapp_museums.webp" alt="Prototype quiz musées Helsinki et Tallinn" class="home-news-thumb">
+                        <div class="home-news-body">
+                            <span class="home-news-date">2026-12-06</span>
+                            <h3>Quiz interactif pour musées</h3>
+                            <p>Prototype libre pensé pour Tallinn et Helsinki, avec générateur de questions.</p>
+                        </div>
+                    </a>
 
-                    <div class="service-col-box">
-                        <h3>Intégration dans votre équipe</h3>
-                        <p>Si je reste externe à l'entreprise, je cherche à être un bon collègue disponible et à l'écoute.</p>
-                        <p>Je travaille isolé surtout étant autiste. J'ai une faible endurance aux réunions sociales prolongées, mais je ne les réduis pas pour autant à néant.</p>
-                        <p>J'aime partager dans les deux sens, apprendre et éduquer. J'accomplis mes tâches, mais je suis aussi heureux de débloquer un collègue dans les siennes, de participer à vos séminaires quand je le peux, de venir vous rendre visite pour mieux nous connaître, comme si j'étais pleinement des vôtres.</p>
-                        <p>J'aime avoir une dimension internationale, reflétée par ma passion pour les langues. Je peux vous représenter de l'étranger vers la France, ou l'inverse vers les pays que je connais bien, et me mobiliser pour vous.</p>
-                        <p>Je vous représente de même dans les milieux académiques, ou j'exporte vos connaissances sur divers terrains si vous êtes universitaires.</p>
-                    </div>
-
-                    <div class="service-col-box">
-                        <h3>Mes envies</h3>
-                        <p>Je cherche liberté et confort d'organisation en acceptant les contreparties nécessaires. Je veux trouver un fonctionnement idéal qui réponde à mes besoins d'autiste sans contraindre mes collaborateurs.</p>
-                        <p>Je souhaite varier les tâches entre formatrices, lucratives, épanouissantes et impactantes. Je veux pouvoir répondre à différents besoins pour en tirer des bénéfices diversifiés.</p>
-                        <p>Je souhaite garder du temps pour étudier de nombreux domaines, sans nécessité professionnelle. Je poursuis mes études de physique et mathématiques fondamentales en amateur sans espérer m'illustrer, et d'autres domaines comme les mathématiques financières ou les méthodes d'images numériques en y espérant une carrière.</p>
-                    </div>
-
-                    <div class="service-col-box">
-                        <h3>Tarification &amp; transparence</h3>
-                        <p>Nous établissons ouvertement nos barèmes en début de mission.</p>
-                        <p>Je suis à l'écoute des situations financières diverses pouvant survenir. Nous recherchons un fonctionnement pérenne pour votre activité comme pour la mienne, permettant de déployer efficacement mon aide.</p>
-                        <p>Nous estimons objectivement la valeur des tâches confiées ainsi qu'une échelle de performance, et tout paramètre pouvant la faire fluctuer, à commencer par leur niveau d'urgence.</p>
-                        <p>Nous identifions de façon isolée les tâches potentiellement lucratives où je peux significativement vous aider. Elles me permettent de contrebalancer des actions d'utilité publique ou mes études personnelles (je n'ai pas d'attrait pour les montres de luxe, mais pour des bouquins de maths qui coûtent très cher !).</p>
-                    </div>
+                    <a href="#news" class="home-news-item" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                        <img src="../images/sudoku_3d.webp" alt="Sudoku 3D" class="home-news-thumb">
+                        <div class="home-news-body">
+                            <span class="home-news-date">2026-12-02</span>
+                            <h3>Sudoku en 3 dimensions</h3>
+                            <p>Corps finis, exercice 5.15 de Skandalis et développement sobre.</p>
+                        </div>
+                    </a>
                 </div>
 
-                <ul style="padding-left: 1.4rem; margin-bottom: 0.9rem;">
-                    <li><strong>Sécurité &amp; IA</strong> : j'utilise les outils d'IA avec un souci de sécurité et de responsabilité écologique. Je vérifie méticuleusement chaque sortie, et aucune donnée vous appartenant n'est transmise (directement ou indirectement) à des modèles non isolés sur ma machine.</li>
-                    <li><strong>Cadre &amp; transparence</strong> : nous réduisons nos charges administratives au minimum via portage salarial ou EoR, limitons les réunions au nécessaire, et nous informons en toute transparence de tout imprévu.</li>
-                </ul>
-                <p style="margin-bottom: 0;"><strong>Vous pourrez trouver mes principaux services dans la rubrique « Mes services », et je suis d'ores et déjà prêt à vous aider !</strong></p>
+                <p class="home-colophon">
+                    Site statique (HTML/CSS pur, zéro traceur ni dépendance externe), conçu sobrement avec un mix de modèles Gemini et Gemma en local.
+                </p>
             </div>
         </section>
 
         <section id="services">
             <div class="intro-cadre">
-                <h2>Mes services</h2>
-                <p>Je décrirai mon offre de services plus amplement à l'avenir ; en attendant, permettez-moi de vous en présenter les grandes lignes. Merci de me contacter (<a href="mailto:nicolas0dupuy@gmail.com" style="color: #82b1ff;">nicolas0dupuy@gmail.com</a>) pour vos besoins en :</p>
+                <h2>Services — Appui scientifique &amp; science des données</h2>
+                <p class="lead-text">
+                    J'interviens en renfort externe autonome sur vos tâches de traitement de données et vos problèmes numériques ou mathématiques, en asynchrone et avec une rémunération indexée sur les résultats validés.
+                </p>
+                <p class="trust-line">
+                    PhD en physique numérique (Monte Carlo quantique) · Mathématiques fondamentales (Sorbonne) · Stanford CS236 · Données confidentielles ou non publiées traitées exclusivement en local sur machine isolée.
+                </p>
 
-                <div class="services-two-cols">
-                    <div class="service-col-box">
-                        <h3>Données &amp; Environnements numériques</h3>
-                        <p><strong>Science des données</strong> : de la collecte et du nettoyage à l'analyse, la modélisation par méthodes numériques, le machine learning et les tests d'hypothèses.</p>
-                        <p><strong>Développement agentique et modèles génératifs</strong> : établissement de pipelines locaux ou avec appels cloud, de traitements par agents. Cela inclut les pipelines LLM, d'images et vidéos (ComfyUI), et le développement en deep learning. Grande attention à vous guider vers l'efficacité énergétique pour minimiser l'impact environnemental.</p>
-                        <p><strong>Environnements Google Cloud (GCP)</strong> : mise en place d'environnements Google Cloud Platform pour l'analyse de données, le machine learning et la BI.</p>
-                    </div>
+                <div class="offers-grid">
+                    <article class="offer-card">
+                        <h3>1. Renfort data continu</h3>
+                        <ul class="offer-list">
+                            <li>Je traite vos tâches data en attente au fil de l'eau : acquisition, nettoyage, analyse, modélisation, infrastructures cloud, etc.</li>
+                            <li>J'absorbe vos arriérés selon ma disponibilité, en visant un gain concret sur chaque livrable.</li>
+                            <li>Aucun paiement d'avance : facturation uniquement à la validation des résultats convenus (0 € si rien n'aboutit).</li>
+                            <li><strong>Bonus :</strong> je reste attentif à toute piste d'amélioration ou de valeur dans vos données, et je vous la signale.</li>
+                        </ul>
+                        <div class="offer-footnote">
+                            Conditions adaptées pour les incubateurs et startups early-stage. <a href="mailto:nicolas0dupuy@gmail.com?subject=Renfort%20data%20continu%20%28incubateur%20%2F%20early-stage%29">Me contacter</a>.
+                        </div>
+                    </article>
 
-                    <div class="service-col-box">
-                        <h3>Recherche, Maths &amp; Pédagogie</h3>
-                        <p><strong>Assistance mathématique</strong> : développement de méthodes numériques en vision par ordinateur, imagerie médicale, traitement du signal, mathématiques financières, modèles génératifs...</p>
-                        <p><strong>Veille scientifique</strong> : assistance à l'étude bibliographique et synthèse de littérature.</p>
-                        <p><strong>Matériel pédagogique</strong> : assistance à la production de supports universitaires et professionnels dans les domaines scientifiques et numériques.</p>
-                        <p><strong>Préparation à l'accueil de stagiaires</strong> : je prépare le terrain théorique avant l'arrivée de vos stagiaires afin d'optimiser leur temps sur les tâches sur lesquelles vous souhaitez les évaluer. Je couvre les aspects mathématiques et techniques en data et machine learning.</p>
-                    </div>
+                    <article class="offer-card">
+                        <h3>2. Chercheur d'appoint</h3>
+                        <ul class="offer-list">
+                            <li>Je garantis un volume mensuel minimal de recherche dédiée à votre projet.</li>
+                            <li>Nous fixons un socle mensuel accessible à votre équipe ou laboratoire, et un barème de primes conditionnées sur critères de succès.</li>
+                            <li><strong>Bonus :</strong> je vous signale toute opportunité pertinente de rapprochement université–entreprise (principalement en Europe).</li>
+                        </ul>
+                        <div class="offer-footnote">
+                            Appui aux missions pédagogiques et préparation théorique et technique de vos stagiaires, pour libérer du temps aux chercheurs et optimiser la qualité du stage. <a href="mailto:nicolas0dupuy@gmail.com?subject=Chercheur%20d%27appoint%20%2F%20appui%20p%C3%A9dagogique">Me contacter</a>.
+                        </div>
+                    </article>
                 </div>
 
-                <h3>Parcours académique (aperçu)</h3>
-                <p>Je décrirai mon parcours académique plus tard. En attendant, je vous dirai que :</p>
-                <ul style="padding-left: 1.4rem; margin-bottom: 1rem;">
-                    <li>je suis PhD en physique, spécialisé en méthodes Monte Carlo quantique ;</li>
-                    <li>j'ai aussi un parcours en mathématiques fondamentales complété jusqu'en 4ᵉ année à la Sorbonne (avec un pied dans la 5ᵉ aux côtés des Normaliens, pour qui j'ai une profonde admiration) ;</li>
-                    <li>j'ai un peu plus de 25 ans d'expériences post-lycée variées, voire chaotiques, la plus pertinente à présenter étant le cours <em>CS236 — Deep Generative Models</em> de Stanford suivi en ligne en 2021, juste avant la sortie de ChatGPT. Il y a aussi beaucoup de langues, ma passion, mais ça me desservirait de m'en vanter car je les pratique avec plus d'enthousiasme que de maîtrise.</li>
-                </ul>
+                <p class="contact-line">
+                    Pour en discuter simplement — qu'il s'agisse d'une tâche isolée ou d'un projet sur plusieurs mois — écrivez-moi en quelques lignes à <a href="mailto:nicolas0dupuy@gmail.com?subject=Prise%20de%20contact%20%E2%80%94%20Services">nicolas0dupuy@gmail.com</a> en précisant votre contexte et le résultat attendu.
+                </p>
+            </div>
 
-                <h3>État d'esprit</h3>
-                <ul style="padding-left: 1.4rem; margin-bottom: 0;">
-                    <li>Je suis sans doute expert en quelque chose, mais je ne sais pas quoi, et je ne cherche pas de reconnaissance. Je cherche à aider en apportant tout ce que j'ai d'utile, expertises ou non.</li>
-                    <li>J'ai un ego, mais je le laisse de côté, et je souhaite davantage apprendre jusqu'à mon dernier souffle plutôt que de récolter des lauriers.</li>
-                    <li>Je ne cherche pas de gros salaires ou de gros TJM. Je ne les refuse pas ! Mais je favorise le confort de pouvoir bien travailler et de prendre mon temps : ainsi nous fixons le coût de nos missions à la valeur réalisée en déterminant ensemble des critères objectifs de mesure de la valeur créée. Je considère mon travail réussi uniquement si vous rentrez dans vos frais.</li>
-                    <li>Je travaille surtout dans mon coin, mais je m'intéresse à mes collègues et à leur bien-être. Je suis là aussi pour les aider et leur apporter mon expérience à chaque fois que c'est utile !</li>
+            <div class="intro-cadre">
+                <h2>Déroulement</h2>
+                <ol class="steps-list">
+                    <li><strong>Prise de contact :</strong> vous exposez le besoin en quelques lignes par e-mail.</li>
+                    <li><strong>Cadre écrit (1–2 pages) :</strong> nous fixons le critère de validation, l'horizon de temps ou la cadence, le montant, ainsi que les clauses de confidentialité et de cession des droits.</li>
+                    <li><strong>Livraison reproductible :</strong> code documenté et résultats vérifiables ; facturation selon le cadre convenu (au livrable validé en renfort continu, ou socle mensuel + primes sur projet, via portage salarial ou cadre adapté).</li>
+                </ol>
+            </div>
+
+            <div class="intro-cadre">
+                <h2>Domaines d'appui</h2>
+                <div class="skills-cols">
+                    <div>
+                        <h3>Données &amp; calcul scientifique</h3>
+                        <ul>
+                            <li>Structuration, audit et analyse statistique de jeux de données</li>
+                            <li>Apprentissage automatique, vision par ordinateur, traitement du signal</li>
+                            <li>Chaînes de traitement locales ou environnements cloud (GCP), reproductibles (Python, deep learning)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Mathématiques, recherche &amp; pédagogie</h3>
+                        <ul>
+                            <li>Méthodes numériques, optimisation, imagerie et physique numérique</li>
+                            <li>Veille bibliographique ciblée et synthèse critique</li>
+                            <li>Préparation théorique et technique en amont de stages</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="intro-cadre">
+                <h2>À propos — Parcours &amp; expertises</h2>
+                <p class="lead-text">
+                    Physicien numéricien de formation, mathématicien par goût et enseignant en science des données, j'accompagne des équipes techniques et des laboratoires en renfort indépendant.
+                </p>
+
+                <div class="cascade">
+                    <div class="cascade-step cascade-step--1">
+                        <h3>
+                            Expertises validées académiquement
+                            <span class="info-tip info-tip--right" tabindex="0" aria-label="Détails du parcours académique">?
+                                <span class="info-tip-box" role="tooltip">
+                                    <p><strong>Thèse (2016, Sorbonne Université / IMPMC) :</strong> <em>Corrélations électroniques des acènes vers la limite de longue taille : étude par Monte Carlo quantique</em>.</p>
+                                    <p><strong>Maîtrise de mathématiques fondamentales (Jussieu / Sorbonne) :</strong> algèbre &amp; théorie de Galois, topologie générale, calcul différentiel, intégration &amp; théorie de la mesure, équations et géométrie différentielles, analyse spectrale et de Fourier, systèmes dynamiques &amp; groupes de Lie.</p>
+                                    <p><strong>Niveau Master 2 :</strong> M2 SMNO (Science des Matériaux et Nano-Objets, Sorbonne) + unités de M2 en mathématiques fondamentales.</p>
+                                </span>
+                            </span>
+                        </h3>
+                        <ul class="cascade-list">
+                            <li><strong>Physique numérique</strong> — <span class="detail-muted"><a href="https://theses.fr/2016PA066143" target="_blank" rel="noopener">PhD (theses.fr)</a>, méthodes Monte Carlo quantique.</span></li>
+                            <li><strong>Recherche mathématique</strong> — <span class="detail-muted">Maîtrise de mathématiques fondamentales + unités de Master 2.</span></li>
+                            <li><strong>Modèles génératifs profonds</strong> — <span class="detail-muted">Stanford CS236 (Deep Generative Models).</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="cascade-step cascade-step--2">
+                        <h3>
+                            Expertises validées professionnellement
+                            <span class="info-tip info-tip--right" tabindex="0" aria-label="Écoles partenaires d'enseignement">?
+                                <span class="info-tip-box" role="tooltip">
+                                    <p><strong>Écoles partenaires d'enseignement :</strong> Paris School of Business, EFREI Paris, le CNAM.</p>
+                                </span>
+                            </span>
+                        </h3>
+                        <ul class="cascade-list">
+                            <li><strong>Science des données</strong> — <span class="detail-muted">enseignement des méthodes de traitement et d'analyse.</span></li>
+                            <li><strong>Machine Learning, Deep Learning et modélisation</strong> — <span class="detail-muted">enseignement des méthodes.</span></li>
+                            <li><strong>Algorithmes quantiques</strong> — <span class="detail-muted">initiation d'étudiants de masters IT.</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="cascade-step cascade-step--3">
+                        <h3>Domaines mis en avant &amp; en approfondissement</h3>
+                        <ul class="cascade-list">
+                            <li><strong>Mathématiques financières</strong></li>
+                            <li><strong>Méthodes d'analyse d'images médicales</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="cascade-step cascade-step--4">
+                        <h3>Accessibilité culturelle &amp; langues <span class="detail-muted" style="font-weight: 400; font-size: 0.88rem;">(par ordre décroissant de fluence)</span></h3>
+                        <div class="lang-levels">
+                            <div class="lang-row">
+                                <span class="lang-level-tag">Natif</span>
+                                <span class="lang-names">Français</span>
+                            </div>
+                            <div class="lang-row">
+                                <span class="lang-level-tag">C1</span>
+                                <span class="lang-names">Anglais</span>
+                            </div>
+                            <div class="lang-row">
+                                <span class="lang-level-tag">B1</span>
+                                <span class="lang-names">
+                                    Russe
+                                    <span class="info-tip" tabindex="0" aria-label="Détail sur le russe">?
+                                        <span class="info-tip-box" role="tooltip">INALCO (2005–2006).</span>
+                                    </span>
+                                </span>
+                            </div>
+                            <div class="lang-row">
+                                <span class="lang-level-tag">A2 – A2+</span>
+                                <span class="lang-names">
+                                    Estonien, Allemand, Italien, Tchèque, Hongrois, Suédois
+                                    <span class="info-tip info-tip--right" tabindex="0" aria-label="Détail sur les langues A2-A2+">?
+                                        <span class="info-tip-box" role="tooltip">20 ans de passion pour les langues, seulement pour la culture. Estonien : INALCO (2019).</span>
+                                    </span>
+                                </span>
+                            </div>
+                            <div class="lang-row">
+                                <span class="lang-level-tag">Débutant</span>
+                                <span class="lang-names">Chinois, Japonais, Ukrainien</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-cadre">
+                <h2>Collaborer au quotidien</h2>
+                <div class="about-two-cols">
+                    <div class="about-col-card">
+                        <h3>Avec votre équipe</h3>
+                        <p>
+                            Je suis un collègue disponible et à l'écoute, même en tant qu'intervenant extérieur. Je travaille principalement au calme et en asynchrone pour garantir une concentration prolongée et un travail de fond soigné.
+                        </p>
+                        <p>
+                            J'aime partager dans les deux sens : débloquer un collègue ou participer à un séminaire pour apporter mon expertise, et apprendre des vôtres. Je privilégie le temps long ; les sprints restent rares et convenus à l'avance.
+                        </p>
+                    </div>
+
+                    <div class="about-col-card">
+                        <h3>Europe &amp; passerelle recherche–entreprise</h3>
+                        <p>
+                            J'interviens facilement entre la France et l'Europe du Nord ou centrale, où je connais bien les écosystèmes locaux.
+                        </p>
+                        <p>
+                            Habitué aux cultures académique et industrielle, j'aide volontiers à rapprocher laboratoires et entreprises, et à transférer des méthodes de recherche vers des usages concrets.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-cadre">
+                <h2>IA sobre, sécurité &amp; état d'esprit</h2>
+                <ul class="clean-list">
+                    <li><strong>Confidentialité &amp; IA sobre :</strong> j'utilise les outils d'IA avec rigueur et sobriété écologique. Je vérifie chaque sortie, et aucune donnée vous appartenant n'est transmise (directement ou indirectement) à des modèles non isolés sur ma machine.</li>
+                    <li><strong>Cadre simple &amp; transparence :</strong> nous réduisons les lourdeurs administratives au minimum (portage salarial ou EoR) et nous informons clairement de tout imprévu.</li>
+                    <li><strong>Curiosité au long cours :</strong> je garde volontairement du temps pour continuer d'étudier les mathématiques et la physique fondamentale par curiosité personnelle, ainsi que mes domaines d'approfondissement — c'est ce qui nourrit la qualité de mon travail sur le temps long.</li>
                 </ul>
+                <p class="closing-line">
+                    Pour voir les modalités de collaboration, consultez <a href="#services" onclick="document.querySelector('.nav-links a[href=\'#services\']').click(); return false;">mes services</a> ou écrivez-moi directement à <a href="mailto:nicolas0dupuy@gmail.com">nicolas0dupuy@gmail.com</a>.
+                </p>
             </div>
         </section>
 
         <section id="news">
             <h2>Actualités</h2>
+
             <article class="news-article-card" style="margin-bottom: 1.5rem;">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-14</span>
-                    <h3 style="margin: 0.4rem 0 0 0;">Visualisation des données publiques d&#x27;accidents routiers en France de 2005 à 2025</h3>
+                    <h3 style="margin: 0.4rem 0 0 0;">Visualisation des données publiques d'accidents routiers en France de 2005 à 2025</h3>
                     <p class="news-article-subtitle">21 ans de données BAAC, profil par âge normalisé INSEE et rupture statistique de 2018.</p>
                 </div>
-                <img src="../images/baac_2005_2025.webp" alt="Visualisation des données publiques d&#x27;accidents routiers en France de 2005 à 2025" class="news-article-img">
+                <img src="../images/baac_2005_2025.webp" alt="Visualisation des données publiques d'accidents routiers en France de 2005 à 2025" class="news-article-img">
                 <div class="news-article-body">
-                    <p><a href="../baac/index.html" style="color: #82b1ff; font-weight: 600;">Tester la visualisation interactive →</a></p>
-                    <p>Combien de personnes sont mortes d&#x27;un accident routier entre 2005 et 2025 ? Les mêmes classes d&#x27;âge sont-elles aussi vulnérables en 2025 qu&#x27;en 2005 ? Ce sont des questions cruciales pour orienter les politiques publiques vers une meilleure sécurité routière.</p>
-                    <p>Les données publiques fournies par la BAAC (<a href="https://www.data.gouv.fr/fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025/" target="_blank" rel="noopener" style="color: #82b1ff;">data.gouv.fr</a>) sont aussi riches et précieuses que complexes, tout en regorgeant de pièges. Avec cette visualisation interactive, je propose une vue synthétique sur 21 ans : en quelques clics, vous accédez année par année aux détails de mortalité ou de blessés graves par tranche de 5 ans.</p>
-                    <p style="margin-bottom: 0;">N&#x27;hésitez pas à m&#x27;envoyer un petit e-mail si vous avez besoin de renseignements. Si vous êtes maire d&#x27;une commune en France et souhaitez des éclairages locaux, les données sont là, prêtes à y répondre. Si vous êtes hors de France, j&#x27;ai déjà prévu d&#x27;explorer des données équivalentes en Europe du Nord — je suis donc ouvert à toute question !</p>
+                    <p><a href="../baac/index.html" style="font-weight: 600;">Tester la visualisation interactive &rarr;</a></p>
+                    <p>Combien de personnes sont mortes d'un accident routier entre 2005 et 2025 ? Les mêmes classes d'âge sont-elles aussi vulnérables en 2025 qu'en 2005 ? Ce sont des questions essentielles pour éclairer les politiques de sécurité routière.</p>
+                    <p>Les données publiques fournies par la BAAC (<a href="https://www.data.gouv.fr/fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025/" target="_blank" rel="noopener">data.gouv.fr</a>) sont aussi riches que complexes, et pleines de pièges méthodologiques. Avec cette visualisation interactive, je propose une vue synthétique sur 21 ans : accès année par année à la mortalité et aux blessés graves par tranche de 5 ans, profils normalisés par la démographie INSEE et mise en évidence de la rupture statistique de 2018.</p>
+                    <p style="margin-bottom: 0;">Collectivités, chercheurs ou équipes travaillant sur des données publiques : n'hésitez pas à m'écrire par e-mail si vous souhaitez des éclairages locaux ou échanger sur la méthode. Hors de France, je prévois également d'explorer des bases équivalentes en Europe du Nord — je reste ouvert à toute question.</p>
                 </div>
             </article>
+
             <article class="news-article-card" style="margin-bottom: 1.5rem;">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-06</span>
@@ -257,15 +360,13 @@
                 </div>
                 <img src="../images/webapp_museums.webp" alt="Prototype de pages de quiz à destination des musées" class="news-article-img">
                 <div class="news-article-body">
-                    <p><a href="../helsinki-tallinn/index.html" style="color: #82b1ff; font-weight: 600;">Tester le prototype ici &rarr;</a> &nbsp;·&nbsp; <a href="../helsinki-tallinn/generator.html" style="color: #82b1ff; font-weight: 600;">Ouvrir le générateur de questions &rarr;</a></p>
-                    <p>Helsinki et Tallinn sont mes destinations estivales depuis presque dix ans. J'apprends l'estonien depuis 7 ans. Mais plus que ça, leurs musées sont des lieux que je retrouve chaque année avec impatience, et encore à ce jour, j'ai envie d'y être.</p>
-                    <p>Helsinki et Tallinn sont séparées de 2 à 3 heures de traversée par la mer Baltique, et du port, il ne faut pas longtemps avant de rejoindre l'un des musées de la ville en transports (même si, personnellement, je ne fais pas de traversées express : je préfère le temps long et prendre mon temps). Ça m'a donné l'idée d'organiser mon quiz en un jeu interculturel.</p>
-                    <p>Je voulais faire quelque chose pour les musées depuis longtemps. Ce travail est voulu libre, pensé pour être récupérable par des personnes non-tech, même si, peut-être, beaucoup de travail reste à faire. N'hésitez pas à me signaler, si vous souhaitez l'adapter pour vous, ce qui pourrait vous aider : j'en serais très heureux !</p>
-                    <p>Les exemples choisis ont principalement été générés par IA (pour rappel, je travaille avec Google Antigravity, le modèle Gemini 4 Hydrogen, majoritairement en medium, plus des modèles locaux, et surtout mon cerveau, en cherchant à modérer mon empreinte carbone au mieux à travail égal), et je n'aurais pas fait mieux, car autant j'adore ces œuvres, autant je suis profane. Mais j'ai intégré un générateur de quiz (perfectible — dites-moi quoi améliorer pour votre confort !) avec l'idée que chaque musée pourrait charger ses stagiaires de générer ses questions, en fonction de ce qu'il veut transmettre au public.</p>
-                    <p>Le type de question que je trouve le plus drôle (et où je me suis impliqué le plus) est le jeu des couleurs (deviner l'œuvre à sa palette). Le générateur propose 3 couleurs de l'image que vous lui présentez par défaut, et vous pouvez les adapter après. Ces couleurs sont déterminées mathématiquement à partir de l'histogramme de la palette de l'image. Les sélections reflètent les zones de couleurs les plus abondantes. J'espère vraiment jouer à mon propre jeu avec les questions d'experts de l'art, et y apprendre beaucoup !</p>
-                    <p style="margin-bottom: 0;">Merci pour votre visite, et pensez à visiter le reste de mon site pour me faire travailler !<br>Et merci de votre soutien !<br>Nicolas</p>
+                    <p><a href="../helsinki-tallinn/index.html" style="font-weight: 600;">Tester le prototype ici &rarr;</a> &nbsp;·&nbsp; <a href="../helsinki-tallinn/generator.html" style="font-weight: 600;">Ouvrir le générateur de questions &rarr;</a></p>
+                    <p>Fidèle des musées d'Helsinki et de Tallinn depuis près de dix ans, j'ai conçu ce prototype de quiz interculturel libre, pensé pour être pris en main directement par des équipes non techniques.</p>
+                    <p>L'application intègre un générateur autonome permettant à un musée (ou à ses stagiaires) de créer ses propres questions autour de ses collections. Son mode le plus original consiste à deviner une œuvre à partir de sa palette : les 3 couleurs proposées par défaut sont extraites mathématiquement de l'histogramme de l'image pour refléter ses zones chromatiques dominantes, puis restent ajustables librement.</p>
+                    <p style="margin-bottom: 0;">Si ce prototype vous intéresse, j'offre volontiers une part de mon temps bénévolement aux organismes culturels : n'hésitez pas à <a href="mailto:nicolas0dupuy@gmail.com?subject=Prototype%20quiz%20mus%C3%A9es">me contacter</a> pour l'améliorer ensemble, ou à consulter <a href="#services" onclick="document.querySelector('.nav-links a[href=\'#services\']').click(); return false;">mes services</a> pour tout autre besoin.</p>
                 </div>
             </article>
+
             <article class="news-article-card" style="margin-bottom: 1.5rem;">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-02</span>
@@ -274,19 +375,10 @@
                 </div>
                 <img src="../images/sudoku_3d.webp" alt="Testez le Sudoku en 3 dimensions" class="news-article-img">
                 <div class="news-article-body">
-                    <p>Je vous présente un projet débuté il y a 3 ans, laissé en suspens, puis terminé grâce au codage agentique, mais surtout grâce à un exercice de mathématiques.</p>
-                    <p><a href="../sudoku-3d/index.html" style="color: #82b1ff; font-weight: 600;">Vous pourrez jouer ici. &rarr;</a> Voici les règles :</p>
-                    <ul style="padding-left: 1.4rem; margin-bottom: 0.9rem;">
-                        <li>Vous disposez d'une grille de 8×8×8 cases.</li>
-                        <li>Chaque ligne suivant les 3 dimensions doit comporter les chiffres de 1 à 8.</li>
-                        <li>Comme pour la version plane, vous avez aussi des blocs, mais ceux-ci sont de taille 2×2×2 et doivent eux aussi comporter les chiffres de 1 à 8.</li>
-                    </ul>
-                    <p>La difficulté est moindre par rapport au Sudoku 9×9, contrairement aux apparences, car l'abondance de voisins rend plus facile de trouver le numéro d'une case vide. La complexité vient surtout du grand nombre de cases.</p>
-                    <p>Commençons par créditer le professeur de mathématiques, préparateur des futurs agrégés, Georges Skandalis, pour son excellent livre de préparation Algèbre - Agrégation Interne (Calvage et Mounet) : grâce à l'exercice 5.15 page 164, j'ai pu débloquer mon algorithme de génération de grilles. Les méthodes dites de backtracking, sans passer par les corps finis, génèrent les grilles à une vitesse très lente même avec une belle machine.</p>
-                    <p>Notons que les modèles de langage codent facilement cet algorithme, à condition de leur indiquer l'astuce ! Sinon, ils choisissent le backtracking par défaut.</p>
-                    <p>Parlons un peu écologie. Pour ce code, j'ai utilisé 15 % d'une réserve de 5 heures de tokens avec Gemini 4 Hydrogen en medium. À condition de lui indiquer d'utiliser les corps finis, vous parvenez à un bon résultat à ce coût. Aussi, j'ai précisé ne pas vouloir de redirections inutiles (pour des fontes par exemple) pour avoir un résultat léger en trafic web.</p>
-                    <p>L'interface reste assez peu maniable, je m'en excuse. Le but était surtout, pour moi, un exercice d'usage d'outils de code par agents, et d'explorer comment je peux associer mes connaissances en maths avec eux. Je l'offre dans ma vitrine, mais je ne veux pas polluer la planète à coup de millions de tokens pour de très légères améliorations cosmétiques qui ne vous profiteront que très peu. Mais j'espère que la découverte vous plaira !</p>
-                    <p style="margin-bottom: 0;"><strong>N'hésitez pas à passer voir ma future rubrique de services (et déjà « Comment nous travaillons »). J'ai aussi besoin de travailler de temps en temps. Merci de votre soutien ! — Nicolas</strong></p>
+                    <p><a href="../sudoku-3d/index.html" style="font-weight: 600;">Tester le Sudoku 3D (8×8×8) &rarr;</a></p>
+                    <p>Générer une grille de Sudoku en 3 dimensions par backtracking classique reste très lent, même sur une bonne machine. C'est pourtant l'approche que les modèles de langage choisissent par défaut.</p>
+                    <p>En m'appuyant sur les corps finis (référence, par exemple : exercice 5.15 du livre <em>Algèbre – Agrégation Interne</em> de Georges Skandalis, Calvage et Mounet), j'ai guidé le développement agentique vers une génération instantanée pour l'utilisateur, livrée en HTML/JS pur et sans aucune dépendance externe.</p>
+                    <p style="margin-bottom: 0;">Je voulais illustrer ma façon de travailler et montrer qu'en associant expertise mathématique et outils d'IA, on produit du code plus rapide et plus sobre sur le plan environnemental. Pour en discuter sur vos propres sujets, consultez <a href="#services" onclick="document.querySelector('.nav-links a[href=\'#services\']').click(); return false;">mes services</a>.</p>
                 </div>
             </article>
 
@@ -299,7 +391,7 @@
                 <img src="../images/kansallismuseo_travaux.webp" alt="Quand le Musée d'Helsinki termine ses travaux..." class="news-article-img">
                 <p class="news-article-caption">Musée national de Finlande (Kansallismuseo), Helsinki. Photo : Mikkoau (Wikimedia Commons, CC BY-SA 4.0).</p>
                 <div class="news-article-body">
-                    <p style="margin: 0;">J'ai choisi l'image du Musée national d'Helsinki car j'attends sa réouverture depuis des années, et à l'heure où j'écris ces lignes, il ne reste plus que quelques mois. Pour mon site web, les travaux seront permanents, et je resterai ouvert tout le long, étant moi-même quelqu'un en perpétuelle construction et reconstruction. Mais je souhaite vous accueillir avec hospitalité et j'espère que ce que vous trouverez vous plaira !</p>
+                    <p style="margin: 0;">J'ai choisi l'image du Musée national d'Helsinki car j'attends sa réouverture depuis des années, et à l'heure où j'écris ces lignes, il ne reste plus que quelques mois. Mon site web restera en évolution continue, et je resterai ouvert tout le long, étant moi-même quelqu'un en perpétuelle construction et reconstruction. Mais je souhaite vous accueillir avec hospitalité et j'espère que ce que vous trouverez vous plaira !</p>
                 </div>
             </article>
         </section>

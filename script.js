@@ -390,6 +390,7 @@ function swapActiveSection(container, targetSectionId) {
             section.classList.remove('active-section');
         }
     });
+    window.scrollTo(0, 0);
 }
 
 function runTileCurtainTransition(container, targetSectionId) {

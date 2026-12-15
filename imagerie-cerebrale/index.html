@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imagerie cérébrale — Prototype IXI (Brique 1)</title>
+  <style>
+    :root {
+      --bg: #0f1216;
+      --panel: #171b22;
+      --border: #272e3a;
+      --text: #e6ebf2;
+      --muted: #9aa5b5;
+      --accent: #5fa8ff;
+      --cross: rgba(95, 168, 255, 0.72);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 1.25rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: 1.25rem;
+      margin: 0;
+      font-weight: 600;
+    }
+    .badge {
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: rgba(95, 168, 255, 0.12);
+      border: 1px solid rgba(95, 168, 255, 0.3);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0 0 1rem;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.5rem;
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+    }
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .control-group label { color: var(--muted); }
+    input[type="range"] { accent-color: var(--accent); cursor: pointer; }
+    button {
+      background: #222834;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+    .card-head strong { font-weight: 600; }
+    .card-head span { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .canvas-box {
+      position: relative;
+      background: #000;
+      border-radius: 4px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      image-rendering: pixelated;
+      cursor: crosshair;
+      display: block;
+    }
+    .orient {
+      position: absolute;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: rgba(230, 235, 242, 0.55);
+      pointer-events: none;
+      user-select: none;
+    }
+    .orient.top { top: 4px; left: 50%; transform: translateX(-50%); }
+    .orient.bottom { bottom: 4px; left: 50%; transform: translateX(-50%); }
+    .orient.left { left: 6px; top: 50%; transform: translateY(-50%); }
+    .orient.right { right: 6px; top: 50%; transform: translateY(-50%); }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .info-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .info-box h2 {
+      margin: 0 0 0.45rem;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .info-box a { color: var(--accent); }
+    .status {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Imagerie cérébrale — Prototype IXI (Brique 1)</h1>
+      <span class="badge">Hors ligne · Zéro CDN · Travaux en cours</span>
+    </header>
+
+    <p class="subtitle" id="subject-line">Chargement du volume…</p>
+
+    <div class="controls">
+      <div class="control-group">
+        <label for="contrast">Contraste</label>
+        <input id="contrast" type="range" min="0.5" max="3.0" step="0.05" value="1.1">
+      </div>
+      <div class="control-group">
+        <label for="brightness">Luminosité</label>
+        <input id="brightness" type="range" min="-80" max="80" step="1" value="0">
+      </div>
+      <label class="control-group" style="cursor:pointer;">
+        <input id="show-cross" type="checkbox" checked>
+        <span>Viseur</span>
+      </label>
+      <button id="btn-reset" type="button">Réinitialiser</button>
+      <span class="status" id="voxel-readout">Voxel : —</span>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <div class="card-head">
+          <strong>Axial</strong>
+          <span id="lbl-z">Z = —</span>
+        </div>
+        <div class="canvas-box">
+          <canvas id="cv-axial"></canvas>
+          <span class="orient top">A</span>
+          <span class="orient bottom">P</span>
+          <span class="orient left">D</span>
+          <span class="orient right">G</span>
+        </div>
+        <input id="sl-z" type="range" min="0" max="1" value="0">
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <strong>Coronal</strong>
+          <span id="lbl-y">Y = —</span>
+        </div>
+        <div class="canvas-box">
+          <canvas id="cv-coronal"></canvas>
+          <span class="orient top">S</span>
+          <span class="orient bottom">I</span>
+          <span class="orient left">D</span>
+          <span class="orient right">G</span>
+        </div>
+        <input id="sl-y" type="range" min="0" max="1" value="0">
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <strong>Sagittal</strong>
+          <span id="lbl-x">X = —</span>
+        </div>
+        <div class="canvas-box">
+          <canvas id="cv-sagittal"></canvas>
+          <span class="orient top">S</span>
+          <span class="orient bottom">I</span>
+          <span class="orient left">P</span>
+          <span class="orient right">A</span>
+        </div>
+        <input id="sl-x" type="range" min="0" max="1" value="0">
+      </section>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <h2>Ce que prépare cette série</h2>
+        <p style="margin:0;">
+          Prototype minimal de visualisation tri-planaire (cliquer ou glisser sur une coupe, molette pour défiler).
+          Prochaines briques : séances de lecture d'anatomie sur coupes réelles, puis petits essais de modèles (VAE, VLM).
+          Usage purement pédagogique, hors cadre clinique.
+        </p>
+      </div>
+      <div class="info-box">
+        <h2>Données, licence &amp; citation</h2>
+        <p style="margin:0;">
+          Volume issu du jeu public <a href="https://brain-development.org/ixi-dataset/" target="_blank" rel="noopener">IXI Dataset</a>
+          (Biomedical Image Analysis Group, Imperial College London &amp; hôpitaux partenaires, subvention EPSRC GR/S21533/02, RRID:SCR_005839),
+          rééchantillonné en local (~1,875 mm isotrope, 8 bits).
+          Partagé sous licence <strong>CC BY-SA 3.0</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/ixi002_t1.js"></script>
+  <script>
+    (async function () {
+      const meta = window.IXI_VOLUMES && window.IXI_VOLUMES["IXI002-T1"];
+      const subjectLine = document.getElementById("subject-line");
+      if (!meta) {
+        subjectLine.textContent = "Erreur : données IXI002-T1 introuvables (data/ixi002_t1.js).";
+        return;
+      }
+      if (typeof DecompressionStream === "undefined") {
+        subjectLine.textContent = "Ce navigateur ne supporte pas DecompressionStream('gzip').";
+        return;
+      }
+
+      // Decode base64 + gunzip natively offline
+      const binStr = atob(meta.gzipBase64);
+      const compressed = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) compressed[i] = binStr.charCodeAt(i);
+      const ds = new DecompressionStream("gzip");
+      const decompressed = await new Response(new Blob([compressed]).stream().pipeThrough(ds)).arrayBuffer();
+      const vol = new Uint8Array(decompressed);
+
+      const [X, Y, Z] = meta.shape;
+      const state = {
+        x: Math.floor(X / 2),
+        y: Math.floor(Y / 2),
+        z: Math.floor(Z / 2),
+        contrast: 1.1,
+        brightness: 0,
+        showCross: true,
+      };
+
+      subjectLine.textContent =
+        `${meta.label} · ${meta.meta} · Grille ${X}×${Y}×${Z} (${meta.voxelSizeMm[0]} mm)`;
+
+      const slX = document.getElementById("sl-x");
+      const slY = document.getElementById("sl-y");
+      const slZ = document.getElementById("sl-z");
+      slX.max = X - 1; slX.value = state.x;
+      slY.max = Y - 1; slY.value = state.y;
+      slZ.max = Z - 1; slZ.value = state.z;
+
+      const cvAx = document.getElementById("cv-axial");
+      const cvCo = document.getElementById("cv-coronal");
+      const cvSa = document.getElementById("cv-sagittal");
+      cvAx.width = X; cvAx.height = Y;
+      cvCo.width = X; cvCo.height = Z;
+      cvSa.width = Y; cvSa.height = Z;
+
+      const ctxAx = cvAx.getContext("2d");
+      const ctxCo = cvCo.getContext("2d");
+      const ctxSa = cvSa.getContext("2d");
+
+      const lut = new Uint8Array(256);
+      function rebuildLut() {
+        const c = state.contrast;
+        const b = state.brightness;
+        for (let i = 0; i < 256; i++) {
+          let v = (i - 128) * c + 128 + b;
+          lut[i] = v < 0 ? 0 : v > 255 ? 255 : v | 0;
+        }
+      }
+
+      function idx(x, y, z) {
+        return x * Y * Z + y * Z + z;
+      }
+
+      function drawCross(ctx, w, h, u, v) {
+        if (!state.showCross) return;
+        ctx.strokeStyle = "rgba(95, 168, 255, 0.72)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(u + 0.5, 0); ctx.lineTo(u + 0.5, h);
+        ctx.moveTo(0, v + 0.5); ctx.lineTo(w, v + 0.5);
+        ctx.stroke();
+      }
+
+      function renderAxial() {
+        const img = ctxAx.createImageData(X, Y);
+        const d = img.data;
+        const z = state.z;
+        for (let v = 0; v < Y; v++) {
+          const y = Y - 1 - v;
+          for (let u = 0; u < X; u++) {
+            const x = X - 1 - u;
+            const val = lut[vol[idx(x, y, z)]];
+            const p = (v * X + u) * 4;
+            d[p] = d[p + 1] = d[p + 2] = val;
+            d[p + 3] = 255;
+          }
+        }
+        ctxAx.putImageData(img, 0, 0);
+        drawCross(ctxAx, X, Y, X - 1 - state.x, Y - 1 - state.y);
+      }
+
+      function renderCoronal() {
+        const img = ctxCo.createImageData(X, Z);
+        const d = img.data;
+        const y = state.y;
+        for (let v = 0; v < Z; v++) {
+          const z = Z - 1 - v;
+          for (let u = 0; u < X; u++) {
+            const x = X - 1 - u;
+            const val = lut[vol[idx(x, y, z)]];
+            const p = (v * X + u) * 4;
+            d[p] = d[p + 1] = d[p + 2] = val;
+            d[p + 3] = 255;
+          }
+        }
+        ctxCo.putImageData(img, 0, 0);
+        drawCross(ctxCo, X, Z, X - 1 - state.x, Z - 1 - state.z);
+      }
+
+      function renderSagittal() {
+        const img = ctxSa.createImageData(Y, Z);
+        const d = img.data;
+        const x = state.x;
+        for (let v = 0; v < Z; v++) {
+          const z = Z - 1 - v;
+          for (let u = 0; u < Y; u++) {
+            const y = u;
+            const val = lut[vol[idx(x, y, z)]];
+            const p = (v * Y + u) * 4;
+            d[p] = d[p + 1] = d[p + 2] = val;
+            d[p + 3] = 255;
+          }
+        }
+        ctxSa.putImageData(img, 0, 0);
+        drawCross(ctxSa, Y, Z, state.y, Z - 1 - state.z);
+      }
+
+      function renderAll() {
+        rebuildLut();
+        renderAxial();
+        renderCoronal();
+        renderSagittal();
+        slX.value = state.x;
+        slY.value = state.y;
+        slZ.value = state.z;
+        document.getElementById("lbl-x").textContent = `X = ${state.x + 1}/${X}`;
+        document.getElementById("lbl-y").textContent = `Y = ${state.y + 1}/${Y}`;
+        document.getElementById("lbl-z").textContent = `Z = ${state.z + 1}/${Z}`;
+        const rawVal = vol[idx(state.x, state.y, state.z)];
+        document.getElementById("voxel-readout").textContent =
+          `Voxel (${state.x}, ${state.y}, ${state.z}) · I = ${rawVal}`;
+      }
+
+      function canvasCoords(canvas, evt) {
+        const rect = canvas.getBoundingClientRect();
+        // Account for object-fit: contain inside square box
+        const scale = Math.min(rect.width / canvas.width, rect.height / canvas.height);
+        const drawW = canvas.width * scale;
+        const drawH = canvas.height * scale;
+        const offX = (rect.width - drawW) / 2;
+        const offY = (rect.height - drawH) / 2;
+        const u = Math.floor((evt.clientX - rect.left - offX) / scale);
+        const v = Math.floor((evt.clientY - rect.top - offY) / scale);
+        return [
+          Math.max(0, Math.min(canvas.width - 1, u)),
+          Math.max(0, Math.min(canvas.height - 1, v)),
+        ];
+      }
+
+      function bindPointer(canvas, onPick, onWheel) {
+        let dragging = false;
+        canvas.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          canvas.setPointerCapture(e.pointerId);
+          onPick(...canvasCoords(canvas, e));
+          renderAll();
+        });
+        canvas.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          onPick(...canvasCoords(canvas, e));
+          renderAll();
+        });
+        canvas.addEventListener("pointerup", () => { dragging = false; });
+        canvas.addEventListener("wheel", (e) => {
+          e.preventDefault();
+          onWheel(e.deltaY > 0 ? 1 : -1);
+          renderAll();
+        }, { passive: false });
+      }
+
+      bindPointer(
+        cvAx,
+        (u, v) => { state.x = X - 1 - u; state.y = Y - 1 - v; },
+        (d) => { state.z = Math.max(0, Math.min(Z - 1, state.z + d)); }
+      );
+      bindPointer(
+        cvCo,
+        (u, v) => { state.x = X - 1 - u; state.z = Z - 1 - v; },
+        (d) => { state.y = Math.max(0, Math.min(Y - 1, state.y + d)); }
+      );
+      bindPointer(
+        cvSa,
+        (u, v) => { state.y = u; state.z = Z - 1 - v; },
+        (d) => { state.x = Math.max(0, Math.min(X - 1, state.x + d)); }
+      );
+
+      slX.addEventListener("input", () => { state.x = +slX.value; renderAll(); });
+      slY.addEventListener("input", () => { state.y = +slY.value; renderAll(); });
+      slZ.addEventListener("input", () => { state.z = +slZ.value; renderAll(); });
+
+      const elC = document.getElementById("contrast");
+      const elB = document.getElementById("brightness");
+      const elCross = document.getElementById("show-cross");
+      elC.addEventListener("input", () => { state.contrast = +elC.value; renderAll(); });
+      elB.addEventListener("input", () => { state.brightness = +elB.value; renderAll(); });
+      elCross.addEventListener("change", () => { state.showCross = elCross.checked; renderAll(); });
+
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        state.x = Math.floor(X / 2);
+        state.y = Math.floor(Y / 2);
+        state.z = Math.floor(Z / 2);
+        state.contrast = 1.1; elC.value = 1.1;
+        state.brightness = 0; elB.value = 0;
+        state.showCross = true; elCross.checked = true;
+        renderAll();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

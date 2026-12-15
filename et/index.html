@@ -10,14 +10,14 @@
     <nav class="sidebar">
         <img src="../profile.webp" alt="Nicolas Dupuy" class="profile-pic">
         <h1 class="sidebar-name">Nicolas Dupuy</h1>
-        <p class="sidebar-title">Independent Researcher | PhD Computational Physics</p>
+        <p class="sidebar-title">Sõltumatu teadur | PhD arvutusfüüsikas</p>
         <ul class="nav-links">
-            <li><a href="#home">Kodune</a></li>
-            <li><a href="#work">Kuidas me töötame</a></li>
+            <li><a href="#home">Avaleht</a></li>
             <li><a href="#services">Teenused</a></li>
+            <li><a href="#about">Minust</a></li>
             <li><a href="#news">Uudised</a></li>
             <li><a href="../sudoku-3d/index.html">Sudoku 3D</a></li>
-                        <li><a href="../helsinki-tallinn/index.html">Helsingi või Tallinn</a></li>
+            <li><a href="../helsinki-tallinn/index.html">Helsingi või Tallinn</a></li>
             <li><a href="../baac/index.html">BAAC (2005–2025)</a></li>
             <li class="nav-contact-item"><a href="mailto:nicolas0dupuy@gmail.com" class="email-link">nicolas0dupuy@gmail.com</a></li>
         </ul>
@@ -27,279 +27,353 @@
         <div class="lang-selector-container">
             <select class="lang-select" onchange="if(this.value) window.location.href=this.value;">
                 <option value="../index.html">English</option>
-                    <option value="../fr/index.html">Français</option>
-                    <option value="../de/index.html">Deutsch</option>
-                    <option value="../sv/index.html">Svenska</option>
-                    <option value="" selected>Eesti</option>
-                    <option value="../fi/index.html">Suomi</option>
-                    <option value="../ru/index.html">Русский</option>
-                    <option value="../uk/index.html">Українська</option>
-                    <option value="../cs/index.html">Čeština</option>
-                    <option value="../hu/index.html">Magyar</option>
+                <option value="../fr/index.html">Français</option>
+                <option value="../de/index.html">Deutsch</option>
+                <option value="../sv/index.html">Svenska</option>
+                <option value="" selected>Eesti</option>
+                <option value="../fi/index.html">Suomi</option>
+                <option value="../ru/index.html">Русский</option>
+                <option value="../uk/index.html">Українська</option>
+                <option value="../cs/index.html">Čeština</option>
+                <option value="../hu/index.html">Magyar</option>
             </select>
         </div>
 
         <aside class="lang-note">
-            Nicolas on põnev sellest keeltest ja on neid uurinud enam kui 20 aasta jooksul. Ta soovib tõlkida oma lehti keeltesse, mida ta armastab. Ta kasutab peamiselt kohalikke keelemudele, et vähendada oma süsiniku jalajälge, kontrollib tõlkeid nii palju kui võimalik, jätkab õppimist ja palkab inimesi tõlkjaks, kui võimalik, sest nad väärivad edukat majandust.
+            Nicolas on kirglik keelehuviline ja on õppinud paljusid keeli üle 20 aasta. Ta soovis tõlkida oma lehed keeltesse, mida ta armastab. Süsinikujalajälje vähendamiseks kasutab ta peamiselt kohalikke keelemudeleid, loeb tekstid võimalusel üle, õpib edasi ning kaasab inimtõlkijaid alati, kui see on võimalik.
         </aside>
 
         <section id="home" class="active-section">
-            <div class="news-carousel-container">
-                <div class="news-carousel-header">
-                    <h3 class="news-carousel-heading">Viimased uudised</h3>
-                    <a href="#news" class="news-carousel-viewall" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">Vaata kõiki →</a>
-                </div>
-                <div class="news-carousel-wrapper">
-                    <button class="carousel-btn prev-btn" onclick="moveCarousel(-1)" aria-label="Prev">&lsaquo;</button>
-                    <div class="news-carousel-track">
-                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
-                            <div class="news-card-img-container">
-                                <img src="../images/baac_2005_2025.webp" alt="Prantsusmaa liiklusõnnetuste avalike andmete visualiseerimine aastatel 2005–2025" class="news-card-img">
-                                <span class="news-card-badge">Projekt</span>
-                            </div>
-                            <div class="news-card-content">
-                                <span class="news-card-date">2026-12-14</span>
-                                <h4 class="news-card-title">Prantsusmaa liiklusõnnetuste avalike andmete visualiseerimine aastatel 2005–2025</h4>
-                                <p class="news-card-subtitle">21 aastane BAAC-i andmete kogum, vanuse kohta normaliseeritud profiil ( INSEE) ning 2018. aasta statistiline eraldamine.</p>
-                            </div>
-                        </a>
-                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
-                            <div class="news-card-img-container">
-                                <img src="../images/webapp_museums.webp" alt="Prototüüp muuseumide jaoks" class="news-card-img">
-                                <span class="news-card-badge">Projekt</span>
-                            </div>
-                            <div class="news-card-content">
-                                <span class="news-card-date">2026-12-06</span>
-                                <h4 class="news-card-title">Prototüüp muuseumide jaoks</h4>
-                                <p class="news-card-subtitle">Eriti mõeldud Tallinn ja Helsingi jaoks.</p>
-                            </div>
-                        </a>
-                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
-                            <div class="news-card-img-container">
-                                <img src="../images/sudoku_3d.webp" alt="Proovi 3D Sudoku" class="news-card-img">
-                                <span class="news-card-badge">Projekti</span>
-                            </div>
-                            <div class="news-card-content">
-                                <span class="news-card-date">2026-12-02</span>
-                                <h4 class="news-card-title">Proovi 3D Sudoku</h4>
-                                <p class="news-card-subtitle">Lõplised väärtuste kehad, Skandalis harjutus 5.15 ja säästlik agentlik programmimine.</p>
-                            </div>
-                        </a>
-                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
-                            <div class="news-card-img-container">
-                                <img src="../images/kansallismuseo_travaux.webp" alt="Kuna Helsingi Rahvusmuuseum lõpetab renoveerimise..." class="news-card-img">
-                                <span class="news-card-badge">Laadimisel</span>
-                            </div>
-                            <div class="news-card-content">
-                                <span class="news-card-date">2026-12-01</span>
-                                <h4 class="news-card-title">Kuna Helsingi Rahvusmuuseum lõpetab renoveerimise...</h4>
-                                <p class="news-card-subtitle">...ma alustan tööga oma veebilehel.</p>
-                            </div>
-                        </a>
+            <div class="intro-cadre">
+                <h2>Teaduslik tugi &amp; andmeteadus</h2>
+                <p class="lead-text">Arvutusfüüsika doktor (Sorbonne'i ülikool), andmeteaduse õppejõud ja matemaatikaharidusega spetsialist: toetan teaduslaboreid, idufirmasid ja tehnikatiime Euroopas – asünkroonselt ja kinnitatud tulemuste alusel.</p>
+
+                <div class="mini-offers">
+                    <div class="mini-offer">
+                        <h3>1. Pidev andmetugi</h3>
+                        <p>Teie ootel andmeülesanded lahendatakse jooksvalt ilma ettemaksuta: arveldamine alles tulemuse kinnitamisel (0 €, kui tulemust ei sünni).</p>
                     </div>
-                    <button class="carousel-btn next-btn" onclick="moveCarousel(1)" aria-label="Next">&rsaquo;</button>
+                    <div class="mini-offer">
+                        <h3>2. Kaasatud teadur</h3>
+                        <p>Garanteeritud igakuine teadustöö maht pikaajalises projektis + tulemuspõhised boonused, lisaks õppetöö ja praktikantide ettevalmistus.</p>
+                    </div>
                 </div>
-                <div class="carousel-indicators">
-                    <span class="indicator-dot active" onclick="goToCarouselSlide(0)"></span>
-                    <span class="indicator-dot" onclick="goToCarouselSlide(1)"></span>
-                    <span class="indicator-dot" onclick="goToCarouselSlide(2)"></span>
+
+                <div class="action-row">
+                    <a href="#services" class="action-primary" onclick="document.querySelector('.nav-links a[href=\'#services\']').click(); return false;">Vaata teenuseid lähemalt &rarr;</a>
+                    <a href="#about" onclick="document.querySelector('.nav-links a[href=\'#about\']').click(); return false;">Taust &amp; tööviis &rarr;</a>
+                    <a href="mailto:nicolas0dupuy@gmail.com?subject=Contact">nicolas0dupuy@gmail.com</a>
                 </div>
             </div>
 
             <div class="intro-cadre">
-                <h2>Tere!</h2>
-                <p style="color: #b0b0b0; margin-bottom: 1rem;">...minu veebilehele, mis on veel ehituses — esitlus minu tööst iseseisva insenerina ja teadurina ning minu isiklikest projektidest.</p>
-                <p>Tänan teid, et külastasite minu lehte. Siin leiate:</p>
-                <ul style="margin-top: 0.4rem; margin-bottom: 1rem; padding-left: 1.4rem;">
-                    <li>minu teenused andmetete, teadusuuringute ja õpetamise valdkonnas;</li>
-                    <li>minu professionaalne ja veidi isiklik portree (ebamaks);</li>
-                    <li>minu uudiseid ja projektide esitlus.</li>
-                </ul>
-                <p>See veebileht on ehitatud koos Google'i agentilise IDE Antigravity, peamiselt Gemini 4 Hydrogen mudeliga, koos kohalike mudelitega, mille autorite ma soovitan austada: TranslateGemma ja Gemma 3 (Google), Lapa (lapa-llm, Ukraina jaoks) ja EuroLLM (EuroLLM konsortsium) meie Euroopa testide jaoks.</p>
-                <p>Ma püüan võtta keskkonnasõbraliku lähenemist, aktsepteerides tegevuse ebakujulikkust, piiramaks kaunistamist, et vältida tarbetuid tokeni tarbimisi, valides kergeid mudele, ja püüan endiselt endiselt koodida (ma õppisin arendama JavaScriptis, ja mul on isegi mälus PHP!). Aitäh teie kannatlikkuse eest — ma loodan, et teie külastus on meeldiv ja et leiate, mida otsite.</p>
-                <p style="margin-bottom: 0;"><strong>Naudi külastust! Kontakt: nicolas0dupuy@gmail.com</strong></p>
+                <h2>Projektid &amp; prototüübid</h2>
+                <div class="home-project-list">
+                    <a href="../baac/index.html" class="home-project-card">
+                        <div>
+                            <strong>BAAC (2005–2025) — Avalike andmete statistiline analüüs</strong>
+                            <div class="home-project-desc">21 aastat Prantsusmaa liiklusõnnetuste andmeid: keeruliste andmestike puhastamine, INSEE rahvastikupõhine normaliseerimine ja 2018. aasta statistilise murrangu analüüs.</div>
+                        </div>
+                        <span class="home-project-arrow">&rarr;</span>
+                    </a>
+
+                    <a href="../sudoku-3d/index.html" class="home-project-card">
+                        <div>
+                            <strong>Sudoku 3D (8×8×8) — Rakenduslik algebra &amp; kiire genereerimine</strong>
+                            <div class="home-project-desc">3D-ruudustiku generaator lõplike korpuste abil (mitte backtracking), puhtas HTML/JS-is ilma väliste sõltuvusteta.</div>
+                        </div>
+                        <span class="home-project-arrow">&rarr;</span>
+                    </a>
+
+                    <a href="../helsinki-tallinn/index.html" class="home-project-card">
+                        <div>
+                            <strong>Helsingi või Tallinn — Kultuuriviktoriin &amp; pildianalüüs</strong>
+                            <div class="home-project-desc">Avatud prototüüp muuseumidele (40+ vaba teost) matemaatilise värvipaleti eraldamisega histogrammi põhjal ja iseseisva küsimuste generaatoriga.</div>
+                        </div>
+                        <span class="home-project-arrow">&rarr;</span>
+                    </a>
+                </div>
             </div>
 
-            <h3 style="margin-top: 2rem;">Isiklikud projektid</h3>
-            <a href="../sudoku-3d/index.html" class="project-card-simple">
-                <div>
-                    <strong>Sudoku 3D</strong>
-                    <div style="font-size: 0.9rem; color: #b0b0b0;">Esimese projekti tulemas selles kaustas.</div>
-                </div>
-                <span>&rarr;</span>
-            </a>
-            <a href="../helsinki-tallinn/index.html" class="project-card-simple" style="margin-top: 0.75rem;">
-                <div>
-                    <strong>Helsingi või Tallinn</strong>
-                    <div style="font-size: 0.9rem; color: #b0b0b0;">Värvi- ja muuseumiviktoriin enam kui 40 vabakasutuses teosega.</div>
-                </div>
-                <span>&rarr;</span>
-            </a>
-            <a href="../baac/index.html" class="project-card-simple" style="margin-top: 0.75rem;">
-                <div>
-                    <strong>BAAC (2005–2025)</strong>
-                    <div style="font-size: 0.9rem; color: #b0b0b0;">Liiklusõnnetused Prantsusmaal (2005–2025): kumulatiivne ja vanuseprofiil.</div>
-                </div>
-                <span>&rarr;</span>
-            </a>
-        </section>
-
-                <section id="work">
             <div class="intro-cadre">
-                <h2>Kuidas me töötame</h2>
-                <p>Kas soovite koostööd? Aitäh teie usu eest! Siin on meie koostöö põhireegid 4 osas.</p>
+                <h2>Viimased uudised</h2>
+                <div class="home-news-grid">
+                    <a href="#news" class="home-news-item" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                        <img src="../images/baac_2005_2025.webp" alt="BAAC 2005–2025" class="home-news-thumb">
+                        <div class="home-news-body">
+                            <span class="home-news-date">2026-12-14</span>
+                            <h3>Liiklusõnnetused Prantsusmaal (2005–2025)</h3>
+                            <p>21 aastat BAAC andmeid, INSEE vanuseprofiilid ja 2018. aasta murrang.</p>
+                        </div>
+                    </a>
 
-                <div class="services-two-cols">
-                    <div class="service-col-box">
-                        <h3>Kuidas ma teid aidan</h3>
-                        <p>Ma olen teie meeskonnade kõrval iseseisva, väliselt toetuse kujul.</p>
-                        <p>Ma aitab teil teha rohkem asjakirja ülesandeid asjakirja viisil.</p>
-                        <p>Ma võtan aeg-ajalt sprintide vastu, sõltuvalt sellest, kas ma suudan tagada kvaliteetset tööd.</p>
-                        <p>Ma soovin tasakaalustatud süsteemi, mis aitab teil riskide vähendada (väike või null hind, kui ma ei tooda väärtust) ja vastupidiselt, mis annab mulle suurepärast tasust, kui tulemised toovad teile suuri kasu.</p>
-                        <p>Ma soovin pikaajalist koostööd, et ma saaksin aidata teil, kui teil on keerulised ülesanded, mis nõuavad pidevat tähelepanu või sügavat mõtlemist.</p>
-                        <p>Ma aidan ka lihtsamates ülesannetes, nagu andmete puhastamine või andmete kogumine.</p>
-                    </div>
+                    <a href="#news" class="home-news-item" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                        <img src="../images/webapp_museums.webp" alt="Helsinki & Tallinn" class="home-news-thumb">
+                        <div class="home-news-body">
+                            <span class="home-news-date">2026-12-06</span>
+                            <h3>Interaktiivne viktoriin muuseumidele</h3>
+                            <p>Avatud prototüüp Tallinna ja Helsingi jaoks koos küsimuste generaatoriga.</p>
+                        </div>
+                    </a>
 
-                    <div class="service-col-box">
-                        <h3>Integreerimine teie meeskonnaga</h3>
-                        <p>Kuigi ma jään ettevõtte väljaspool, ma püüan olla hea kolleeg – olema saadaval ja tähelepanelik.</p>
-                        <p>Ma töötan peamiselt eraldi, sest mul on autismi. Mul pole piisavalt energiat pikkade ühiste kohtumiste jaoks, kuid ma ei katkesta neid täielikult.</p>
-                        <p>Mul meeldib kahepoolne vahetamine, nii õppimine kui ka õpetamine. Ma teen oma ülesandeid, ja mul on hea meel, et ma saan ka kolleegi oma ülesannetes aidata, osaleda teie seminarides, kui ma saan, ning kohtuda teiega isiklikult, et me saaksime teineteise paremini teada – nagu oleksin teie meeskonnas täielikult osa.</p>
-                        <p>Mul meeldib hoida rahvusvahelise dimensiooni, mis väljendub mu huvis keelte vastu. Ma saan teie esindada välismaal, näiteks Prantsusmaal, või vastupidi, teistes riikides, mida ma hästi tunnen, ja reisida teie eest.</p>
-                        <p>Ma saan teie esindada ka akadeemilistes ringides, või aidata teie teadustöö praktilises rakenduses, kui te olete teadlased.</p>
-                    </div>
-
-                    <div class="service-col-box">
-                        <h3>Minu eesmärgid & soovud</h3>
-                        <p>Ma otsin vabadust ja organisatsioonilist mugavust, samas kui olen valmis vajalikke kompromisse tegema. Ma tahan leida ideaalne tööviis, mis vastab minu vajadustele autistina, ilma et see piiraks minu kolleegide töö.</p>
-                        <p>Ma tahan varieerida ülesandeid, mis on nii formaalsed, kasulikud, rahulustavad kui ka mõjukad. Ma tahan lahendada mitmesuguseid vajadusi ja saada neilt mitmesuguseid eeliseid.</p>
-                        <p>Ma tahan anda aega mitmete valdkondade uurimiseks, ilma et see oleks vajadus. Ma tegeleda põhiliselt füüsika ja matemaatika uurimisega, kui hobist, ilma et ma sooviks oma nime teha, samas kui ma tegeleda saan ka rakenduslikud valdkonnad, nagu kvantitatiivne finants või digitaalsed pildistamise meetodid, kus ma loodan, et saan oma karjääri.</p>
-                    </div>
-
-                    <div class="service-col-box">
-                        <h3>Hinn ja läbipaistvus</h3>
-                        <p>Me avalikalt määravad oma hinnasummad igal projektil alguses.</p>
-                        <p>Ma olen tähelepanelik mitmesuguste finantsolukordade suhtes, mis võivad tekkida. Me soovime luua kestliku lahenduse nii teie ettevõtte kui ka minu jaoks, et minu abi oleks tõhusalt kasutatav.</p>
-                        <p>Me hindame objektiivselt ülesannete väärtust, samuti performaadi skaalat, koos kõikide muude teguritega, mis seda võivad muuta – alustades kiireloomulisusega.</p>
-                        <p>Me eraldame potentsiaalselt kasulikke ülesandeid, kus ma saan teid märkimisväärselt aidata. Need võimaldavad mul avalikkuse huvide jaoks töötada või isiklikult õppida (mul pole huvi luksuslikke vahendeid, vaid väga kallid matemaatika raamatud – jah!).</p>
-                    </div>
+                    <a href="#news" class="home-news-item" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                        <img src="../images/sudoku_3d.webp" alt="Sudoku 3D" class="home-news-thumb">
+                        <div class="home-news-body">
+                            <span class="home-news-date">2026-12-02</span>
+                            <h3>3D-Sudoku</h3>
+                            <p>Lõplikud korpused, Skandalise ülesanne 5.15 ja säästlik agentne koodimine.</p>
+                        </div>
+                    </a>
                 </div>
 
-                <ul style="padding-left: 1.4rem; margin-bottom: 0.9rem;">
-                    <li><strong>Ohutus & AI</strong>: Ma kasutan AI-tööriistu, keskendudes ohutusele ja ökoloogilisele vastutusele. Ma kontrollin iga väljundit hoolikalt, ja teie andmeid ei edastata (otse või vahendi kaudu) mudelitele, mis on isoleeritud minu kohalikul masinal.</li>
-                    <li><strong>Rahastamine & läbipaistvus</strong>: Me väldime administraatorite ülalpidamist, kasutades ühise ettevõtte (portage salarial / EoR) kaudu, piirame koosolemeid vajaliku peale, ja hoiate teineteist läbipaistvalt teadavas, kui tekivad ootamatud probleemid.</li>
-                </ul>
-                <p style="margin-bottom: 0;"><strong>Teie peamised pakkumised leiate 'Teenused' osast, ja ma olen juba valmis aidata!</strong></p>
+                <p class="home-colophon">Staatiline veebileht (puhas HTML/CSS, ilma jälgijate ja väliste sõltuvusteta), loodud säästlikult Gemini ja kohalike Gemma mudelite abil.</p>
             </div>
         </section>
 
-                <section id="services">
+        <section id="services">
             <div class="intro-cadre">
-                <h2>Teenused</h2>
-                <p>Ma kirjutan oma teenuste pakkumise kohta hiljem detailsemalt; samas, lase mul välja selgitada peamised valdkonnad. Palun võtke minuga ühendust vajaduste korral: (<a href="mailto:nicolas0dupuy@gmail.com" style="color: #82b1ff;">nicolas0dupuy@gmail.com</a>)</p>
+                <h2>Teenused — Teaduslik tugi &amp; andmeteadus</h2>
+                <p class="lead-text">Töötan iseseisva välise partnerina teie andmetöötluse ning numbriliste ja matemaatiliste ülesannete kallal – asünkroonselt ja kinnitatud tulemuste alusel tasustatuna.</p>
+                <p class="trust-line">PhD arvutusfüüsikas (kvant-Monte Carlo) · Puhas matemaatika (Sorbonne) · Stanford CS236 · Konfidentsiaalseid või avaldamata andmeid töödeldakse ainult lokaalselt isoleeritud masinas.</p>
 
-                <div class="services-two-cols">
-                    <div class="service-col-box">
-                        <h3>Andme- ja digitaalsed keskkonnad</h3>
-                        <p><strong>Andmeteadus</strong>: alates andmete esialgsest kogumisest ja puhastamisest kuni analüüsi, numbriliste mudelite, masinõppe ja hüpoteeside testimiseni.</p>
-                            <p><strong>Agentide arendamine ja generatiivsed mudelid</strong>: kohalike või pilvega ühned agentide töövoode, sealhulgas LLM töövoode, pildi ja videotöövoode (ComfyUI) ning sügavõppe arendamine. Ma pannes erilist rõhku teie juhendamisele, et vähendada keskkonna mõju.</p>
-                            <p><strong>Google Cloud (GCP) keskkonnad</strong>: Google Cloud Platform keskkondade seadmine andmete analüüsi, masinõppe ja BI jaoks.</p>
-                    </div>
+                <div class="offers-grid">
+                    <article class="offer-card">
+                        <h3>1. Pidev andmetugi</h3>
+                        <ul class="offer-list">
+                            <li>Lahendan jooksvalt teie ootel andmeülesandeid: andmekogumine, puhastamine, analüüs, modelleerimine, pilvetaristu jms.</li>
+                            <li>Vähendan tööjärge vastavalt oma saadavusele, sihiks konkreetne kasu iga tulemuse juures.</li>
+                            <li>Ettemaksu pole: arveldamine toimub ainult kokkulepitud tulemuste kinnitamisel (0 €, kui tulemust ei sünni).</li>
+                            <li><strong>Boonus:</strong> Otsin teie andmetest süsteemselt parendus- ja väärtusvõimalusi ning annan neist teile teada.</li>
+                        </ul>
+                        <div class="offer-footnote">
+                            Kohandatud tingimused inkubaatoritele ja varajase faasi idufirmadele. <a href="mailto:nicolas0dupuy@gmail.com?subject=Ongoing%20Data%20Support">Võtke ühendust</a>.
+                        </div>
+                    </article>
 
-                    <div class="service-col-box">
-                        <h3>Uurimine, Matemaatika ja Opetamine</h3>
-                        <p><strong>Matemaatiline abi</strong>: Numbriliste meetodite arendamine arvandite nägemises, meditsiini pildistamises, signaalide töötlemises, kvantitatiivses finantsis ja genereerivas mudelis...</p>
-                            <p><strong>Teadustöö</strong>: Abistamine bibliograafilises uuringutes ja kirjanduse sünteesis.</p>
-                            <p><strong>Opetamisvahendid</strong>: Abistamine teadusalaste ja digitaalsete valdkondade ülikooli ja professionaalsete kursuste materjalide valmistamises.</p>
-                        <p><strong>Internide integratsiooni ettevalmistamine</strong>: Ma valmistun tegevust ette, et internid saaksid oma praktilise tööd alustada, keskendudes sellistele ülesannetele, mida soovite nende tegevust hindada. Ma katkan nii matemaatilisi kui ka tehnilisi aluseid anditeaduslikus ja masinõppe valdkonnas.</p>
-                    </div>
+                    <article class="offer-card">
+                        <h3>2. Kaasatud teadur</h3>
+                        <ul class="offer-list">
+                            <li>Tagan teie projektile pühendatud minimaalse igakuise teadustöö mahu.</li>
+                            <li>Lepime kokku teie meeskonnale või laborile jõukohase kuupõhise baasi ning selgetel edukriteeriumidel põhineva boonusskaala.</li>
+                            <li><strong>Boonus:</strong> Juhin tähelepanu sobivatele ülikooli ja ettevõtte koostöövõimalustele (peamiselt Euroopas).</li>
+                        </ul>
+                        <div class="offer-footnote">
+                            Tugi õppetööle ning praktikantide teoreetiline ja tehniline ettevalmistus, et vabastada teadurite aega ja tõsta praktika kvaliteeti. <a href="mailto:nicolas0dupuy@gmail.com?subject=On-Demand%20Researcher">Võtke ühendust</a>.
+                        </div>
+                    </article>
                 </div>
 
-                <h3>Akadeemiline taust (ülevaade)</h3>
-                <p>Ma kirjutan oma akadeemilise teekonna kohta hiljem lähemalt. Praegu on siin kiire ülevaade:</p>
-                <ul style="padding-left: 1.4rem; margin-bottom: 1rem;">
-                    <li>Mul on füüsika doktorikraad, erialas kvantravimismõtlemise meetodid;</li>
-                    <li>Mul on ka bakalaurealit pure matemaatikas Sorbonnes (nagu 4. aastal, koos École Normale Supérieure'i tudengitega, keda ma väga austan);</li>
-                    <li>Mul on umbes 25 aasta pikkune erinevate, isegi keeruliste, post-gümnaasiumi kogemus – kõige relevantsem on Stanford'i CS236 Deep Generative Models, mille ma õppisin 2021. aastal, just enne ChatGPT'i ilmumist. Mul on ka palju keeli, mis on mu huvi, kuigi nende mainimine ei ole mulle kasulik, sest ma harjun, et neid kasutada suuremas põnevusega, mitte ainult pädevusega.</li>
-                </ul>
+                <p class="contact-line">
+                    Lihtsaks esmaseks aruteluks – olgu tegu üksikülesande või mitmekuulise projektiga – kirjutage mulle paar rida aadressil <a href="mailto:nicolas0dupuy@gmail.com?subject=Services">nicolas0dupuy@gmail.com</a> koos konteksti ja oodatud tulemusega.
+                </p>
+            </div>
 
-                <h3>Mõtlemisviis</h3>
-                <ul style="padding-left: 1.4rem; margin-bottom: 0;">
-                    <li>Ma usun, et olen midagi, millega olen tegelemis, kuigi ma ei tea, mis, ja ma ei otsi tunnust. Ma tahan lihtsalt aidata, tuues mis tahes kasulikku asju, olgu see asjakohane või mitte.</li>
-                    <li>Mul on ego, aga ma seda kõrvale pannen, ja mul on parem pidevalt õppida, kuni ma saan surmaga, kui lihtsalt saada tunnust.</li>
-                    <li>Ma ei otsi kõrgeid palganumbreid ega kõrgeid päevapalgasid. Ma ei keela neid! Aga ma prioriteedin hea töö tegemise ja aja võtmist: me hindame missioone realiseeritud väärtuse järgi, kooskõlas, et kokku leppida, mille järgi väärtust mõõta. Ma pean oma tööd ainult õigeks, kui sa saavutad oma raha eest väärtust.</li>
-                    <li>Ma töötan peamiselt ise, aga ma hoolen oma kolleegide ja nende heaolu üle. Ma olen ka seal, et aidata neid ja jagada oma kogemusi, kui need on kasulikud!</li>
+            <div class="intro-cadre">
+                <h2>Kuidas alustame</h2>
+                <ol class="steps-list">
+                    <li><strong>Lühike sõnum:</strong> kirjeldate vajadust paari reaga e-kirjas.</li>
+                    <li><strong>Kirjalik raamistik (1–2 lk):</strong> lepime kokku hindamiskriteeriumid, ajahorisondi või tempo, tasu ning konfidentsiaalsuse ja õiguste üleandmise.</li>
+                    <li><strong>Korratav tarne:</strong> dokumenteeritud kood ja kontrollitavad tulemused; arveldamine vastavalt kokkuleppele (kinnitatud tulemuse järgi või kuubaas + boonused arvelduspartneri / EoR kaudu).</li>
+                </ol>
+            </div>
+
+            <div class="intro-cadre">
+                <h2>Toetusvaldkonnad</h2>
+                <div class="skills-cols">
+                    <div>
+                        <h3>Andmed &amp; teadusarvutused</h3>
+                        <ul>
+                            <li>Andmestike korrastamine, audit ja statistiline analüüs</li>
+                            <li>Masinõpe, arvutinägemine, signaalitöötlus</li>
+                            <li>Korratavad lokaalsed töövood või pilvekeskkonnad (GCP), Python ja süvaõpe</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Matemaatika, teadus &amp; õpetamine</h3>
+                        <ul>
+                            <li>Numbrilised meetodid, optimeerimine, pildianalüüs ja arvutusfüüsika</li>
+                            <li>Sihipärane kirjandusülevaade ja kriitiline süntees</li>
+                            <li>Teoreetiline ja tehniline ettevalmistus enne praktikat</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="intro-cadre">
+                <h2>Minust — Taust &amp; pädevused</h2>
+                <p class="lead-text">Hariduselt arvutusfüüsik, kutsumuselt matemaatik ja andmeteaduse õppejõud – toetan tehnikatiime ja laboreid sõltumatu partnerina.</p>
+
+                <div class="cascade">
+                    <div class="cascade-step cascade-step--1">
+                        <h3>
+                            Akadeemiliselt kinnitatud pädevused
+                            <span class="info-tip info-tip--right" tabindex="0" aria-label="Details">?
+                                <span class="info-tip-box" role="tooltip">
+                                    <p><strong>Doktoritöö (2016, Sorbonne'i ülikool / IMPMC):</strong> <em>Atseenide elektronkorrelatsioonid pika ahela piiril: kvant-Monte Carlo uuring</em>.</p>
+                                    <p><strong>Maîtrise puhtas matemaatikas (Jussieu / Sorbonne):</strong> algebra &amp; Galois' teooria, üldtopoloogia, diferentsiaalarvutus, mõõdu- ja integraaliteooria, diferentsiaalvõrrandid ja -geomeetria, spektraal- ja Fourier' analüüs, dünaamilised süsteemid &amp; Lie rühmad.</p>
+                                    <p><strong>Master 2 tase:</strong> M2 SMNO (materjaliteadus ja nanoobjektid, Sorbonne) + 5. aasta matemaatika ained.</p>
+                                </span>
+                            </span>
+                        </h3>
+                        <ul class="cascade-list">
+                            <li><strong>Arvutusfüüsika</strong> — <span class="detail-muted"><a href="https://theses.fr/2016PA066143" target="_blank" rel="noopener">PhD (theses.fr)</a>, kvant-Monte Carlo meetodid.</span></li>
+                            <li><strong>Matemaatiline uurimistöö</strong> — <span class="detail-muted">Maîtrise puhtas matemaatikas + Master 2 ained.</span></li>
+                            <li><strong>Süvad generatiivmudelid</strong> — <span class="detail-muted">Stanford CS236 (Deep Generative Models).</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="cascade-step cascade-step--2">
+                        <h3>
+                            Professionaalselt kinnitatud pädevused
+                            <span class="info-tip info-tip--right" tabindex="0" aria-label="Details">?
+                                <span class="info-tip-box" role="tooltip">
+                                    <p><strong>Partnerkoolid (õpetamine):</strong> Paris School of Business, EFREI Paris, CNAM.</p>
+                                </span>
+                            </span>
+                        </h3>
+                        <ul class="cascade-list">
+                            <li><strong>Andmeteadus</strong> — <span class="detail-muted">andmetöötluse ja -analüüsi meetodite õpetamine.</span></li>
+                            <li><strong>Masinõpe, süvaõpe ja modelleerimine</strong> — <span class="detail-muted">põhimeetodite õpetamine.</span></li>
+                            <li><strong>Kvantalgoritmid</strong> — <span class="detail-muted">sissejuhatus IT-magistrantidele.</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="cascade-step cascade-step--3">
+                        <h3>Esiletõstetud &amp; süvendatavad valdkonnad</h3>
+                        <ul class="cascade-list">
+                            <li><strong>Finantsmatemaatika</strong></li>
+                            <li><strong>Meditsiinilise pildianalüüsi meetodid</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="cascade-step cascade-step--4">
+                        <h3>Kultuuriline ligipääsetavus &amp; keeled <span class="detail-muted" style="font-weight: 400; font-size: 0.88rem;">(kahaneva keeleoskuse järjekorras)</span></h3>
+                        <div class="lang-levels">
+                            <div class="lang-row">
+                                <span class="lang-level-tag">Emakeel</span>
+                                <span class="lang-names">Prantsuse</span>
+                            </div>
+                            <div class="lang-row">
+                                <span class="lang-level-tag">C1</span>
+                                <span class="lang-names">Inglise</span>
+                            </div>
+                            <div class="lang-row">
+                                <span class="lang-level-tag">B1</span>
+                                <span class="lang-names">
+                                    Vene
+                                    <span class="info-tip" tabindex="0" aria-label="INALCO">?
+                                        <span class="info-tip-box" role="tooltip">INALCO (2005–2006).</span>
+                                    </span>
+                                </span>
+                            </div>
+                            <div class="lang-row">
+                                <span class="lang-level-tag">A2 – A2+</span>
+                                <span class="lang-names">
+                                    Eesti, Saksa, Itaalia, Tšehhi, Ungari, Rootsi
+                                    <span class="info-tip info-tip--right" tabindex="0" aria-label="Details">?
+                                        <span class="info-tip-box" role="tooltip">20 aastat kirge keelte vastu, puhtalt kultuuri pärast. Eesti keel: INALCO (2019).</span>
+                                    </span>
+                                </span>
+                            </div>
+                            <div class="lang-row">
+                                <span class="lang-level-tag">Algaja</span>
+                                <span class="lang-names">Hiina, Jaapani, Ukraina</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-cadre">
+                <h2>Igapäevane koostöö</h2>
+                <div class="about-two-cols">
+                    <div class="about-col-card">
+                        <h3>Teie meeskonnaga</h3>
+                        <p>Olen kättesaadav ja tähelepanelik kolleeg ka välise partnerina. Töötan peamiselt rahulikult ja asünkroonselt, et tagada püsiv keskendumine ja põhjalik süvatöö.</p>
+                        <p>Naudin kahepoolset teadmiste jagamist: kolleegi abistamist või seminaril osalemist, et jagada oma teadmisi ja õppida teie omadelt. Eelistan pikaajalist süvenemist; sprindid on harvad ja eelnevalt kokku lepitud.</p>
+                    </div>
+
+                    <div class="about-col-card">
+                        <h3>Euroopa &amp; sild teaduse ja ettevõtluse vahel</h3>
+                        <p>Tegutsen sujuvalt Prantsusmaa ning Põhja- ja Kesk-Euroopa vahel, tundes hästi sealseid ökosüsteeme.</p>
+                        <p>Tundes nii akadeemilist kui ka tööstuskultuuri, aitan meeleldi ühendada laboreid ja ettevõtteid ning viia teadusmeetodeid praktilisse kasutusse.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-cadre">
+                <h2>Säästlik AI, turvalisus &amp; mõtteviis</h2>
+                <ul class="clean-list">
+                    <li><strong>Konfidentsiaalsus &amp; säästlik AI:</strong> kasutan AI-tööriistu hoolikalt ja keskkonnasäästlikult. Kontrollin iga väljundit ning ükski teie andmetest ei lahku minu isoleeritud kohalikust masinast.</li>
+                    <li><strong>Lihtne raamistik &amp; läbipaistvus:</strong> hoiame halduskoormuse minimaalsena (arvelduspartner või EoR) ja teavitame teineteist avatult ootamatustest.</li>
+                    <li><strong>Pikaajaline uudishimu:</strong> jätan teadlikult aega puhta matemaatika, füüsika ja oma süvendusvaldkondade uurimiseks isiklikust huvist – see toidab otseselt minu töö kvaliteeti.</li>
                 </ul>
+                <p class="closing-line">
+                    Koostöövõimaluste nägemiseks tutvuge <a href="#services" onclick="document.querySelector('.nav-links a[href=\'#services\']').click(); return false;">minu teenustega</a> või kirjutage otse aadressil <a href="mailto:nicolas0dupuy@gmail.com">nicolas0dupuy@gmail.com</a>.
+                </p>
             </div>
         </section>
 
         <section id="news">
             <h2>Uudised</h2>
+
             <article class="news-article-card" style="margin-bottom: 1.5rem;">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-14</span>
-                    <h3 style="margin: 0.4rem 0 0 0;">Prantsusmaa liiklusõnnetuste avalike andmete visualiseerimine aastatel 2005–2025</h3>
-                    <p class="news-article-subtitle">21 aastane BAAC-i andmete kogum, vanuse kohta normaliseeritud profiil ( INSEE) ning 2018. aasta statistiline eraldamine.</p>
+                    <h3 style="margin: 0.4rem 0 0 0;">Prantsusmaa avalike liiklusõnnetuste andmete visualiseerimine (2005–2025)</h3>
+                    <p class="news-article-subtitle">21 aastat BAAC andmeid, INSEE vanuseprofiilid ja 2018. aasta statistiline murrang.</p>
                 </div>
-                <img src="../images/baac_2005_2025.webp" alt="Prantsusmaa liiklusõnnetuste avalike andmete visualiseerimine aastatel 2005–2025" class="news-article-img">
+                <img src="../images/baac_2005_2025.webp" alt="BAAC 2005–2025" class="news-article-img">
                 <div class="news-article-body">
-                    <p><a href="../baac/index.html" style="color: #82b1ff; font-weight: 600;">Proovi interaktiivset visualiseerimist →</a></p>
-                    <p>Kuu kuolemasid juhtunud liiklusõnnetustes aastatel 2005–2025? On sama tõenäoline, et erinevad vanusegrupid on 2025. aastal sama haavatavad, nagu olid 2005. aastal? Need on olulised küsimused, mis aitavad suunata avalikud poliitikad parema liiklusohutuse poole.</p>
-                    <p>Avatud andmed, mille BAAC (<a href="https://www.data.gouv.fr/fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025/" target="_blank" rel="noopener" style="color: #82b1ff;">data.gouv.fr</a>) pakub, on sama rikkad ja väärtuslikud kui keerulised, ning samas sisaldavad nad palju lõksu. Selle interaktiivse vaatega pakun kokkuvõtte 21 aasta andmetest: mõne klikiga pääsete iga aasta kohta ligi detailidele, mis puuduvad 5-aastase intervalliga.</p>
-                    <p style="margin-bottom: 0;">Ärge hesitage mulle e-mail saata, kui teil on vaja teavet. Kui olete rühma pealik Prantsusmaal ja soovite kohalikke andmeid, siis need on olemas ja valmis kasutamiseks. Kui olete Prantsusmaalt väljas, olen juba planeerinud võrdsetele andmetele uuringu Euroopa põhjaosas — seega olen igale küsimusele valmis!</p>
+                    <p><a href="../baac/index.html" style="font-weight: 600;">Proovi interaktiivset visualiseerimist &rarr;</a></p>
+                    <p>Kui palju inimesi hukkus liiklusõnnetustes aastatel 2005–2025? Kas samad vanuserühmad on 2025. aastal sama haavatavad kui 2005. aastal? Need on olulised küsimused liiklusohutuse kujundamiseks.</p>
+                    <p>BAAC avalikud andmed (<a href="https://www.data.gouv.fr/fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025/" target="_blank" rel="noopener">data.gouv.fr</a>) on ühtaegu rikkad ja keerulised ning täis metoodilisi karisid. See interaktiivne vaade annab 21-aastase ülevaate: hukkunud ja raskelt vigastatud 5-aastaste vanuserühmade kaupa, INSEE demograafiline normaliseerimine ning 2018. aasta statistilise murrangu esiletõstmine.</p>
+                    <p style="margin-bottom: 0;">Omavalitsused, teadlased või andmetiimid: kirjutage julgelt, kui soovite kohalikke ülevaateid või metoodikat arutada. Väljaspool Prantsusmaad plaanin uurida ka sarnaseid Põhja-Euroopa andmestikke.</p>
                 </div>
             </article>
+
             <article class="news-article-card" style="margin-bottom: 1.5rem;">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-06</span>
-                    <h3 style="margin: 0.4rem 0 0 0;">Prototüüp muuseumide jaoks</h3>
-                    <p class="news-article-subtitle">Eriti mõeldud Tallinn ja Helsingi jaoks.</p>
+                    <h3 style="margin: 0.4rem 0 0 0;">Interaktiivne viktoriiniprototüüp muuseumidele</h3>
+                    <p class="news-article-subtitle">Loodud eelkõige Tallinna ja Helsingi jaoks.</p>
                 </div>
-                <img src="../images/webapp_museums.webp" alt="Prototüüp muuseumide jaoks" class="news-article-img">
+                <img src="../images/webapp_museums.webp" alt="Helsinki & Tallinn" class="news-article-img">
                 <div class="news-article-body">
-                    <p><a href="../helsinki-tallinn/index.html" style="color: #82b1ff; font-weight: 600;">Proovi prototüüpi siin &rarr;</a> &nbsp;·&nbsp; <a href="../helsinki-tallinn/generator.html" style="color: #82b1ff; font-weight: 600;">Ava küsimuste genereerija &rarr;</a></p>
-                    <p>Tallinn ja Helsingi on olnud minu suvised sihtkohed juba ligigi kümne aasta jooksul. Ma olen õppinud eesti keelt seitse aastat. Lisaks on nende muuseumid kohad, kuhu ma igasugune, ja ka täna sooviks, et oleksin seal.</p>
-                    <p>Tallinn ja Helsingi on lahutatud kahe kuni kolme tunni pikkusel sõidul Balti merel, ja sadamast on ühte linna muuseumi jõudmine ühiste transpordivahenditega (kuid isegi, mulle meeldib, kui ma võtan aega). See andis mulle ideid mu oma küsimuste arvestamiseks muuseumide jaoks.</p>
-                    <p>Ma olin kaua aega tahtnud muuseumide jaoks midagi luua. See töö on mõeldud olema tasuta ja lihtsasti kasutatav mitte-tehnoloogiliste inimeste jaoks, kuigi palju tööd on veel tegema. Palun, kui soovite seda oma muuseumi jaoks kohandada, andke teada, mida te vajate—ma oleks väga hea meel!</p>
-                    <p>Valitud näidised on peamiselt genereeritud AI abil (muidat, ma töötan Google Antigravityga, peamiselt Gemini 4 Hydrogeniga keskmisel režiimil, lisaks kohalike mudelitega, ja kõigepealt oma aju, püüdes vähendada oma tööst tuleneva süsiniku jalajälge), ja ma ei saanud neid ise paremini: kuigi ma armastan neid kunstiteoseid, olen ma amatöör. Ma on ka lisanud küsimuste genereerija (mis on veel parandamine—tegelikult, mida sa sooviksid, et muudaksid mugavamaks!), mille idee on, et iga muuseum võib oma töötajatega luua oma küsimused, sõltuvalt sellest, mida nad soovivad külastajatele edasi anda.</p>
-                    <p>Küsimustüüpi, mis mulle kõige rohkem meeldib (ja millega ma olen kõige rohkem tegelnud), on värvigamb – kunstiteose arvamine selle värvide järgi. Vaikimisi genereerib genereerija kolm värvi pildist, mille te saate pärast kohandada. Need värvid arvutatakse pildi värvi histogrammist, mis peegeldab kõige rohkem esinevaid värvide regioone. Ma usun tõesti, et ma saan mängida oma mängu, kus küsimused kirjutavad kunstiteadlased, ja õppida neilt palju!</p>
-                    <p style="margin-bottom: 0;">Tänapäring, ja palun tutvu ka mu ülejäänud veebisaidiga, kui soovite koos töötada!<br>Tänapäring!<br>Nicolas</p>
+                    <p><a href="../helsinki-tallinn/index.html" style="font-weight: 600;">Proovi prototüüpi &rarr;</a> &nbsp;·&nbsp; <a href="../helsinki-tallinn/generator.html" style="font-weight: 600;">Ava küsimuste generaator &rarr;</a></p>
+                    <p>Helsingi ja Tallinna muuseumide pikaajalise külastajana (peaaegu kümme aastat) lõin selle avatud kultuuridevahelise viktoriiniprototüübi, mida saavad otse kasutada ka mittetehnilised tiimid.</p>
+                    <p>Rakenduses on iseseisev generaator, mille abil saab muuseum (või selle praktikandid) luua oma kogude põhjal küsimusi. Kõige omanäolisem mängurežiim laseb teost ära arvata selle värvipaleti järgi: 3 vaikevärvi arvutatakse matemaatiliselt pildi histogrammist ning neid saab vabalt kohendada.</p>
+                    <p style="margin-bottom: 0;">Kui see prototüüp teid huvitab, panustan meeleldi osa oma ajast vabatahtlikult kultuuriasutustele: <a href="mailto:nicolas0dupuy@gmail.com?subject=Museum%20Quiz">võtke julgelt ühendust</a> , et seda koos edasi arendada, või vaadake muude vajaduste korral <a href="#services" onclick="document.querySelector('.nav-links a[href=\'#services\']').click(); return false;">minu teenuseid</a>.</p>
                 </div>
             </article>
+
             <article class="news-article-card" style="margin-bottom: 1.5rem;">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-02</span>
-                    <h3 style="margin: 0.4rem 0 0 0;">Proovi 3D Sudoku</h3>
-                    <p class="news-article-subtitle">Lõplised väärtuste kehad, Skandalis harjutus 5.15 ja säästlik agentlik programmimine.</p>
+                    <h3 style="margin: 0.4rem 0 0 0;">Proovige 3D-Sudokut</h3>
+                    <p class="news-article-subtitle">Lõplikud korpused, Skandalise ülesanne 5.15 ja säästlik agentne koodimine.</p>
                 </div>
-                <img src="../images/sudoku_3d.webp" alt="Proovi 3D Sudoku" class="news-article-img">
+                <img src="../images/sudoku_3d.webp" alt="Sudoku 3D" class="news-article-img">
                 <div class="news-article-body">
-                    <p>Siin on projekt, mille ma alustasin 3 aastat tagasi, mis jäi seisma, ja lõpetasin lõpuks, tänu agentlikule programmimisele—ja peamiselt tänu matemaatlikule harjutusele.</p>
-                    <p><a href="../sudoku-3d/index.html" style="color: #82b1ff; font-weight: 600;">Sa võid mängida siin. &rarr;</a> Siin on reeglid:</p>
-                    <ul style="padding-left: 1.4rem; margin-bottom: 0.9rem;">
-                        <li>Sul on 8×8×8 ruut.</li>
-                        <li>Igal rull 3 mõõtme pikkuses peab olema numbrid 1 kuni 8.</li>
-                        <li>Sarnaselt 2D versioonile, on siin ka 2×2×2 suurusega blokid, mis peavad igas peale numbrid 1 kuni 8.</li>
-                    </ul>
-                    <p>Kontrasti tõttu on keerukus väiksem kui klassikalises 9×9 Sudokos, sest ümbritsevate numbrite rohkus teeb tühi ruudu numbri arvamise lihtsaks. Peamine keerukus tuleneb suurest arvust ruute.</p>
-                    <p>Esite, ma tahan kiitma matemaatika professor Georges Skandalist tema suurepärase raamiku Algèbre - Agrégation Interne (Calvage et Mounet) eest: tänu harjutusele 5.15 lehel 164, sain ma oma ruutide genereerimise algoritmi taastada. Tagasi minevad meetodid ilma piirväljadeta genereerivad ruute väga aeglaselt, isegi kiirmasinil.</p>
-                    <p>Märkige, et keelmudelid saavad seda algoritmi hõlpsasti, kui te neid õigesti juhendate! Muu ajal tagasi minevad meetodid on väärt vähe, sest need on väga aeglasel.</p>
-                    <p>Lühikese sõna keskkonna kohta. Selle koodi jaoks kasutasin 15% 5-tunnist tokeni budžettist, kasutades Gemini 4 Hydrogen (medium). Kui te selgitate, et kasutada piirvälju, on sa saavutanud hea tulemuse sellega. Ma määtsin ka, et ei kasutada lisasid, et veebiliiklus oleks kerge.</p>
-                    <p>Liides on endiselt natuke võrdlemisi, ja ma olen selle eest vabandanud. Minu jaoks oli peamine ülesanne kasutada agentlikke programmeerimise vahendeid ja avastada, kuidas minuga neid kombineerida. Ma jagan seda oma näitussaal, aga ma ei soovi, et miljoneid tokeneid kasutaks väikesi kosmeetilisi muutusi. Muidugi, ma loodan, et te naudite selle avastamist!</p>
-                    <p style="margin-bottom: 0;"><strong>Palun vaata minu tulevaset Services (ja 'How we work' juba veebis). Mul on ka aeg-ajalt vaja tööd teha. Aitäh toetuse eest! — Nicolas</strong></p>
+                    <p><a href="../sudoku-3d/index.html" style="font-weight: 600;">Proovige 3D-Sudokut (8×8×8) &rarr;</a></p>
+                    <p>3D-Sudoku ruudustiku genereerimine klassikalise backtracking-meetodiga on väga aeglane isegi kiirel arvutil – ometi valivad keelemudelid vaikimisi just selle tee.</p>
+                    <p>Kasutades lõplikke korpusi (nt ülesanne 5.15 Georges Skandalise raamatust <em>Algèbre – Agrégation Interne</em>, Calvage et Mounet), suunasin agentse arenduse kasutaja jaoks hetkelise genereerimiseni puhtas HTML/JS-is ilma ühegi välise sõltuvuseta.</p>
+                    <p style="margin-bottom: 0;">Soovisin näidata oma tööviisi: matemaatilise pädevuse ja AI-tööriistade ühendamisel sünnib kiirem ja keskkonnasäästlikum kood. Oma projektide arutamiseks vaadake <a href="#services" onclick="document.querySelector('.nav-links a[href=\'#services\']').click(); return false;">minu teenuseid</a>.</p>
                 </div>
             </article>
 
             <article class="news-article-card">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-01</span>
-                    <h3 style="margin: 0.4rem 0 0 0;">Kuna Helsingi Rahvusmuuseum lõpetab renoveerimise...</h3>
-                    <p class="news-article-subtitle">...ma alustan tööga oma veebilehel.</p>
+                    <h3 style="margin: 0.4rem 0 0 0;">Kui Helsingi muuseum lõpetab oma remondi...</h3>
+                    <p class="news-article-subtitle">... alustan mina oma veebilehega.</p>
                 </div>
-                <img src="../images/kansallismuseo_travaux.webp" alt="Kuna Helsingi Rahvusmuuseum lõpetab renoveerimise..." class="news-article-img">
-                <p class="news-article-caption">Helsingi Rahvusmuuseum (Kansallismuseo), Helsingi. Foto: Mikkoau (Wikimedia Commons, CC BY-SA 4.0).</p>
+                <img src="../images/kansallismuseo_travaux.webp" alt="Kansallismuseo" class="news-article-img">
+                <p class="news-article-caption">Soome Rahvusmuuseum (Kansallismuseo), Helsingi. Foto: Mikkoau (Wikimedia Commons, CC BY-SA 4.0).</p>
                 <div class="news-article-body">
-                    <p style="margin: 0;">Ma valisin Helsingi Rahvusmuuseumi, Soome, pildi, sest ma ootan selle uuesti avamist juba aastaid, ja kui ma kirjutaksin neid ridade, on alles mõned kuud jäänud. Minu veebilehele, töö on pidepõhine, ja ma jäädan avatud, olles ise pidevalt ehituse ja taastamise all. Mõlemalt, ma soovin teid tervitada ja ma loodan, et te naudite seda!</p>
+                    <p style="margin: 0;">Valisin Soome Rahvusmuuseumi foto, sest olen selle taasavamist aastaid oodanud – nüüd on jäänud vaid mõned kuud. Minu veebileht jääb pidevasse arengusse ja on kogu aeg avatud, just nagu minagi. Tere tulemast!</p>
                 </div>
             </article>
         </section>

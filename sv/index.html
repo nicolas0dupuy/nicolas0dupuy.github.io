@@ -10,14 +10,14 @@
     <nav class="sidebar">
         <img src="../profile.webp" alt="Nicolas Dupuy" class="profile-pic">
         <h1 class="sidebar-name">Nicolas Dupuy</h1>
-        <p class="sidebar-title">Independent Researcher | PhD Computational Physics</p>
+        <p class="sidebar-title">Oberoende forskare | PhD Beräkningsfysik</p>
         <ul class="nav-links">
-            <li><a href="#home">Hemma</a></li>
-            <li><a href="#work">Hur vi arbetar</a></li>
+            <li><a href="#home">Hem</a></li>
             <li><a href="#services">Tjänster</a></li>
+            <li><a href="#about">Om mig</a></li>
             <li><a href="#news">Nyheter</a></li>
             <li><a href="../sudoku-3d/index.html">Sudoku 3D</a></li>
-                        <li><a href="../helsinki-tallinn/index.html">Helsingfors eller Tallinn</a></li>
+            <li><a href="../helsinki-tallinn/index.html">Helsingfors eller Tallinn</a></li>
             <li><a href="../baac/index.html">BAAC (2005–2025)</a></li>
             <li class="nav-contact-item"><a href="mailto:nicolas0dupuy@gmail.com" class="email-link">nicolas0dupuy@gmail.com</a></li>
         </ul>
@@ -27,279 +27,353 @@
         <div class="lang-selector-container">
             <select class="lang-select" onchange="if(this.value) window.location.href=this.value;">
                 <option value="../index.html">English</option>
-                    <option value="../fr/index.html">Français</option>
-                    <option value="../de/index.html">Deutsch</option>
-                    <option value="" selected>Svenska</option>
-                    <option value="../et/index.html">Eesti</option>
-                    <option value="../fi/index.html">Suomi</option>
-                    <option value="../ru/index.html">Русский</option>
-                    <option value="../uk/index.html">Українська</option>
-                    <option value="../cs/index.html">Čeština</option>
-                    <option value="../hu/index.html">Magyar</option>
+                <option value="../fr/index.html">Français</option>
+                <option value="../de/index.html">Deutsch</option>
+                <option value="" selected>Svenska</option>
+                <option value="../et/index.html">Eesti</option>
+                <option value="../fi/index.html">Suomi</option>
+                <option value="../ru/index.html">Русский</option>
+                <option value="../uk/index.html">Українська</option>
+                <option value="../cs/index.html">Čeština</option>
+                <option value="../hu/index.html">Magyar</option>
             </select>
         </div>
 
         <aside class="lang-note">
-            Nicolas är passionerad för språk och har studerat många av dem i mer än 20 år. Han ville översätta sina sidor till de språk han älskar. Han använder främst lokala språkmodeller för att minska sitt koldioxidavtryck, granskar så mycket som möjligt, fortsätter att lära sig och anlitar mänskliga översättare när det är möjligt, eftersom de förtjänar en blomstrande ekonomi.
+            Nicolas brinner för språk och har studerat många av dem i över 20 år. Han ville översätta sina sidor till de språk han älskar. Han använder främst lokala språkmodeller för att minska sitt koldioxidavtryck, granskar så mycket han kan, fortsätter att lära sig och anlitar mänskliga översättare när det är möjligt.
         </aside>
 
         <section id="home" class="active-section">
-            <div class="news-carousel-container">
-                <div class="news-carousel-header">
-                    <h3 class="news-carousel-heading">Senaste nyheter</h3>
-                    <a href="#news" class="news-carousel-viewall" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">Visa alla →</a>
-                </div>
-                <div class="news-carousel-wrapper">
-                    <button class="carousel-btn prev-btn" onclick="moveCarousel(-1)" aria-label="Prev">&lsaquo;</button>
-                    <div class="news-carousel-track">
-                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
-                            <div class="news-card-img-container">
-                                <img src="../images/baac_2005_2025.webp" alt="Visualisering av offentliga data om trafikolyckor i Frankrike från 2005 till 2025" class="news-card-img">
-                                <span class="news-card-badge">Projekt</span>
-                            </div>
-                            <div class="news-card-content">
-                                <span class="news-card-date">2026-12-14</span>
-                                <h4 class="news-card-title">Visualisering av offentliga data om trafikolyckor i Frankrike från 2005 till 2025</h4>
-                                <p class="news-card-subtitle">21 års data från BAAC, normaliserad profil per ålder enligt INSEE, och en statistisk förändring från 2018.</p>
-                            </div>
-                        </a>
-                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
-                            <div class="news-card-img-container">
-                                <img src="../images/webapp_museums.webp" alt="Prototyp för museer" class="news-card-img">
-                                <span class="news-card-badge">Projekt</span>
-                            </div>
-                            <div class="news-card-content">
-                                <span class="news-card-date">2026-12-06</span>
-                                <h4 class="news-card-title">Prototyp för museer</h4>
-                                <p class="news-card-subtitle">Designad främst för Tallinn och Helsingfors.</p>
-                            </div>
-                        </a>
-                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
-                            <div class="news-card-img-container">
-                                <img src="../images/sudoku_3d.webp" alt="Prova 3D Sudoku" class="news-card-img">
-                                <span class="news-card-badge">Projekt</span>
-                            </div>
-                            <div class="news-card-content">
-                                <span class="news-card-date">2026-12-02</span>
-                                <h4 class="news-card-title">Prova 3D Sudoku</h4>
-                                <p class="news-card-subtitle">Fält med ändliga dimensioner, Skandalis övning 5.15 och kostnadseffektivt agentiskt programmering.</p>
-                            </div>
-                        </a>
-                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
-                            <div class="news-card-img-container">
-                                <img src="../images/kansallismuseo_travaux.webp" alt="Eftersom det finska museet i Helsingfors avslutar sina renoveringar..." class="news-card-img">
-                                <span class="news-card-badge">Under konstruktion</span>
-                            </div>
-                            <div class="news-card-content">
-                                <span class="news-card-date">2026-12-01</span>
-                                <h4 class="news-card-title">Eftersom det finska museet i Helsingfors avslutar sina renoveringar...</h4>
-                                <p class="news-card-subtitle">...börjar jag arbeta med min webbplats.</p>
-                            </div>
-                        </a>
+            <div class="intro-cadre">
+                <h2>Vetenskapligt stöd &amp; datavetenskap</h2>
+                <p class="lead-text">Doktor i beräkningsfysik (Sorbonne Université), föreläsare i datavetenskap och utbildad matematiker: jag stöttar forskningslaboratorier, startups och teknikteam i Europa – asynkront och mot validerade resultat.</p>
+
+                <div class="mini-offers">
+                    <div class="mini-offer">
+                        <h3>1. Löpande datastöd</h3>
+                        <p>Era väntande datauppgifter hanteras löpande utan förskottsbetalning: fakturering först vid godkänd leverans (0 € om inget ger resultat).</p>
                     </div>
-                    <button class="carousel-btn next-btn" onclick="moveCarousel(1)" aria-label="Next">&rsaquo;</button>
+                    <div class="mini-offer">
+                        <h3>2. Projektforskare vid behov</h3>
+                        <p>Garanterad månatlig forskningsvolym för ett långsiktigt projekt + resultatbaserade bonusar, samt stöd för undervisning och praktikanter.</p>
+                    </div>
                 </div>
-                <div class="carousel-indicators">
-                    <span class="indicator-dot active" onclick="goToCarouselSlide(0)"></span>
-                    <span class="indicator-dot" onclick="goToCarouselSlide(1)"></span>
-                    <span class="indicator-dot" onclick="goToCarouselSlide(2)"></span>
+
+                <div class="action-row">
+                    <a href="#services" class="action-primary" onclick="document.querySelector('.nav-links a[href=\'#services\']').click(); return false;">Se tjänster i detalj &rarr;</a>
+                    <a href="#about" onclick="document.querySelector('.nav-links a[href=\'#about\']').click(); return false;">Bakgrund &amp; arbetssätt &rarr;</a>
+                    <a href="mailto:nicolas0dupuy@gmail.com?subject=Contact">nicolas0dupuy@gmail.com</a>
                 </div>
             </div>
 
             <div class="intro-cadre">
-                <h2>Välkommen...</h2>
-                <p style="color: #b0b0b0; margin-bottom: 1rem;">...till min webbplats som är under konstruktion — en presentation av mitt arbete som oberoende ingenjör och forskare, och av mina personliga projekt.</p>
-                <p>Tack för att du besöker mig. Här hittar du:</p>
-                <ul style="margin-top: 0.4rem; margin-bottom: 1rem; padding-left: 1.4rem;">
-                    <li>mina tjänster inom data science, vetenskaplig forskning och undervisning/föreläsning;</li>
-                    <li>mitt professionella och lite personliga porträtt (kommer snart);</li>
-                    <li>min nyhets- och projektsektion.</li>
-                </ul>
-                <p>Denna webbplats har skapats i tandem med hjälp av Googles agentiska IDE Antigravity, främst med Gemini 4 Hydrogen-modellen, tillsammans med lokala modeller vars författare jag vill ge kredit för ut ur respekt för deras arbete: TranslateGemma och Gemma 3 (Google), Lapa (lapa-llm, för Ukrainska) och EuroLLM (EuroLLM konsortium) för våra europeiska tester.</p>
-                <p>Jag försöker att ha ett ekologiskt ansvar genom att acceptera en viss grad av ofullkomlighet i mitt arbete, begränsa kosmetiska justeringar för att undvika onödig tokenförbrukning, välja lätta modeller och fortfarande göra ansträngningar för att koda ibland (jag har lärt mig att programmera i JavaScript och har till och med minnen av PHP!), Tack för din tålamod—jag hoppas att ditt besök är behagligt och att du hittar det du letar efter.</p>
-                <p style="margin-bottom: 0;"><strong>Njut av ditt besök! Kontakt: nicolas0dupuy@gmail.com</strong></p>
+                <h2>Projekt &amp; prototyper</h2>
+                <div class="home-project-list">
+                    <a href="../baac/index.html" class="home-project-card">
+                        <div>
+                            <strong>BAAC (2005–2025) — Statistisk analys av offentliga data</strong>
+                            <div class="home-project-desc">21 år av trafikolyckor i Frankrike: rensning av komplexa dataset, INSEE-åldersnormalisering och analys av statistikbrottet 2018.</div>
+                        </div>
+                        <span class="home-project-arrow">&rarr;</span>
+                    </a>
+
+                    <a href="../sudoku-3d/index.html" class="home-project-card">
+                        <div>
+                            <strong>Sudoku 3D (8×8×8) — Tillämpad algebra &amp; snabb generering</strong>
+                            <div class="home-project-desc">3D-rutnätsgenerator baserad på ändliga kroppar i stället för backtracking, i ren HTML/JS utan externa beroenden.</div>
+                        </div>
+                        <span class="home-project-arrow">&rarr;</span>
+                    </a>
+
+                    <a href="../helsinki-tallinn/index.html" class="home-project-card">
+                        <div>
+                            <strong>Helsingfors eller Tallinn — Kulturquiz &amp; bildanalys</strong>
+                            <div class="home-project-desc">Öppen prototyp för museer (40+ fria verk) med matematisk färgpalettextraktion via histogram och fristående frågegenerator.</div>
+                        </div>
+                        <span class="home-project-arrow">&rarr;</span>
+                    </a>
+                </div>
             </div>
 
-            <h3 style="margin-top: 2rem;">Personliga projekt</h3>
-            <a href="../sudoku-3d/index.html" class="project-card-simple">
-                <div>
-                    <strong>Sudoku 3D</strong>
-                    <div style="font-size: 0.9rem; color: #b0b0b0;">Första projektet kommer snart i den här mappen.</div>
-                </div>
-                <span>&rarr;</span>
-            </a>
-            <a href="../helsinki-tallinn/index.html" class="project-card-simple" style="margin-top: 0.75rem;">
-                <div>
-                    <strong>Helsingfors eller Tallinn</strong>
-                    <div style="font-size: 0.9rem; color: #b0b0b0;">Färg- och museiquiz med över 40 fria konstverk.</div>
-                </div>
-                <span>&rarr;</span>
-            </a>
-            <a href="../baac/index.html" class="project-card-simple" style="margin-top: 0.75rem;">
-                <div>
-                    <strong>BAAC (2005–2025)</strong>
-                    <div style="font-size: 0.9rem; color: #b0b0b0;">Trafikolyckor i Frankrike (2005–2025): kumulativt &amp; åldersprofil.</div>
-                </div>
-                <span>&rarr;</span>
-            </a>
-        </section>
-
-                <section id="work">
             <div class="intro-cadre">
-                <h2>Hur vi arbetar</h2>
-                <p>Överväger du ett samarbete? Tack för din förtroende! Här är grunderna för vårt samarbete i 4 delar.</p>
+                <h2>Senaste nytt</h2>
+                <div class="home-news-grid">
+                    <a href="#news" class="home-news-item" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                        <img src="../images/baac_2005_2025.webp" alt="BAAC 2005–2025" class="home-news-thumb">
+                        <div class="home-news-body">
+                            <span class="home-news-date">2026-12-14</span>
+                            <h3>Trafikolyckor i Frankrike (2005–2025)</h3>
+                            <p>21 år av BAAC-data, INSEE-normaliserade åldersprofiler och skiftet 2018.</p>
+                        </div>
+                    </a>
 
-                <div class="services-two-cols">
-                    <div class="service-col-box">
-                        <h3>Hur jag kan hjälpa dig</h3>
-                        <p>Jag agerar som en oberoende extern resurs tillsammans med dina team.</p>
-                        <p>Jag hjälper till att få fler icke-akuta uppgifter utförda asynkront.</p>
-                        <p>Jag accepterar ibland sprintar beroende på min förmåga att upprätthålla högkvalitativt arbete.</p>
-                        <p>Jag strävar efter ett balanserat system som minskar dina risker i början (minimal eller noll kostnad om jag inte bidrar med värde) och, å andra sidan, belönar mig kraftigt när resultaten ger betydande fördelar för dig.</p>
-                        <p>Jag prioriterar det långsiktiga, så att jag kan använda min förmåga att hantera kognitivt krävande uppgifter som kräver kontinuerlig uppmärksamhet eller djup resonemang.</p>
-                        <p>Jag hjälper också med enklare uppgifter som datarensning eller datainsamling.</p>
-                    </div>
+                    <a href="#news" class="home-news-item" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                        <img src="../images/webapp_museums.webp" alt="Helsinki & Tallinn" class="home-news-thumb">
+                        <div class="home-news-body">
+                            <span class="home-news-date">2026-12-06</span>
+                            <h3>Interaktivt quiz för museer</h3>
+                            <p>Öppen prototyp för Tallinn och Helsingfors med frågegenerator.</p>
+                        </div>
+                    </a>
 
-                    <div class="service-col-box">
-                        <h3>Integration med ditt team</h3>
-                        <p>Även om jag förblir extern till företaget, strävar jag efter att vara en bra kollega – tillgänglig och uppmärksam.</p>
-                        <p>Jag arbetar huvudsakligen isolerat eftersom jag är autistisk. Jag har låg uthållighet för långa sociala möten, även om jag inte avstår från dem helt och hållet.</p>
-                        <p>Jag uppskattar tvåvägsutbyte, både lärande och undervisning. Jag utför mina egna uppgifter, och jag är lika glad att hjälpa en kollega med deras, delta i era seminarier när jag kan, och besöka er personligen för att lära känna varandra bättre – som om jag var fullt en del av ert team.</p>
-                        <p>Jag gillar att bevara en internationell dimension, som återspeglas i min passion för språk. Jag kan representera er från utlandet mot Frankrike, eller tvärtom i länder jag känner väl, och resa på era vägnar.</p>
-                        <p>Jag kan också representera er i akademiska kretsar, eller hjälpa till att förvandla era forskning till praktiska tillämpningar om ni är forskare.</p>
-                    </div>
-
-                    <div class="service-col-box">
-                        <h3>Mina mål & önskemål</h3>
-                        <p>Jag söker frihet och en bekväm organisationsstruktur samtidigt som jag accepterar nödvändiga kompromisser. Jag vill hitta ett idealiskt sätt att arbeta som tillgodoser mina behov som en person med autism utan att begränsa mina samarbetspartners.</p>
-                        <p>Jag vill variera arbetsuppgifter mellan uppgifter som är både givande och lönsamma, men också meningsfulla och med stor påverkan. Jag vill möta olika behov och dra nytta av dem.</p>
-                        <p>Jag vill ha tid att studera många områden utan att det är nödvändigt i mitt arbete. Jag studerar grundläggande fysik och matematik som en hobby, utan att ha förhoppningen om att bli känd, och även tillämpade områden som kvantitativ finans eller metoder för digital bildbehandling, där jag hoppas kunna bygga en karriär.</p>
-                    </div>
-
-                    <div class="service-col-box">
-                        <h3>Prissättning och transparens</h3>
-                        <p>Vi fastställer våra prissatser öppet i början av varje uppdrag.</p>
-                        <p>Jag är uppmärksam på de varierande ekonomiska situationer som kan uppstå. Vi strävar efter en hållbar lösning som gynnar både ditt företag och mitt, så att mitt stöd kan användas effektivt.</p>
-                        <p>Vi bedömer objektivt värdet av de tilldelade uppgifterna, tillsammans med en prestationsskala, samt alla faktorer som kan påverka den—med början med brådskande behov.</p>
-                        <p>Vi identifierar potentiellt lönsamma uppgifter där jag kan hjälpa dig på ett meningsfullt sätt. Det gör att jag kan balansera arbete med samhällsnytt eller personlig studier (jag är inte intresserad av dyra klockor, men väldigt dyra matematikböcker—ja!).</p>
-                    </div>
+                    <a href="#news" class="home-news-item" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                        <img src="../images/sudoku_3d.webp" alt="Sudoku 3D" class="home-news-thumb">
+                        <div class="home-news-body">
+                            <span class="home-news-date">2026-12-02</span>
+                            <h3>3D-Sudoku</h3>
+                            <p>Ändliga kroppar, uppgift 5.15 av Skandalis och sparsam agentisk kodning.</p>
+                        </div>
+                    </a>
                 </div>
 
-                <ul style="padding-left: 1.4rem; margin-bottom: 0.9rem;">
-                    <li><strong>Säkerhet & AI</strong>: Jag använder AI-verktyg med fokus på säkerhet och miljöansvar. Jag verifierar noggrant varje resultat, och ingen av dina data överförs (direkt eller indirekt) till modeller som inte är isolerade på min lokala maskin.</li>
-                    <li><strong>Ramverk & transparens</strong>: Vi håller administrativa kostnader nere genom ett underbolag (portage salarial / EoR), begränsar möten till det som är nödvändigt och informerar varandra transparent om eventuella oväntade problem.</li>
-                </ul>
-                <p style="margin-bottom: 0;"><strong>Du hittar mina huvudsakliga erbjudanden i sektionen 'Services', och jag är redan redo att hjälpa!</strong></p>
+                <p class="home-colophon">Statisk webbplats (ren HTML/CSS, inga spårare eller externa beroenden), sparsamt byggd med en mix av Gemini och lokala Gemma-modeller.</p>
             </div>
         </section>
 
-                <section id="services">
+        <section id="services">
             <div class="intro-cadre">
-                <h2>Tjänster</h2>
-                <p>Jag kommer att beskriva mina tjänster i större detalj i framtiden; tills dess, låt mig sammanfatta de huvudsakliga områdena. Kontakta mig gärna för behov inom: (<a href="mailto:nicolas0dupuy@gmail.com" style="color: #82b1ff;">nicolas0dupuy@gmail.com</a>)</p>
+                <h2>Tjänster — Vetenskapligt stöd &amp; datavetenskap</h2>
+                <p class="lead-text">Jag arbetar som självständig extern resurs med era datauppgifter samt numeriska och matematiska problem – asynkront och med ersättning kopplad till validerade resultat.</p>
+                <p class="trust-line">PhD i beräkningsfysik (Quantum Monte Carlo) · Ren matematik (Sorbonne) · Stanford CS236 · Konfidentiella eller opublicerade data behandlas uteslutande lokalt på en isolerad maskin.</p>
 
-                <div class="services-two-cols">
-                    <div class="service-col-box">
-                        <h3>Data & Digitala Miljöer</h3>
-                        <p><strong>Data science</strong>: från initial datainsamling och rensning till analys, numerisk modellering, maskininlärning och hypotesprövning.</p>
-                            <p><strong>Agentutveckling & generativa modeller</strong>: byggande av lokala eller molnbundna agentpipelines, inklusive LLM-flöden, bild- och videopipelines (ComfyUI) och djupinlärningsutveckling. Jag lägger stor vikt vid att guida dig mot energieffektivitet för att minimera miljöpåverkan.</p>
-                            <p><strong>Google Cloud (GCP) miljöer</strong>: Konfigurera Google Cloud Platform-miljöer för dataanalys, maskininlärning och BI.</p>
-                    </div>
+                <div class="offers-grid">
+                    <article class="offer-card">
+                        <h3>1. Löpande datastöd</h3>
+                        <ul class="offer-list">
+                            <li>Jag tar hand om era väntande datauppgifter löpande: insamling, rensning, analys, modellering, molninfrastruktur m.m.</li>
+                            <li>Jag betar av eftersläpningar i takt med min tillgänglighet, med fokus på konkret nytta i varje leverans.</li>
+                            <li>Ingen förskottsbetalning: fakturering endast vid godkännande av avtalade resultat (0 € om inget lyckas).</li>
+                            <li><strong>Bonus:</strong> Jag håller aktivt utkik efter förbättrings- och värdepotential i era data och flaggar den för er.</li>
+                        </ul>
+                        <div class="offer-footnote">
+                            Anpassade villkor för inkubatorer och tidiga startups. <a href="mailto:nicolas0dupuy@gmail.com?subject=Ongoing%20Data%20Support">Kontakta mig</a>.
+                        </div>
+                    </article>
 
-                    <div class="service-col-box">
-                        <h3>Forsknings-, Matematik- och Undervisningsrelaterat</h3>
-                        <p><strong>Matematisk hjälp</strong>: Utveckla numeriska metoder inom datorseende, medicinsk bildbehandling, signalbehandling, kvantitativ finans och generativa modeller...</p>
-                            <p><strong>Vetenskaplig övervakning</strong>: Hjälp med litteraturforskning och litteratursyntes.</p>
-                            <p><strong>Undervisningsmaterial</strong>: Hjälp med att skapa universitets- och professionella kursmaterial inom vetenskapliga och digitala områden.</p>
-                        <p><strong>Förberedelse för praktikantens introduktion</strong>: Jag förbereder den teoretiska grunden innan praktikanterna anländer så att de kan fokusera på de uppgifter som du vill bedöma dem på. Jag täcker både matematiska och tekniska grunder inom data science och maskininlärning.</p>
-                    </div>
+                    <article class="offer-card">
+                        <h3>2. Projektforskare vid behov</h3>
+                        <ul class="offer-list">
+                            <li>Jag garanterar en minsta månatlig forskningsvolym tillägnad ert projekt.</li>
+                            <li>Vi sätter en rimlig månadsbas för ert team eller laboratorium samt en bonusmodell kopplad till tydliga framgångskriterier.</li>
+                            <li><strong>Bonus:</strong> Jag tipsar om relevanta samverkansmöjligheter mellan universitet och näringsliv (främst i Europa).</li>
+                        </ul>
+                        <div class="offer-footnote">
+                            Stöd vid undervisningsuppdrag samt teoretisk och teknisk förberedelse för praktikanter, för att frigöra forskartid och höja praktikens kvalitet. <a href="mailto:nicolas0dupuy@gmail.com?subject=On-Demand%20Researcher">Kontakta mig</a>.
+                        </div>
+                    </article>
                 </div>
 
-                <h3>Akademisk bakgrund (översikt)</h3>
-                <p>Jag kommer att beskriva min akademiska resa mer i detalj senare. Under tiden, här är en snabb sammanfattning:</p>
-                <ul style="padding-left: 1.4rem; margin-bottom: 1rem;">
-                    <li>Jag har en doktorsexamen i fysik, med specialisering i kvant Monte Carlo-metoder;</li>
-                    <li>Jag har också studerat ren matematik genom det 4:e året vid Sorbonne (med anknytning till de som studerade på École Normale Supérieure, vilka jag har stor respekt för);</li>
-                    <li>Jag har över 25 års varierande, till och med kaotisk, erfarenhet efter gymnasiet – den mest relevanta att nämna är CS236 Deep Generative Models från Stanford, som jag tog online år 2021, precis innan ChatGPT dök upp. Jag har också många språk, vilket är mitt intresse, även om jag inte vill hylla dem för mycket eftersom jag praktiserar dem med mer entusiasm än fullständig behärskning.</li>
-                </ul>
+                <p class="contact-line">
+                    För ett enkelt första samtal – vare sig det gäller en enstaka uppgift eller ett flermånadersprojekt – skriv några rader till <a href="mailto:nicolas0dupuy@gmail.com?subject=Services">nicolas0dupuy@gmail.com</a> med sammanhang och önskat resultat.
+                </p>
+            </div>
 
-                <h3>Attityd</h3>
-                <ul style="padding-left: 1.4rem; margin-bottom: 0;">
-                    <li>Jag är förmodligen expert på något, även om jag inte vet vad, och jag söker inte efter erkännande. Jag vill bara hjälpa genom att bidra med det som är användbart, oavsett om det är expertis eller inte.</li>
-                    <li>Jag har en ego, men jag lägger den åt sidan, och jag föredrar att fortsätta lära mig tills jag dör, snarare än att samla priser.</li>
-                    <li>Jag jagar inte höga löner eller höga dagspriser. Jag tackar nej till dem! Men jag prioriterar att göra bra arbete och ta mig tid: vi prissätter uppdrag utifrån det uppnådda värdet, och vi kommer överens om objektiva kriterier för att mäta det skapade värdet. Jag anser bara att mitt arbete är framgångsrikt om du får tillbaka vad du betalat för.</li>
-                    <li>Jag arbetar främst självständigt, men jag bryr mig om mina kollegor och deras välbefinnande. Jag är också där för att hjälpa dem och dela med mig av min erfarenhet när det är användbart!</li>
+            <div class="intro-cadre">
+                <h2>Så kommer vi igång</h2>
+                <ol class="steps-list">
+                    <li><strong>Kort meddelande:</strong> Ni beskriver behovet på några rader via e-post.</li>
+                    <li><strong>Skriftlig ram (1–2 sidor):</strong> Vi enas om godkännandekriterier, tidshorisont eller takt, ersättning samt sekretess och rättighetsöverlåtelse.</li>
+                    <li><strong>Reproducerbar leverans:</strong> Dokumenterad kod och verifierbara resultat; fakturering enligt överenskommelse (per godkänd leverans eller månadsbas + bonus via egenanställning / EoR).</li>
+                </ol>
+            </div>
+
+            <div class="intro-cadre">
+                <h2>Stödområden</h2>
+                <div class="skills-cols">
+                    <div>
+                        <h3>Data &amp; vetenskapliga beräkningar</h3>
+                        <ul>
+                            <li>Strukturering, granskning och statistisk analys av dataset</li>
+                            <li>Maskininlärning, datorseende, signalbehandling</li>
+                            <li>Reproducerbara lokala pipelines eller molnmiljöer (GCP), Python och deep learning</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Matematik, forskning &amp; pedagogik</h3>
+                        <ul>
+                            <li>Numeriska metoder, optimering, bildanalys och beräkningsfysik</li>
+                            <li>Riktad litteraturöversikt och kritisk syntes</li>
+                            <li>Teoretisk och teknisk förberedelse inför praktikperioder</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="intro-cadre">
+                <h2>Om mig — Bakgrund &amp; expertis</h2>
+                <p class="lead-text">Beräkningsfysiker i grunden, matematiker av intresse och föreläsare i datavetenskap – jag stöttar teknikteam och laboratorier som oberoende resurs.</p>
+
+                <div class="cascade">
+                    <div class="cascade-step cascade-step--1">
+                        <h3>
+                            Akademiskt validerad expertis
+                            <span class="info-tip info-tip--right" tabindex="0" aria-label="Details">?
+                                <span class="info-tip-box" role="tooltip">
+                                    <p><strong>Doktorsavhandling (2016, Sorbonne Université / IMPMC):</strong> <em>Elektronkorrelationer i acener mot långa kedjor: en Quantum Monte Carlo-studie</em>.</p>
+                                    <p><strong>Maîtrise i ren matematik (Jussieu / Sorbonne):</strong> algebra &amp; Galoisteori, allmän topologi, differentialkalkyl, mått- och integrationsteori, differentialekvationer &amp; -geometri, spektral- och Fourieranalys, dynamiska system &amp; Liegrupper.</p>
+                                    <p><strong>Master 2-nivå:</strong> M2 SMNO (Materialvetenskap och nanoobjekt, Sorbonne) + Master 2-kurser i ren matematik.</p>
+                                </span>
+                            </span>
+                        </h3>
+                        <ul class="cascade-list">
+                            <li><strong>Beräkningsfysik</strong> — <span class="detail-muted"><a href="https://theses.fr/2016PA066143" target="_blank" rel="noopener">PhD (theses.fr)</a>, Quantum Monte Carlo-metoder.</span></li>
+                            <li><strong>Matematisk forskning</strong> — <span class="detail-muted">Maîtrise i ren matematik + Master 2-kurser.</span></li>
+                            <li><strong>Djupa generativa modeller</strong> — <span class="detail-muted">Stanford CS236 (Deep Generative Models).</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="cascade-step cascade-step--2">
+                        <h3>
+                            Yrkesmässigt validerad expertis
+                            <span class="info-tip info-tip--right" tabindex="0" aria-label="Details">?
+                                <span class="info-tip-box" role="tooltip">
+                                    <p><strong>Samarbetsskolor (undervisning):</strong> Paris School of Business, EFREI Paris, CNAM.</p>
+                                </span>
+                            </span>
+                        </h3>
+                        <ul class="cascade-list">
+                            <li><strong>Datavetenskap</strong> — <span class="detail-muted">undervisning i databehandling och analysmetoder.</span></li>
+                            <li><strong>Machine Learning, Deep Learning &amp; modellering</strong> — <span class="detail-muted">undervisning i kärnmetoder.</span></li>
+                            <li><strong>Kvantalgoritmer</strong> — <span class="detail-muted">introduktion för masterstudenter i IT.</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="cascade-step cascade-step--3">
+                        <h3>Utvalda &amp; fördjupningsområden</h3>
+                        <ul class="cascade-list">
+                            <li><strong>Finansmatematik</strong></li>
+                            <li><strong>Metoder för medicinsk bildanalys</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="cascade-step cascade-step--4">
+                        <h3>Kulturell tillgänglighet &amp; språk <span class="detail-muted" style="font-weight: 400; font-size: 0.88rem;">(i fallande ordning efter språknivå)</span></h3>
+                        <div class="lang-levels">
+                            <div class="lang-row">
+                                <span class="lang-level-tag">Modersmål</span>
+                                <span class="lang-names">Franska</span>
+                            </div>
+                            <div class="lang-row">
+                                <span class="lang-level-tag">C1</span>
+                                <span class="lang-names">Engelska</span>
+                            </div>
+                            <div class="lang-row">
+                                <span class="lang-level-tag">B1</span>
+                                <span class="lang-names">
+                                    Ryska
+                                    <span class="info-tip" tabindex="0" aria-label="INALCO">?
+                                        <span class="info-tip-box" role="tooltip">INALCO (2005–2006).</span>
+                                    </span>
+                                </span>
+                            </div>
+                            <div class="lang-row">
+                                <span class="lang-level-tag">A2 – A2+</span>
+                                <span class="lang-names">
+                                    Estniska, Tyska, Italienska, Tjeckiska, Ungerska, Svenska
+                                    <span class="info-tip info-tip--right" tabindex="0" aria-label="Details">?
+                                        <span class="info-tip-box" role="tooltip">20 års passion för språk, enbart för kulturens skull. Estniska: INALCO (2019).</span>
+                                    </span>
+                                </span>
+                            </div>
+                            <div class="lang-row">
+                                <span class="lang-level-tag">Nybörjare</span>
+                                <span class="lang-names">Kinesiska, Japanska, Ukrainska</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-cadre">
+                <h2>Samarbete i vardagen</h2>
+                <div class="about-two-cols">
+                    <div class="about-col-card">
+                        <h3>Med ert team</h3>
+                        <p>Jag är en tillgänglig och lyhörd kollega, även som extern resurs. Jag arbetar främst i lugn och ro och asynkront för att säkerställa långvarig koncentration och noggrant djuparbete.</p>
+                        <p>Jag uppskattar ömsesidigt utbyte: att hjälpa en kollega vidare eller delta i ett seminarium för att bidra med min expertis och lära av er. Jag föredrar långsiktigt djup; sprintar är sällsynta och avtalas i förväg.</p>
+                    </div>
+
+                    <div class="about-col-card">
+                        <h3>Europa &amp; bro mellan forskning och näringsliv</h3>
+                        <p>Jag rör mig smidigt mellan Frankrike samt Nord- och Centraleuropa, där jag känner de lokala ekosystemen väl.</p>
+                        <p>Van vid både akademi och industri hjälper jag gärna till att knyta samman laboratorier och företag samt omsätta forskningsmetoder i praktisk nytta.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-cadre">
+                <h2>Sparsam AI, säkerhet &amp; förhållningssätt</h2>
+                <ul class="clean-list">
+                    <li><strong>Sekretess &amp; sparsam AI:</strong> Jag använder AI-verktyg noggrant och resurssnålt. Jag kontrollerar varje utdata, och inga av era data lämnar någonsin min lokalt isolerade dator.</li>
+                    <li><strong>Enkel ram &amp; transparens:</strong> Vi håller administrationen minimal (egenanställning eller EoR) och informerar varandra öppet om oförutsedda händelser.</li>
+                    <li><strong>Långsiktig nyfikenhet:</strong> Jag avsätter medvetet tid för att fortsätta studera ren matematik, fysik och mina fördjupningsområden av personlig nyfikenhet – det stärker direkt kvaliteten i mitt arbete.</li>
                 </ul>
+                <p class="closing-line">
+                    För mer om hur vi samarbetar, se <a href="#services" onclick="document.querySelector('.nav-links a[href=\'#services\']').click(); return false;">mina tjänster</a> eller skriv direkt till <a href="mailto:nicolas0dupuy@gmail.com">nicolas0dupuy@gmail.com</a>.
+                </p>
             </div>
         </section>
 
         <section id="news">
             <h2>Nyheter</h2>
+
             <article class="news-article-card" style="margin-bottom: 1.5rem;">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-14</span>
-                    <h3 style="margin: 0.4rem 0 0 0;">Visualisering av offentliga data om trafikolyckor i Frankrike från 2005 till 2025</h3>
-                    <p class="news-article-subtitle">21 års data från BAAC, normaliserad profil per ålder enligt INSEE, och en statistisk förändring från 2018.</p>
+                    <h3 style="margin: 0.4rem 0 0 0;">Visualisering av offentliga trafikolycksdata i Frankrike (2005–2025)</h3>
+                    <p class="news-article-subtitle">21 år av BAAC-data, INSEE-normaliserade åldersprofiler och statistikbrottet 2018.</p>
                 </div>
-                <img src="../images/baac_2005_2025.webp" alt="Visualisering av offentliga data om trafikolyckor i Frankrike från 2005 till 2025" class="news-article-img">
+                <img src="../images/baac_2005_2025.webp" alt="BAAC 2005–2025" class="news-article-img">
                 <div class="news-article-body">
-                    <p><a href="../baac/index.html" style="color: #82b1ff; font-weight: 600;">Demonstrera interaktiv visualisering →</a></p>
-                    <p>Hur många personer har dött i trafikolyckor mellan 2005 och 2025? Är samma åldersgrupper också lika utsatta år 2025 som de var år 2005? Dessa är viktiga frågor för att styra den offentliga politiken mot ökad säkerhet på vägarna.</p>
-                    <p>Data som offentliggörs av BAAC (<a href="https://www.data.gouv.fr/fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025/" target="_blank" rel="noopener" style="color: #82b1ff;">data.gouv.fr</a>) är lika rika och värdefulla som de är komplexa, och innehåller samtidigt många fallgropar. Med denna interaktiva visualisering ger jag en sammanfattande översikt över 21 år: med några få klick får du tillgång till detaljer om dödsfall eller allvarliga skador per 5-årsgrupp, år för år.</p>
-                    <p style="margin-bottom: 0;">Tveka inte att skicka mig ett litet e-post om du behöver information. Om du är kommunalråd i en fransk kommun och vill ha lokal information, så finns datan där, redo att användas. Om du inte befinner dig i Frankrike, så har jag redan planerat att undersöka motsvarande data i Nordeuropa – jag är alltså öppen för alla frågor!</p>
+                    <p><a href="../baac/index.html" style="font-weight: 600;">Testa den interaktiva visualiseringen &rarr;</a></p>
+                    <p>Hur många omkom i trafikolyckor mellan 2005 och 2025? Är samma åldersgrupper lika utsatta 2025 som 2005? Viktiga frågor för att forma trafiksäkerhetspolitiken.</p>
+                    <p>De offentliga BAAC-data (<a href="https://www.data.gouv.fr/fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025/" target="_blank" rel="noopener">data.gouv.fr</a>) är lika rika som komplexa och fulla av metodologiska fallgropar. Den här interaktiva vyn ger en 21-årsöversikt: dödsfall och svårt skadade i 5-årsintervall, demografisk normalisering via INSEE och tydlig markering av statistikbrottet 2018.</p>
+                    <p style="margin-bottom: 0;">Kommuner, forskare eller datateam: mejla gärna för lokala analyser eller metodutbyte. Utanför Frankrike planerar jag även att utforska motsvarande dataset i Nordeuropa.</p>
                 </div>
             </article>
+
             <article class="news-article-card" style="margin-bottom: 1.5rem;">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-06</span>
-                    <h3 style="margin: 0.4rem 0 0 0;">Prototyp för museer</h3>
-                    <p class="news-article-subtitle">Designad främst för Tallinn och Helsingfors.</p>
+                    <h3 style="margin: 0.4rem 0 0 0;">Interaktiv quizprototyp för museer</h3>
+                    <p class="news-article-subtitle">Framför allt tänkt för Tallinn och Helsingfors.</p>
                 </div>
-                <img src="../images/webapp_museums.webp" alt="Prototyp för museer" class="news-article-img">
+                <img src="../images/webapp_museums.webp" alt="Helsinki & Tallinn" class="news-article-img">
                 <div class="news-article-body">
-                    <p><a href="../helsinki-tallinn/index.html" style="color: #82b1ff; font-weight: 600;">Prova prototypen här &rarr;</a> &nbsp;·&nbsp; <a href="../helsinki-tallinn/generator.html" style="color: #82b1ff; font-weight: 600;">Öppna frågegeneratorn &rarr;</a></p>
-                    <p>Helsingfors och Tallinn har varit mina sommardestinationer i nästan tio år. Jag har studerat estniska i sju år. Dessutom är deras museer platser som jag ser fram emot att återvända till varje år, och även idag önskar jag att jag var där.</p>
-                    <p>Helsingfors och Tallinn är separerade av en resa på två till tre timmar över de Baltiska havet, och från hamnen tar det inte lång tid att ta sig till en av stadens museer med kollektivtrafik (även om jag personligen föredrar att ta det lugnt). Det gav mig idén att skapa en frågesport som ett interkulturellt spel.</p>
-                    <p>Jag har länge velat skapa något för museer. Detta arbete är tänkt att vara gratis och enkelt för icke-tekniska personer att använda, även om mycket arbete troligen återstår. Hör gärna av dig om du vill anpassa det för ditt museum – jag skulle vara väldigt glad!</p>
-                    <p>Exemplen genererades huvudsakligen med AI (som en påminnelse, jag arbetar med Google Antigravity, främst med Gemini 4 Hydrogen i mediumläge, plus lokala modeller, och framför allt mitt eget, och jag försöker hålla mitt koldioxidavtryck så lågt som möjligt för samma arbete), och jag kunde inte ha gjort det bättre själv: även om jag älskar dessa verk, är jag en amatör. Jag har även byggt in en frågegenerator (som fortfarande kan förbättras – säg mig vad som behöver justeras för din komfort!) med tanken att varje museum kan låta sina anställda skapa sina egna frågor, beroende på vad de vill dela med besökare.</p>
-                    <p>Den frågetyp jag tycker är roligast (och där jag var mest involverad) är färgspels-frågan – gissa verket från dess färgpalett. Som standard föreslår generatorn tre färger från bilden du ger den, och du kan justera dem efteråt. Dessa färger beräknas matematiskt från bildens färghistogram, och återspeglar de vanligaste färgregionerna. Jag hoppas verkligen att jag kan spela mitt eget spel med frågor skrivna av konstexperter, och lära mig mycket av dem!</p>
-                    <p style="margin-bottom: 0;">Tack för att du besökte, och tveka inte att utforska resten av min webbplats om du vill samarbeta!<br>Tack för ditt stöd!<br>Nicolas</p>
+                    <p><a href="../helsinki-tallinn/index.html" style="font-weight: 600;">Testa prototypen &rarr;</a> &nbsp;·&nbsp; <a href="../helsinki-tallinn/generator.html" style="font-weight: 600;">Öppna frågegeneratorn &rarr;</a></p>
+                    <p>Som trogen besökare på museerna i Helsingfors och Tallinn i nästan tio år har jag skapat denna öppna interkulturella quizprototyp för att icke-tekniska team ska kunna ta över den direkt.</p>
+                    <p>Appen innehåller en fristående generator där ett museum (eller dess praktikanter) kan skapa egna frågor kring samlingarna. Det mest originella läget låter spelaren gissa ett konstverk från dess färgpalett: de 3 standardfärgerna tas fram matematiskt ur bildens histogram och kan justeras fritt.</p>
+                    <p style="margin-bottom: 0;">Om prototypen intresserar er avsätter jag gärna en del av min tid ideellt för kulturinstitutioner: ni är varmt välkomna att <a href="mailto:nicolas0dupuy@gmail.com?subject=Museum%20Quiz">kontakta mig</a> för att vidareutveckla den tillsammans, eller se <a href="#services" onclick="document.querySelector('.nav-links a[href=\'#services\']').click(); return false;">mina tjänster</a> för andra behov.</p>
                 </div>
             </article>
+
             <article class="news-article-card" style="margin-bottom: 1.5rem;">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-02</span>
-                    <h3 style="margin: 0.4rem 0 0 0;">Prova 3D Sudoku</h3>
-                    <p class="news-article-subtitle">Fält med ändliga dimensioner, Skandalis övning 5.15 och kostnadseffektivt agentiskt programmering.</p>
+                    <h3 style="margin: 0.4rem 0 0 0;">Testa 3D-Sudoku</h3>
+                    <p class="news-article-subtitle">Ändliga kroppar, uppgift 5.15 av Skandalis och sparsam agentisk kodning.</p>
                 </div>
-                <img src="../images/sudoku_3d.webp" alt="Prova 3D Sudoku" class="news-article-img">
+                <img src="../images/sudoku_3d.webp" alt="Sudoku 3D" class="news-article-img">
                 <div class="news-article-body">
-                    <p>Här är ett projekt jag startade för 3 år sedan, som har ställts in och till slut har slutförts tack vare agentiskt programmering—och framför allt tack vare en matematisk övning.</p>
-                    <p><a href="../sudoku-3d/index.html" style="color: #82b1ff; font-weight: 600;">Du kan spela här. &rarr;</a> Här är reglerna:</p>
-                    <ul style="padding-left: 1.4rem; margin-bottom: 0.9rem;">
-                        <li>Du har ett 8×8×8 rutnät.</li>
-                        <li>Varje rad längs alla tre dimensionerna måste innehålla siffrorna 1 till 8.</li>
-                        <li>Precis som i den 2D-versionen finns det också block, här av storlek 2×2×2, som alla måste innehålla siffrorna 1 till 8.</li>
-                    </ul>
-                    <p>Trots utseendet är svårigheten lägre än den klassiska 9×9 Sudoku, eftersom överflöd av grannar gör det lättare att härleda värdet av en tom cell. Komplexiteten kommer främst från det stora antalet celler.</p>
-                    <p>Först vill jag ge kredit till matematikprofessor Georges Skandalis för hans utmärkta bok Algèbre - Agrégation Interne (Calvage et Mounet): tack vare övning 5.15 på sida 164, kunde jag låsa upp mitt algoritm för att generera rut, även om man använder backtracking metoder utan ändliga dimensioner, genererar man rut väldigt långsamt, även på en snabb maskin.</p>
-                    <p>Observera att språkmodeller kan koda denna algoritm enkelt, förutsatt att du pekar dem på knepet! Annars använder de sig av backtracking.</p>
-                    <p>Ett kort ord om ekologi. För denna kod använde jag 15 % av en 5-timmars tokenbudget med Gemini 4 Hydrogen (medium). Så länge du ber om det får du ett bra resultat till den kostnaden. Jag har också specificerat att inga onödiga externa omdirigeringar (som webbfont) ska användas för att hålla webbtrafiken låg.</p>
-                    <p>Gränssnittet är fortfarande lite grovt, och jag ber om ursäkt för det. Mitt mål var främst att utforska agentiska programmeringsverktyg och hur man kan kombinera min matematiska bakgrund med dem. Jag delar det här med mig i min showcase, men jag vill inte förorena planeten med miljoner tokens för små kosmetiska justeringar. Jag hoppas ändå att du kommer att uppskatta att utforska det!</p>
-                    <p style="margin-bottom: 0;"><strong>Var vänlig och kolla in min kommande Services-sektion (och 'Hur vi arbetar' som redan finns online). Jag behöver också arbeta ibland. Tack för ditt stöd! — Nicolas</strong></p>
+                    <p><a href="../sudoku-3d/index.html" style="font-weight: 600;">Testa 3D-Sudoku (8×8×8) &rarr;</a></p>
+                    <p>Att generera ett 3D-Sudokurutnät med klassisk backtracking är mycket långsamt även på en snabb dator – ändå är det den metod språkmodeller väljer som standard.</p>
+                    <p>Med hjälp av ändliga kroppar (t.ex. uppgift 5.15 i Georges Skandalis bok <em>Algèbre – Agrégation Interne</em>, Calvage et Mounet) styrde jag den agentiska utvecklingen mot ögonblicklig generering i ren HTML/JS helt utan externa beroenden.</p>
+                    <p style="margin-bottom: 0;">Syftet var att visa mitt arbetssätt: genom att kombinera matematisk expertis med AI-verktyg får man snabbare och mer miljömässigt sparsam kod. För era egna projekt, se <a href="#services" onclick="document.querySelector('.nav-links a[href=\'#services\']').click(); return false;">mina tjänster</a>.</p>
                 </div>
             </article>
 
             <article class="news-article-card">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-01</span>
-                    <h3 style="margin: 0.4rem 0 0 0;">Eftersom det finska museet i Helsingfors avslutar sina renoveringar...</h3>
-                    <p class="news-article-subtitle">...börjar jag arbeta med min webbplats.</p>
+                    <h3 style="margin: 0.4rem 0 0 0;">När Helsingfors museum avslutar sina renoveringar...</h3>
+                    <p class="news-article-subtitle">... påbörjar jag arbetet med min webbplats.</p>
                 </div>
-                <img src="../images/kansallismuseo_travaux.webp" alt="Eftersom det finska museet i Helsingfors avslutar sina renoveringar..." class="news-article-img">
-                <p class="news-article-caption">Det finska museet (Kansallismuseo), Helsingfors. Foto: Mikkoau (Wikimedia Commons, CC BY-SA 4.0).</p>
+                <img src="../images/kansallismuseo_travaux.webp" alt="Kansallismuseo" class="news-article-img">
+                <p class="news-article-caption">Finlands nationalmuseum (Kansallismuseo), Helsingfors. Foto: Mikkoau (Wikimedia Commons, CC BY-SA 4.0).</p>
                 <div class="news-article-body">
-                    <p style="margin: 0;">Jag valde bilden av det finska museet i Helsingfors eftersom jag har väntat i flera år på dess återöppning, och som jag skriver dessa rader, finns det bara några månader kvar. För min webbplats kommer arbetet att vara permanent, och jag kommer att vara öppet, och jag kommer att vara någon som ständigt är under konstruktion och ombyggnad. Trots detta vill jag välkomna dig med vänlighet, och jag hoppas att du kommer att uppskatta det du hittar här!</p>
+                    <p style="margin: 0;">Jag valde bilden på Finlands nationalmuseum eftersom jag har väntat på återöppningen i åratal – nu återstår bara några månader. Min webbplats kommer att vara i ständig utveckling och alltid öppen, precis som jag själv. Varmt välkommen!</p>
                 </div>
             </article>
         </section>

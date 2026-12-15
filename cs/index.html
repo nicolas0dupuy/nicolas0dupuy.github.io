@@ -10,14 +10,14 @@
     <nav class="sidebar">
         <img src="../profile.webp" alt="Nicolas Dupuy" class="profile-pic">
         <h1 class="sidebar-name">Nicolas Dupuy</h1>
-        <p class="sidebar-title">Independent Researcher | PhD Computational Physics</p>
+        <p class="sidebar-title">Nezávislý výzkumník | PhD výpočetní fyzika</p>
         <ul class="nav-links">
-            <li><a href="#home">Domů</a></li>
-            <li><a href="#work">Jak pracujeme</a></li>
+            <li><a href="#home">Úvod</a></li>
             <li><a href="#services">Služby</a></li>
-            <li><a href="#news">Zprávy</a></li>
+            <li><a href="#about">O mně</a></li>
+            <li><a href="#news">Aktuality</a></li>
             <li><a href="../sudoku-3d/index.html">Sudoku 3D</a></li>
-                        <li><a href="../helsinki-tallinn/index.html">Helsinky nebo Tallinn</a></li>
+            <li><a href="../helsinki-tallinn/index.html">Helsinky nebo Tallinn</a></li>
             <li><a href="../baac/index.html">BAAC (2005–2025)</a></li>
             <li class="nav-contact-item"><a href="mailto:nicolas0dupuy@gmail.com" class="email-link">nicolas0dupuy@gmail.com</a></li>
         </ul>
@@ -27,279 +27,353 @@
         <div class="lang-selector-container">
             <select class="lang-select" onchange="if(this.value) window.location.href=this.value;">
                 <option value="../index.html">English</option>
-                    <option value="../fr/index.html">Français</option>
-                    <option value="../de/index.html">Deutsch</option>
-                    <option value="../sv/index.html">Svenska</option>
-                    <option value="../et/index.html">Eesti</option>
-                    <option value="../fi/index.html">Suomi</option>
-                    <option value="../ru/index.html">Русский</option>
-                    <option value="../uk/index.html">Українська</option>
-                    <option value="" selected>Čeština</option>
-                    <option value="../hu/index.html">Magyar</option>
+                <option value="../fr/index.html">Français</option>
+                <option value="../de/index.html">Deutsch</option>
+                <option value="../sv/index.html">Svenska</option>
+                <option value="../et/index.html">Eesti</option>
+                <option value="../fi/index.html">Suomi</option>
+                <option value="../ru/index.html">Русский</option>
+                <option value="../uk/index.html">Українська</option>
+                <option value="" selected>Čeština</option>
+                <option value="../hu/index.html">Magyar</option>
             </select>
         </div>
 
         <aside class="lang-note">
-            Nicolas je vášnivý nadšencem jazyků a studuje je po více než 20 let. Chce přeložit své stránky do jazyků, které má rád. V الغالب využívá lokální jazykové modely, aby snížil svou uhlíkovou stopu, důkladně kontroluje, neustále se učí a najímá lidské překladatele, kdykoli to je možné, protože si to zaslouží.
+            Nicolas má velkou vášeň pro jazyky a studuje mnohé z nich už přes 20 let. Chtěl své stránky přeložit do jazyků, které má rád. K omezení uhlíkové stopy používá převážně lokální jazykové modely, texty podle možností kontroluje, dál se učí a kdykoli to jde, zapojuje lidské překladatele.
         </aside>
 
         <section id="home" class="active-section">
-            <div class="news-carousel-container">
-                <div class="news-carousel-header">
-                    <h3 class="news-carousel-heading">Nejnovější zprávy</h3>
-                    <a href="#news" class="news-carousel-viewall" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">Zobrazit vše →</a>
-                </div>
-                <div class="news-carousel-wrapper">
-                    <button class="carousel-btn prev-btn" onclick="moveCarousel(-1)" aria-label="Prev">&lsaquo;</button>
-                    <div class="news-carousel-track">
-                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
-                            <div class="news-card-img-container">
-                                <img src="../images/baac_2005_2025.webp" alt="Vizualizace veřejných údajů o dopravních nehodách ve Francii v letech 2005 až 2025" class="news-card-img">
-                                <span class="news-card-badge">Projekt</span>
-                            </div>
-                            <div class="news-card-content">
-                                <span class="news-card-date">2026-12-14</span>
-                                <h4 class="news-card-title">Vizualizace veřejných údajů o dopravních nehodách ve Francii v letech 2005 až 2025</h4>
-                                <p class="news-card-subtitle">21 let dat z BAAC, profil podle věku, normalizovaný dle INSEE, a statistická analýza z roku 2018.</p>
-                            </div>
-                        </a>
-                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
-                            <div class="news-card-img-container">
-                                <img src="../images/webapp_museums.webp" alt="Prototyp kvízu pro muzea" class="news-card-img">
-                                <span class="news-card-badge">Projekt</span>
-                            </div>
-                            <div class="news-card-content">
-                                <span class="news-card-date">2026-12-06</span>
-                                <h4 class="news-card-title">Prototyp kvízu pro muzea</h4>
-                                <p class="news-card-subtitle">Navrženo především pro Tallinn a Helsinky.</p>
-                            </div>
-                        </a>
-                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
-                            <div class="news-card-img-container">
-                                <img src="../images/sudoku_3d.webp" alt="Zahrajte si 3D Sudoku" class="news-card-img">
-                                <span class="news-card-badge">Projekt</span>
-                            </div>
-                            <div class="news-card-content">
-                                <span class="news-card-date">2026-12-02</span>
-                                <h4 class="news-card-title">Zahrajte si 3D Sudoku</h4>
-                                <p class="news-card-subtitle">Finité pole, cvičení 5.15 od Skandalise a efektivní agentační kódování.</p>
-                            </div>
-                        </a>
-                        <a href="#news" class="news-card" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
-                            <div class="news-card-img-container">
-                                <img src="../images/kansallismuseo_travaux.webp" alt="Jak finišuje rekonstrukce Národního muzea v Helsinkách..." class="news-card-img">
-                                <span class="news-card-badge">Stavba</span>
-                            </div>
-                            <div class="news-card-content">
-                                <span class="news-card-date">2026-12-01</span>
-                                <h4 class="news-card-title">Jak finišuje rekonstrukce Národního muzea v Helsinkách...</h4>
-                                <p class="news-card-subtitle">...začínám pracovat na svém webu.</p>
-                            </div>
-                        </a>
+            <div class="intro-cadre">
+                <h2>Vědecká podpora &amp; Data Science</h2>
+                <p class="lead-text">Doktor výpočetní fyziky (Sorbonne Université), lektor datové vědy a vystudovaný matematik: podporuji výzkumné laboratoře, startupy a technické týmy v Evropě – asynchronně a s odměnou za ověřené výsledky.</p>
+
+                <div class="mini-offers">
+                    <div class="mini-offer">
+                        <h3>1. Průběžná datová podpora</h3>
+                        <p>Vaše odložené datové úkoly řešené průběžně bez zálohy: fakturace až po schválení výstupu (0 €, pokud nic nevznikne).</p>
                     </div>
-                    <button class="carousel-btn next-btn" onclick="moveCarousel(1)" aria-label="Next">&rsaquo;</button>
+                    <div class="mini-offer">
+                        <h3>2. Projektový výzkumník</h3>
+                        <p>Garantovaný měsíční objem výzkumu pro dlouhodobý projekt + výkonnostní prémie, včetně podpory výuky a přípravy stážistů.</p>
+                    </div>
                 </div>
-                <div class="carousel-indicators">
-                    <span class="indicator-dot active" onclick="goToCarouselSlide(0)"></span>
-                    <span class="indicator-dot" onclick="goToCarouselSlide(1)"></span>
-                    <span class="indicator-dot" onclick="goToCarouselSlide(2)"></span>
+
+                <div class="action-row">
+                    <a href="#services" class="action-primary" onclick="document.querySelector('.nav-links a[href=\'#services\']').click(); return false;">Zobrazit podrobnosti služeb &rarr;</a>
+                    <a href="#about" onclick="document.querySelector('.nav-links a[href=\'#about\']').click(); return false;">Profil &amp; způsob práce &rarr;</a>
+                    <a href="mailto:nicolas0dupuy@gmail.com?subject=Contact">nicolas0dupuy@gmail.com</a>
                 </div>
             </div>
 
             <div class="intro-cadre">
-                <h2>Vítejte...</h2>
-                <p style="color: #b0b0b0; margin-bottom: 1rem;">...na mém webu, který je ve výstavbě — prezentaci mé práce jako nezávislého inženýra a výzkumníka, a mých osobních projektů.</p>
-                <p>Děkujeme, že jste navštívili mou stránku. Zde najdete:</p>
-                <ul style="margin-top: 0.4rem; margin-bottom: 1rem; padding-left: 1.4rem;">
-                    <li>mé služby v oblasti datové vědy, vědeckého výzkumu a výuky/prezentací;</li>
-                    <li>můj profesionální a lehce osobní portrét (čeká na vás);</li>
-                    <li>můj zpravodaj a projektová prezentace.</li>
-                </ul>
-                <p>Tento web je postaven paralelně pomocí agentického IDE Antigravity od Google, hlavně s modelem Gemini 4 Hydrogen, spolu s lokálními modely, autorů kterých chci respektovat, protože to je pro něctivé, a to jsou TranslateGemma a Gemma 3 (Google), Lapa (lapa-llm, pro ukrajinu), a EuroLLM (EuroLLM consortium) pro naše evropské testy.</p>
-                <p>Snažím se aplikovat ekologický přístup tím, že přijímám určitou míru nedokonalosti ve své práci, omezuji kosmetické úpravy, abych zabránil zbytečné spotřebě tokenů, vybírám lehké modely a stále se snažím občas pracovat sám (Naučil jsem se programovat v JavaScriptu a mám i nějaké vzpomínky na PHP!). Děkuji za vaši trpělivost — doufám, že vám návštěva bude příjemná a že najdete, co hledáte.</p>
-                <p style="margin-bottom: 0;"><strong>Užijte si návštěvu! Kontakt: nicolas0dupuy@gmail.com</strong></p>
+                <h2>Vybrané projekty &amp; ukázky</h2>
+                <div class="home-project-list">
+                    <a href="../baac/index.html" class="home-project-card">
+                        <div>
+                            <strong>BAAC (2005–2025) — Statistická analýza veřejných dat</strong>
+                            <div class="home-project-desc">21 let dopravních nehod ve Francii: čištění složitých dat, demografická normalizace podle INSEE a analýza statistického zlomu z roku 2018.</div>
+                        </div>
+                        <span class="home-project-arrow">&rarr;</span>
+                    </a>
+
+                    <a href="../sudoku-3d/index.html" class="home-project-card">
+                        <div>
+                            <strong>Sudoku 3D (8×8×8) — Aplikovaná algebra &amp; rychlé generování</strong>
+                            <div class="home-project-desc">Generátor 3D mřížek postavený na konečných tělesech místo backtrackingu, v čistém HTML/JS bez externích závislostí.</div>
+                        </div>
+                        <span class="home-project-arrow">&rarr;</span>
+                    </a>
+
+                    <a href="../helsinki-tallinn/index.html" class="home-project-card">
+                        <div>
+                            <strong>Helsinky nebo Tallinn — Kulturní kvíz &amp; analýza obrazu</strong>
+                            <div class="home-project-desc">Otevřený prototyp pro muzea (40+ volných děl) s matematickou extrakcí barevné palety z histogramu a samostatným generátorem otázek.</div>
+                        </div>
+                        <span class="home-project-arrow">&rarr;</span>
+                    </a>
+                </div>
             </div>
 
-            <h3 style="margin-top: 2rem;">Osobní projekty</h3>
-            <a href="../sudoku-3d/index.html" class="project-card-simple">
-                <div>
-                    <strong>Sudoku 3D</strong>
-                    <div style="font-size: 0.9rem; color: #b0b0b0;">První projekt čeká ve této podřízené složce.</div>
-                </div>
-                <span>&rarr;</span>
-            </a>
-            <a href="../helsinki-tallinn/index.html" class="project-card-simple" style="margin-top: 0.75rem;">
-                <div>
-                    <strong>Helsinky nebo Tallinn</strong>
-                    <div style="font-size: 0.9rem; color: #b0b0b0;">Barevný a muzejní kvíz s více než 40 volnými díly.</div>
-                </div>
-                <span>&rarr;</span>
-            </a>
-            <a href="../baac/index.html" class="project-card-simple" style="margin-top: 0.75rem;">
-                <div>
-                    <strong>BAAC (2005–2025)</strong>
-                    <div style="font-size: 0.9rem; color: #b0b0b0;">Dopravní nehody ve Francii (2005–2025): kumulace a věkový profil.</div>
-                </div>
-                <span>&rarr;</span>
-            </a>
-        </section>
-
-                <section id="work">
             <div class="intro-cadre">
-                <h2>Jak fungujeme</h2>
-                <p>Zvažujete spolupráci? Děkujeme za Vaši důvěru! Zde jsou základy naší spolupráce v 4 blocích.</p>
+                <h2>Nejnovější aktuality</h2>
+                <div class="home-news-grid">
+                    <a href="#news" class="home-news-item" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                        <img src="../images/baac_2005_2025.webp" alt="BAAC 2005–2025" class="home-news-thumb">
+                        <div class="home-news-body">
+                            <span class="home-news-date">2026-12-14</span>
+                            <h3>Dopravní nehody ve Francii (2005–2025)</h3>
+                            <p>21 let dat BAAC, věkové profily INSEE a zlom z roku 2018.</p>
+                        </div>
+                    </a>
 
-                <div class="services-two-cols">
-                    <div class="service-col-box">
-                        <h3>Jak Vám mohu pomoci</h3>
-                        <p>Jsem nezávislý externí asistent, který spolupracuje s Vašimi týmy.</p>
-                        <p>Pomáhám s dokončením více méně naléhavých úkolů asynchronně.</p>
-                        <p>Občas přijímám sprinty v závislosti na mé schopnosti udržovat vysokou kvalitu práce.</p>
-                        <p>Hledám vyvážený systém, který Vám přináší bezpečnost na začátku (minimální nebo nulový náklad, pokud nepřináším žádnou hodnotu), a naopak, silně Vás odměňuje, pokud přináší významné výhody.</p>
-                        <p>Preferuji dlouhodobou spolupráci, abych mohl využít své schopnosti zvládat náročné kognitivní úkoly, které vyžadují soustředění nebo hluboké uvažování.</p>
-                        <p>Také pomáhám s jednoduššími úkoly, jako je čištění dat nebo sběr dat.</p>
-                    </div>
+                    <a href="#news" class="home-news-item" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                        <img src="../images/webapp_museums.webp" alt="Helsinki & Tallinn" class="home-news-thumb">
+                        <div class="home-news-body">
+                            <span class="home-news-date">2026-12-06</span>
+                            <h3>Interaktivní kvíz pro muzea</h3>
+                            <p>Otevřený prototyp pro Tallinn a Helsinky s generátorem otázek.</p>
+                        </div>
+                    </a>
 
-                    <div class="service-col-box">
-                        <h3>Integrace s vaším týmem</h3>
-                        <p>I když zůstávám externě, snažím se být dobrým kolegou – dostupným a pozorným.</p>
-                        <p>Pracuji převážně samostatně, protože jsem autistický. Nemám dostatečnou vytrvalost na dlouhé sociální setkávání, i když je nevylučuji úplně.</p>
-                        <p>Rád se podílím, ať už se učím, nebo učím. Dokončuji své úkoly a stejně ráda pomáhám kolegům, účastním se vašich seminářů, pokud to jde, a osobně se s vámi setkávám, abychom se lépe poznali – jako bych byla plně součástí vašeho týmu.</p>
-                        <p>Rád udržuji mezinárodní rozměr, který odráží mou vášeň pro jazyky. Mohu vás zastupovat v zahraničí, například ve Francii, nebo naopak, v zemích, které znám, a cestovat ve vašem jménu.</p>
-                        <p>Mohu také zastupovat vás v akademických kruzích, nebo vám pomoci, abyste přivedli své výzkumy do praktických aplikací, pokud jste vědci.</p>
-                    </div>
-
-                    <div class="service-col-box">
-                        <h3>Moje cíle a požadavky</h3>
-                        <p>Hledám svobodu a organizační pohodlí, přičemž akceptuji nezbytné kompromisy. Chci najít ideální způsob práce, který uspokojuje mé potřeby jako člověka s autismem, aniž by omezoval mé spolupracovníky.</p>
-                        <p>Chci rozmanit úkoly mezi formativní, ziskovou, smysluplnou a vlivnou prací. Chci řešit různé potřeby a těžit z nich různé výhody.</p>
-                        <p>Chci mít čas na studium mnoha oborů bez profesionální nutnosti. Zabývám se základní fyzikou a matematikou jako nadšený, aniž bych se snažil získat renomé, spolu s aplikovanými obory, jako je kvantitativní finance nebo metody digitálního zobrazování, kde doufám, že si vybuduji kariéru.</p>
-                    </div>
-
-                    <div class="service-col-box">
-                        <h3>Cenotvorba a transparentnost</h3>
-                        <p>Stanovujeme naše cenové rozpětí otevřeně na začátku každého projektu.</p>
-                        <p>Snažím se zohlednit různé finanční situace, které mohou nastat. Cílem je udržitelné uspořádání, které prospěje jak vašemu podnikání, tak i mém, a umožní mi efektivně poskytovat podporu.</p>
-                        <p>Objektivně odhadujeme hodnotu přidělených úkolů, stejně jako škálu výkonnosti, spolu s jakýmikoli faktory, které ji mohou ovlivnit – začíná to naléhavostí.</p>
-                        <p>Izolujeme potenciálně ziskové úkoly, kde mohu významně pomoci. Umožňují mi vyvážit veřejně prospěšnou práci nebo osobní studium (nemám zájem o drahé hodinky, ale velmi drahé matematické knihy – ano!).</p>
-                    </div>
+                    <a href="#news" class="home-news-item" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                        <img src="../images/sudoku_3d.webp" alt="Sudoku 3D" class="home-news-thumb">
+                        <div class="home-news-body">
+                            <span class="home-news-date">2026-12-02</span>
+                            <h3>3D Sudoku</h3>
+                            <p>Konečná tělesa, úloha 5.15 ze Skandalise a úsporné agentní programování.</p>
+                        </div>
+                    </a>
                 </div>
 
-                <ul style="padding-left: 1.4rem; margin-bottom: 0.9rem;">
-                    <li><strong>Bezpečnost & AI</strong>: Používám nástroje AI s důrazem na bezpečnost a ekologickou odpovědnost. Důkladně kontroluji každý výstup a vaše data nejsou přenášena (přímo nebo nepřímo) do modelů, které jsou izolované na mém lokálním stroji.</li>
-                    <li><strong>Rámec & transparentnost</strong>: Udržujeme administrativní náklady na minimu prostřednictvím holdingové společnosti (portage salarial / EoR), omezujeme setkání na nezbytné a transparentně se informujeme o jakýchkoli neočekávaných problémech.</li>
-                </ul>
-                <p style="margin-bottom: 0;"><strong>Najdete mé hlavní nabídky v sekci 'Services' a jsem připraven vám pomoci!</strong></p>
+                <p class="home-colophon">Statický web (čisté HTML/CSS, bez trackerů a externích závislostí), úsporně vytvořený kombinací modelů Gemini a lokálních modelů Gemma.</p>
             </div>
         </section>
 
-                <section id="services">
+        <section id="services">
             <div class="intro-cadre">
-                <h2>Služby</h2>
-                <p>Budu detailně popisovat mé služby v budoucnu; do té doby, prosím, uveďte hlavní oblasti. Neváhejte mě kontaktovat ohledně potřeb v: (<a href="mailto:nicolas0dupuy@gmail.com" style="color: #82b1ff;">nicolas0dupuy@gmail.com</a>)</p>
+                <h2>Služby — Vědecká podpora &amp; Data Science</h2>
+                <p class="lead-text">Zapojím se jako samostatný externí spolupracovník do vašich datových, numerických a matematických úkolů – asynchronně a s odměnou navázanou na ověřené výsledky.</p>
+                <p class="trust-line">PhD výpočetní fyzika (kvantové Monte Carlo) · Základní matematika (Sorbonne) · Stanford CS236 · Důvěrná či nepublikovaná data zpracovávám výhradně lokálně na izolovaném stroji.</p>
 
-                <div class="services-two-cols">
-                    <div class="service-col-box">
-                        <h3>Data & Digitální prostředí</h3>
-                        <p><strong>Data science</strong>: od počáteční sběru a čištění dat až po analýzu, numerické modelování, strojové učení a testování hypotéz.</p>
-                            <p><strong>Vývoj agentů a generativních modelů</strong>: budování lokálních nebo cloud-spojených agentních systémů, včetně workflow založených na LLM, a také pipeline pro zpracování obrázků a videa (ComfyUI), a vývoj hlubokého učení. Důraz kladu na minimalizaci dopadu na životní prostředí.</p>
-                            <p><strong>Prostředí Google Cloud (GCP)</strong>: Nastavení prostředí Google Cloud Platform pro analýzu dat, strojové učení a BI.</p>
-                    </div>
+                <div class="offers-grid">
+                    <article class="offer-card">
+                        <h3>1. Průběžná datová podpora</h3>
+                        <ul class="offer-list">
+                            <li>Průběžně zpracovávám vaše odložené datové úkoly: sběr, čištění, analýzu, modelování, cloudovou infrastrukturu apod.</li>
+                            <li>Odbavuji nahromaděné úkoly podle své kapacity se zaměřením na konkrétní přínos každého výstupu.</li>
+                            <li>Žádná platba předem: fakturace až po schválení domluveného výstupu (0 €, pokud se nic neosvědčí).</li>
+                            <li><strong>Bonus:</strong> Průběžně sleduji příležitosti ke zlepšení nebo skrytou hodnotu ve vašich datech a upozorním vás na ně.</li>
+                        </ul>
+                        <div class="offer-footnote">
+                            Přizpůsobené podmínky pro inkubátory a early-stage startupy. <a href="mailto:nicolas0dupuy@gmail.com?subject=Ongoing%20Data%20Support">Kontaktujte mě</a>.
+                        </div>
+                    </article>
 
-                    <div class="service-col-box">
-                        <h3>Výzkum, Matematika a Výuka</h3>
-                        <p><strong>Matematická pomoc</strong>: Vývoj numerických metod v počítačové vizi, lékařské zobrazování, zpracování signálů, kvantitativní financování, generativních modelech...</p>
-                            <p><strong>Vědecké sledování</strong>: Pomoc s bibliografickým výzkumem a syntézou literatury.</p>
-                            <p><strong>Výukové materiály</strong>: Pomoc při vytváření univerzitních a profesních výukových materiálů v vědeckých a digitálních oblastech.</p>
-                        <p><strong>Příprava na začátek stáže</strong>: Přípravuji teoretické základy, aby se vaši stážisté mohli soustředit na úkoly, které chcete hodnotit. Pokrývám jak matematické, tak technické základy v oblasti datové vědy a strojového učení.</p>
-                    </div>
+                    <article class="offer-card">
+                        <h3>2. Projektový výzkumník</h3>
+                        <ul class="offer-list">
+                            <li>Garantuji minimální měsíční objem výzkumu věnovaný vašemu projektu.</li>
+                            <li>Dohodneme dostupný měsíční základ pro váš tým či laboratoř a prémiovou škálu podle jasných kritérií úspěchu.</li>
+                            <li><strong>Bonus:</strong> Upozorňuji na vhodné příležitosti ke sblížení univerzit a firem (především v Evropě).</li>
+                        </ul>
+                        <div class="offer-footnote">
+                            Podpora výuky a teoreticko-technická příprava stážistů, která uvolní čas výzkumníkům a zvýší přínos stáže. <a href="mailto:nicolas0dupuy@gmail.com?subject=On-Demand%20Researcher">Kontaktujte mě</a>.
+                        </div>
+                    </article>
                 </div>
 
-                <h3>Akademické zázemí (shrnutí)</h3>
-                <p>Podrobněji popíšu svůj akademický postup později. Zatím zde je rychlé shrnutí:</p>
-                <ul style="padding-left: 1.4rem; margin-bottom: 1rem;">
-                    <li>Mám doktorát z fyziky, specializující se na kvantové metody Monte Carlo;</li>
-                    <li>Také jsem studoval čistou matematiku až do 4. ročníku na Sorbonne (s možností asistovat studentům École Normale Supérieure, které velmi obdivuji);</li>
-                    <li>Mám více než 25 let zkušeností z různých oblastí, a to i chaotických, po střední škole – nejrelevantnější je kurz CS236 Deep Generative Models na Stanfordu, který jsem absolvoval online v roce 2021, těsně před uvedením ChatGPT. Také ovládám mnoho jazyků, ale chválování by mě pouze urazilo, protože je praktikuji s větší nadšením, než s mistrovským ovládáním.</li>
-                </ul>
+                <p class="contact-line">
+                    Pro nezávaznou domluvu – ať jde o dílčí úkol nebo několikaměsíční projekt – napište pár řádků na <a href="mailto:nicolas0dupuy@gmail.com?subject=Services">nicolas0dupuy@gmail.com</a> se stručným kontextem a očekávaným výsledkem.
+                </p>
+            </div>
 
-                <h3>Myšlenkový přístup</h3>
-                <ul style="padding-left: 1.4rem; margin-bottom: 0;">
-                    <li>Pravděpodobně jsem odborník v něčem, ale nevím, co, a nechci žádnou uznání. Chci pouze pomáhat tím, co je užitečné, ať už je to odborné znalosti, nebo ne.</li>
-                    <li>Mám ego, ale dávám ho stranou, a raději se budu učit, dokud nezemřu, než abych sbíral uznání.</li>
-                    <li>Nevím, že hledám vysoké platy nebo vysoké denní sazby. Neodmítám! Ale upřednostňuji pohodlí, když pracuji na dobrých projektech a mám dost času: cena projektů se odvíjí od reálné hodnoty, a společně se dohodneme na objektivních kritériích, podle kterých můžeme hodnotu měřit. Uznávám svou práci jen tehdy, když dosáhnete výsledku, za který jste si zasloužili.</li>
-                    <li>Většinou pracuji sám, ale starám se o své kolegy a jejich blaho. Také jsem tu, abych jim pomohl a sdílel své zkušenosti, pokud jsou užitečné!</li>
+            <div class="intro-cadre">
+                <h2>Jak začínáme</h2>
+                <ol class="steps-list">
+                    <li><strong>Krátká zpráva:</strong> v několika řádcích e-mailem popíšete svou potřebu.</li>
+                    <li><strong>Písemný rámec (1–2 strany):</strong> určíme kritéria přijetí, časový horizont či tempo, cenu, důvěrnost a převod práv.</li>
+                    <li><strong>Reprodukovatelné dodání:</strong> zdokumentovaný kód a ověřitelné výsledky; fakturace podle dohody (za schválený výstup nebo měsíční základ + prémie přes EoR / fakturačního partnera).</li>
+                </ol>
+            </div>
+
+            <div class="intro-cadre">
+                <h2>Oblasti podpory</h2>
+                <div class="skills-cols">
+                    <div>
+                        <h3>Data &amp; vědecké výpočty</h3>
+                        <ul>
+                            <li>Strukturování, audit a statistická analýza datových sad</li>
+                            <li>Strojové učení, počítačové vidění, zpracování signálu</li>
+                            <li>Reprodukovatelné lokální pipeline nebo cloudová prostředí (GCP), Python a deep learning</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Matematika, výzkum &amp; výuka</h3>
+                        <ul>
+                            <li>Numerické metody, optimalizace, analýza obrazu a výpočetní fyzika</li>
+                            <li>Cílená rešerše literatury a kritická syntéza</li>
+                            <li>Teoretická a technická příprava před stážemi</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="intro-cadre">
+                <h2>O mně — Profil &amp; odbornost</h2>
+                <p class="lead-text">Vzděláním výpočetní fyzik, zaměřením matematik a lektor datové vědy – podporuji technické týmy a laboratoře jako nezávislý spolupracovník.</p>
+
+                <div class="cascade">
+                    <div class="cascade-step cascade-step--1">
+                        <h3>
+                            Akademicky ověřená odbornost
+                            <span class="info-tip info-tip--right" tabindex="0" aria-label="Details">?
+                                <span class="info-tip-box" role="tooltip">
+                                    <p><strong>Disertace (2016, Sorbonne Université / IMPMC):</strong> <em>Elektronové korelace acenů v limitě dlouhých řetězců: studie kvantovým Monte Carlem</em>.</p>
+                                    <p><strong>Maîtrise ze základní matematiky (Jussieu / Sorbonne):</strong> algebra &amp; Galoisova teorie, obecná topologie, diferenciální počet, teorie míry a integrálu, diferenciální rovnice a geometrie, spektrální a Fourierova analýza, dynamické systémy &amp; Lieovy grupy.</p>
+                                    <p><strong>Úroveň Master 2:</strong> M2 SMNO (materiálové vědy a nanoobjekty, Sorbonne) + magisterské předměty ze základní matematiky.</p>
+                                </span>
+                            </span>
+                        </h3>
+                        <ul class="cascade-list">
+                            <li><strong>Výpočetní fyzika</strong> — <span class="detail-muted"><a href="https://theses.fr/2016PA066143" target="_blank" rel="noopener">PhD (theses.fr)</a>, kvantové metody Monte Carlo.</span></li>
+                            <li><strong>Matematický výzkum</strong> — <span class="detail-muted">Maîtrise ze základní matematiky + předměty Master 2.</span></li>
+                            <li><strong>Hluboké generativní modely</strong> — <span class="detail-muted">Stanford CS236 (Deep Generative Models).</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="cascade-step cascade-step--2">
+                        <h3>
+                            Profesně ověřená odbornost
+                            <span class="info-tip info-tip--right" tabindex="0" aria-label="Details">?
+                                <span class="info-tip-box" role="tooltip">
+                                    <p><strong>Partnerské školy (výuka):</strong> Paris School of Business, EFREI Paris, CNAM.</p>
+                                </span>
+                            </span>
+                        </h3>
+                        <ul class="cascade-list">
+                            <li><strong>Datová věda</strong> — <span class="detail-muted">výuka metod zpracování a analýzy dat.</span></li>
+                            <li><strong>Machine Learning, Deep Learning &amp; modelování</strong> — <span class="detail-muted">výuka klíčových metod.</span></li>
+                            <li><strong>Kvantové algoritmy</strong> — <span class="detail-muted">úvod pro magisterské studenty IT.</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="cascade-step cascade-step--3">
+                        <h3>Vybrané &amp; prohlubované oblasti</h3>
+                        <ul class="cascade-list">
+                            <li><strong>Finanční matematika</strong></li>
+                            <li><strong>Metody analýzy medicínských snímků</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="cascade-step cascade-step--4">
+                        <h3>Kulturní otevřenost &amp; jazyky <span class="detail-muted" style="font-weight: 400; font-size: 0.88rem;">(v sestupném pořadí plynulosti)</span></h3>
+                        <div class="lang-levels">
+                            <div class="lang-row">
+                                <span class="lang-level-tag">Rodilý</span>
+                                <span class="lang-names">Francouzština</span>
+                            </div>
+                            <div class="lang-row">
+                                <span class="lang-level-tag">C1</span>
+                                <span class="lang-names">Angličtina</span>
+                            </div>
+                            <div class="lang-row">
+                                <span class="lang-level-tag">B1</span>
+                                <span class="lang-names">
+                                    Ruština
+                                    <span class="info-tip" tabindex="0" aria-label="INALCO">?
+                                        <span class="info-tip-box" role="tooltip">INALCO (2005–2006).</span>
+                                    </span>
+                                </span>
+                            </div>
+                            <div class="lang-row">
+                                <span class="lang-level-tag">A2 – A2+</span>
+                                <span class="lang-names">
+                                    Estonština, Němčina, Italština, Čeština, Maďarština, Švédština
+                                    <span class="info-tip info-tip--right" tabindex="0" aria-label="Details">?
+                                        <span class="info-tip-box" role="tooltip">20 let vášně pro jazyky, čistě kvůli kultuře. Estonština: INALCO (2019).</span>
+                                    </span>
+                                </span>
+                            </div>
+                            <div class="lang-row">
+                                <span class="lang-level-tag">Začátečník</span>
+                                <span class="lang-names">Čínština, Japonština, Ukrajinština</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-cadre">
+                <h2>Každodenní spolupráce</h2>
+                <div class="about-two-cols">
+                    <div class="about-col-card">
+                        <h3>S vaším týmem</h3>
+                        <p>Jsem dostupný a pozorný kolega i v roli externího spolupracovníka. Pracuji převážně v klidu a asynchronně, což zaručuje hluboké soustředění a pečlivou práci do hloubky.</p>
+                        <p>Rád sdílím znalosti obousměrně: pomoci kolegovi nebo se zapojit do semináře, přinést svou odbornost a učit se od vás. Dávám přednost dlouhodobé práci; sprinty jsou vzácné a předem domluvené.</p>
+                    </div>
+
+                    <div class="about-col-card">
+                        <h3>Evropa &amp; most mezi výzkumem a praxí</h3>
+                        <p>Snadno působím mezi Francií a severní či střední Evropou, kde dobře znám místní ekosystémy.</p>
+                        <p>Díky zkušenosti z akademického i firemního prostředí rád pomáhám propojovat laboratoře a firmy a převádět výzkumné metody do praxe.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-cadre">
+                <h2>Úsporná AI, bezpečnost &amp; přístup</h2>
+                <ul class="clean-list">
+                    <li><strong>Důvěrnost &amp; úsporná AI:</strong> nástroje AI používám uvážlivě a šetrně k životnímu prostředí. Každý výstup ověřuji a žádná vaše data neopouštějí můj izolovaný lokální počítač.</li>
+                    <li><strong>Jednoduchý rámec &amp; transparentnost:</strong> udržujeme minimální administrativu (EoR nebo fakturační partner) a otevřeně se informujeme o nečekaných událostech.</li>
+                    <li><strong>Dlouhodobá zvídavost:</strong> vědomě si ponechávám čas na další studium čisté matematiky, fyziky a prohlubovaných témat z osobního zájmu – přímo to zvyšuje kvalitu mé práce.</li>
                 </ul>
+                <p class="closing-line">
+                    Možnosti spolupráce najdete v sekci <a href="#services" onclick="document.querySelector('.nav-links a[href=\'#services\']').click(); return false;">mé služby</a> nebo mi napište přímo na <a href="mailto:nicolas0dupuy@gmail.com">nicolas0dupuy@gmail.com</a>.
+                </p>
             </div>
         </section>
 
         <section id="news">
-            <h2>Zprávy</h2>
+            <h2>Aktuality</h2>
+
             <article class="news-article-card" style="margin-bottom: 1.5rem;">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-14</span>
-                    <h3 style="margin: 0.4rem 0 0 0;">Vizualizace veřejných údajů o dopravních nehodách ve Francii v letech 2005 až 2025</h3>
-                    <p class="news-article-subtitle">21 let dat z BAAC, profil podle věku, normalizovaný dle INSEE, a statistická analýza z roku 2018.</p>
+                    <h3 style="margin: 0.4rem 0 0 0;">Vizualizace veřejných dat o dopravních nehodách ve Francii (2005–2025)</h3>
+                    <p class="news-article-subtitle">21 let dat BAAC, věkové profily INSEE a statistický zlom z roku 2018.</p>
                 </div>
-                <img src="../images/baac_2005_2025.webp" alt="Vizualizace veřejných údajů o dopravních nehodách ve Francii v letech 2005 až 2025" class="news-article-img">
+                <img src="../images/baac_2005_2025.webp" alt="BAAC 2005–2025" class="news-article-img">
                 <div class="news-article-body">
-                    <p><a href="../baac/index.html" style="color: #82b1ff; font-weight: 600;">Otestovat interaktivní vizualizaci →</a></p>
-                    <p>Kolik lidí zemřelo při dopravní nehodě mezi lety 2005 a 2025? Jsou stejné věkové skupiny také zranitelné v roce 2025, jako v roce 2005? To jsou klíčové otázky, které by měly vést k tomu, aby byly veřejné politiky zaměřené na zlepšení bezpečnosti na silnicích.</p>
-                    <p>Data veřejně dostupná od BAAC (<a href="https://www.data.gouv.fr/fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025/" target="_blank" rel="noopener" style="color: #82b1ff;">data.gouv.fr</a>) jsou stejně bohaté a cenné jako komplexní, a přitom jsou plné pastí. S tímto interaktivním nástrojem nabízím souhrnný přehled za 21 let: pomocí několika kliků získáte podrobné informace o úmrtí nebo vážných zraněních, rozdělené do 5letých skupin, rok po roce.</p>
-                    <p style="margin-bottom: 0;">Neváhejte mě kontaktovat e-mailem, pokud potřebujete informace. Pokud jste starostou obce ve Francii a hledáte místní informace, data jsou k dispozici a jsou připravena vám pomoci. Pokud se nacházíte mimo Francii, již jsem připravil prozkoumání podobných dat v Evropě – proto jsem otevřen všem dotazům!</p>
+                    <p><a href="../baac/index.html" style="font-weight: 600;">Vyzkoušet interaktivní vizualizaci &rarr;</a></p>
+                    <p>Kolik lidí zemřelo při dopravních nehodách mezi lety 2005 a 2025? Jsou v roce 2025 stejně ohrožené tytéž věkové skupiny jako v roce 2005? Klíčové otázky pro bezpečnost silničního provozu.</p>
+                    <p>Veřejná data BAAC (<a href="https://www.data.gouv.fr/fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025/" target="_blank" rel="noopener">data.gouv.fr</a>) jsou stejně bohatá jako složitá a plná metodických nástrah. Tato interaktivní vizualizace nabízí přehled za 21 let: úmrtí a těžká zranění v pětiletých skupinách, demografickou normalizaci INSEE a zvýraznění zlomu z roku 2018.</p>
+                    <p style="margin-bottom: 0;">Obce, výzkumníci i datové týmy: ozvěte se e-mailem, pokud chcete lokální pohled nebo diskusi o metodice. Mimo Francii plánuji prozkoumat i obdobné databáze v severní Evropě.</p>
                 </div>
             </article>
+
             <article class="news-article-card" style="margin-bottom: 1.5rem;">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-06</span>
-                    <h3 style="margin: 0.4rem 0 0 0;">Prototyp kvízu pro muzea</h3>
+                    <h3 style="margin: 0.4rem 0 0 0;">Interaktivní prototyp kvízu pro muzea</h3>
                     <p class="news-article-subtitle">Navrženo především pro Tallinn a Helsinky.</p>
                 </div>
-                <img src="../images/webapp_museums.webp" alt="Prototyp kvízu pro muzea" class="news-article-img">
+                <img src="../images/webapp_museums.webp" alt="Helsinki & Tallinn" class="news-article-img">
                 <div class="news-article-body">
-                    <p><a href="../helsinki-tallinn/index.html" style="color: #82b1ff; font-weight: 600;">Vyzkoušejte prototyp zde &rarr;</a> &nbsp;·&nbsp; <a href="../helsinki-tallinn/generator.html" style="color: #82b1ff; font-weight: 600;">Spusťte generátor otázek &rarr;</a></p>
-                    <p>Helsinky a Tallinn jsou pro mě od téměř deset let oblíbenými letními destinacemi. Učím se Estonský už sedm let. Navíc, jejich muzea jsou místa, kam se těším se vracet každý rok, a i dnes bych se tam rád vrátil.</p>
-                    <p>Helsinky a Tallinn jsou od sebe vzdáleny přibližně dvě až tři hodiny plavbou po Baltském moři, a z přístavu se dá relativně rychle dostat k jednomu z muzeí pomocí veřejné dopravy (i když, osobně, preferuji pomalejší cestu). To mě přivedlo na myšlenku vytvořit kvíz jako kulturní hru.</p>
-                    <p>Dlouho jsem chtěl vytvořit něco pro muzea. Tento projekt je zamýšlen jako bezplatný a snadno použitelný pro lidi bez technických znalostí, i když je pravděpodobně ještě hodně práce k dokončení. Neváhejte se mě zeptat, jak vám můžu pomoct s adaptací tohoto kvízu pro vaše muzeum – budu se těšit!</p>
-                    <p>Příklady byly hlavně generovány pomocí AI (jak je třeba, pracuji s Google Antigravity, především s Gemini 4 Hydrogen v režimu střed, a také s místními modely a, především, se svou vlastní myslí, abych minimalizoval svůj uhlíkový dopad při stejné práci), a neměl bych se s nimi ještě lépe vyrovnat: i když se mi tyto umělecké díla velmi líbí, jsem amatér. Také jsem vytvořil generátor otázek (který je stále vylepšován – dejte mi vědět, co byste potřebovali pro jeho vylepšení!), s myšlenkou, že každé muzeum může požádat své interní pracovníky, aby vytvořili vlastní otázky, podle toho, co chtějí sdílet s návštěvníky.</p>
-                    <p>Typ otázky, který se mi nejvíce líbí (a který jsem vytvořil), je hra s barvami – hádejte umělecké dílo podle jeho barevné palety. Generátor standardně navrhuje tři barvy z obrázku, který mu poskytnete, a ty můžete upravit. Tyto barvy jsou matematicky vypočítány z barevného rozložení obrázku, což odráží nejběžnější oblasti. Skutečně doufám, že budu moci hrát svou vlastní hru s otázkami, které napíší odborníci na umění, a učit se od nich.</p>
-                    <p style="margin-bottom: 0;">Děkujeme za návštěvu, a pokud byste chtěli spolupracovat, prosím, prozkoumejte i zbytek mého webu!<br>Děkujeme za vaši podporu!<br>Nicolas</p>
+                    <p><a href="../helsinki-tallinn/index.html" style="font-weight: 600;">Vyzkoušet prototyp &rarr;</a> &nbsp;·&nbsp; <a href="../helsinki-tallinn/generator.html" style="font-weight: 600;">Otevřít generátor otázek &rarr;</a></p>
+                    <p>Jako věrný návštěvník muzeí v Helsinkách a Tallinnu téměř deset let jsem vytvořil tento otevřený mezikulturní prototyp kvízu tak, aby jej mohly přímo převzít i netechnické týmy.</p>
+                    <p>Aplikace obsahuje samostatný generátor, díky němuž může muzeum (nebo jeho stážisté) tvořit vlastní otázky ke sbírkám. Nejoriginálnější režim hádá dílo podle barevné palety: 3 výchozí barvy se vypočtou matematicky z histogramu obrazu a lze je libovolně doladit.</p>
+                    <p style="margin-bottom: 0;">Pokud vás tento prototyp zaujal, rád věnuji část svého času kulturním institucím dobrovolně: neváhejte mi <a href="mailto:nicolas0dupuy@gmail.com?subject=Museum%20Quiz">napsat e-mail</a> , můžeme jej společně vylepšit, nebo se podívejte na <a href="#services" onclick="document.querySelector('.nav-links a[href=\'#services\']').click(); return false;">mé služby</a> pro jiné potřeby.</p>
                 </div>
             </article>
+
             <article class="news-article-card" style="margin-bottom: 1.5rem;">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-02</span>
-                    <h3 style="margin: 0.4rem 0 0 0;">Zahrajte si 3D Sudoku</h3>
-                    <p class="news-article-subtitle">Finité pole, cvičení 5.15 od Skandalise a efektivní agentační kódování.</p>
+                    <h3 style="margin: 0.4rem 0 0 0;">Vyzkoušejte 3D Sudoku</h3>
+                    <p class="news-article-subtitle">Konečná tělesa, úloha 5.15 ze Skandalise a úsporné agentní programování.</p>
                 </div>
-                <img src="../images/sudoku_3d.webp" alt="Zahrajte si 3D Sudoku" class="news-article-img">
+                <img src="../images/sudoku_3d.webp" alt="Sudoku 3D" class="news-article-img">
                 <div class="news-article-body">
-                    <p>Zde je projekt, který jsem začal před 3 lety, který jsem dočasně pozastavil a nakonec jsem ho dokončil díky agentačnímu kódování – a především díky matematickému cvičení.</p>
-                    <p><a href="../sudoku-3d/index.html" style="color: #82b1ff; font-weight: 600;">Můžete hrát tady. &rarr;</a> Zde jsou pravidla:</p>
-                    <ul style="padding-left: 1.4rem; margin-bottom: 0.9rem;">
-                        <li>Máte 8×8×8 mříž.</li>
-                        <li>Každá řada ve všech 3 rozměrech musí obsahovat čísla 1 až 8.</li>
-                        <li>Stejně jako ve 2D verzi, zde jsou také bloky o velikosti 2×2×2, které musí obsahovat čísla 1 až 8.</li>
-                    </ul>
-                    <p>Přestože se to na první pohled zdá složitější než klasické 9×9 Sudoku, díky množství sousedů je snazší odvodit číslo pro prázdné buňky. Složitost pochází především z množství buněk.</p>
-                    <p>Nejprve chci poděkovat matematikovi Georgesovi Skandalisi za jeho vynikající knihu Algèbre - Agrégation Interne (Calvage et Mounet): díky cvičení 5.15 na straně 164, jsem byl schopen odemknout svůj algoritmus generování mřížky. Metody zpětného prohledávání bez finity polí generují mřížky velmi pomalu, i na rychlém stroji.</p>
-                    <p>Poznámka, že jazykové modely tento algoritmus snadno implementují, pokud je tomu správně instruujete! Jinak se standardně spoléhají na backtrackování.</p>
-                    <p>Krátký úvod do ekologie. Pro tento kód jsem použil 15 % z rozpočtu 5 hodin s Gemini 4 Hydrogen (medium). Pokud to nastavíte, abyste používali konečné pole, získáte solidní výsledek za tuto cenu. Také jsem specifikoval žádné zbytečné externí přesměrování (jako jsou webové fonty), abych udržel webový provoz co nejméně.</p>
-                    <p>Rozhraní je stále trochu hrubé, a omlouvám se za to. Pro mě bylo hlavním cílem především procvičení používání nástrojů pro agentické programování a prozkoumání toho, jak kombinovat svůj matematický background s nimi. Sdílím to ve své prezentaci, ale nechci, aby se planeta zaplnila miliony tokenů pro malé kosmetické úpravy. Nicméně, doufám, že se vám to bude líbit!</p>
-                    <p style="margin-bottom: 0;"><strong>Neváhejte se podívat na můj nadcházející sekci Služby (a 'Jak fungujeme' už je online). Také potřebuji čas od času pracovat. Děkuji za vaši podporu! — Nicolas</strong></p>
+                    <p><a href="../sudoku-3d/index.html" style="font-weight: 600;">Vyzkoušet 3D Sudoku (8×8×8) &rarr;</a></p>
+                    <p>Generovat mřížku 3D Sudoku klasickým backtrackingem je velmi pomalé i na silném počítači – přesto je to přístup, který jazykové modely volí jako výchozí.</p>
+                    <p>S využitím konečných těles (např. úloha 5.15 z knihy Georgese Skandalise <em>Algèbre – Agrégation Interne</em>, Calvage et Mounet) jsem navedl agentní vývoj k okamžitému generování v čistém HTML/JS bez jakýchkoli externích závislostí.</p>
+                    <p style="margin-bottom: 0;">Chtěl jsem ukázat svůj způsob práce: spojení matematické odbornosti a nástrojů AI přináší rychlejší a ekologičtější kód. Pro vaše vlastní projekty navštivte <a href="#services" onclick="document.querySelector('.nav-links a[href=\'#services\']').click(); return false;">mé služby</a>.</p>
                 </div>
             </article>
 
             <article class="news-article-card">
                 <div class="news-article-header">
                     <span class="news-card-date">2026-12-01</span>
-                    <h3 style="margin: 0.4rem 0 0 0;">Jak finišuje rekonstrukce Národního muzea v Helsinkách...</h3>
-                    <p class="news-article-subtitle">...začínám pracovat na svém webu.</p>
+                    <h3 style="margin: 0.4rem 0 0 0;">Když helsinské muzeum dokončuje rekonstrukci...</h3>
+                    <p class="news-article-subtitle">... já začínám práci na svém webu.</p>
                 </div>
-                <img src="../images/kansallismuseo_travaux.webp" alt="Jak finišuje rekonstrukce Národního muzea v Helsinkách..." class="news-article-img">
-                <p class="news-article-caption">Národní muzeum (Kansallismuseo), Helsinky. Foto: Mikkoau (Wikimedia Commons, CC BY-SA 4.0).</p>
+                <img src="../images/kansallismuseo_travaux.webp" alt="Kansallismuseo" class="news-article-img">
+                <p class="news-article-caption">Finské národní muzeum (Kansallismuseo), Helsinky. Foto: Mikkoau (Wikimedia Commons, CC BY-SA 4.0).</p>
                 <div class="news-article-body">
-                    <p style="margin: 0;">Vybral jsem fotografii Národního muzea v Helsinkách, protože jsem na jeho znovuotevření čekal po mnoho let, a jak píšu tyto řádky, zbývá jen několik měsíců. Pro svůj web bude práce trvat, a budu se otevřeně prezentovat, a budu se neustále vyvíjet a rekonstruovat. Nicméně, rád vás přivítám a doufám, že se vám bude líbit!</p>
+                    <p style="margin: 0;">Zvolil jsem fotografii Finského národního muzea, protože na jeho znovuotevření čekám už roky – nyní zbývá jen pár měsíců. Můj web se bude průběžně vyvíjet a zůstane po celou dobu otevřený, stejně jako já sám. Vítejte!</p>
                 </div>
             </article>
         </section>
