@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nicolas Dupuy</title>
-    <link rel="stylesheet" href="style.css?v=20261215-2">
+    <link rel="stylesheet" href="style.css?v=20261219-1">
 </head>
 <body>
     <nav class="sidebar">
@@ -16,6 +16,7 @@
             <li><a href="#services">Services</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#news">News</a></li>
+            <li><a href="anthracene-qmc/index.html">Anthracene QMC</a></li>
             <li><a href="sudoku-3d/index.html">Sudoku 3D</a></li>
             <li><a href="helsinki-tallinn/index.html">Helsinki or Tallinn</a></li>
             <li><a href="baac/index.html">BAAC (2005–2025)</a></li>
@@ -71,6 +72,14 @@
             <div class="intro-cadre">
                 <h2>Selected Projects &amp; Demos</h2>
                 <div class="home-project-list">
+                    <a href="anthracene-qmc/index.html" class="home-project-card">
+                        <div>
+                            <strong>Anthracene QMC (TurboRVB) — Interactive 3D Explorer</strong>
+                            <div class="home-project-desc">3D molecular orbitals and QMC-relaxed bond lengths of anthracene (C<sub>14</sub>H<sub>10</sub>) computed with TurboRVB, in pure HTML/Canvas with zero external dependencies.</div>
+                        </div>
+                        <span class="home-project-arrow">&rarr;</span>
+                    </a>
+
                     <a href="baac/index.html" class="home-project-card">
                         <div>
                             <strong>BAAC (2005–2025) — Statistical Analysis of Public Data</strong>
@@ -100,6 +109,15 @@
             <div class="intro-cadre">
                 <h2>Latest News</h2>
                 <div class="home-news-grid">
+                    <a href="#news" class="home-news-item" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                        <img src="images/anthracene_qmc.webp" alt="Anthracene QMC 3D explorer" class="home-news-thumb">
+                        <div class="home-news-body">
+                            <span class="home-news-date">2026-12-19</span>
+                            <h3>Anthracene in Quantum Monte Carlo (TurboRVB)</h3>
+                            <p>Quick interactive 3D viewer for C<sub>14</sub>H<sub>10</sub> molecular orbitals and QMC-relaxed geometry.</p>
+                        </div>
+                    </a>
+
                     <a href="#news" class="home-news-item" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
                         <img src="images/baac_2005_2025.webp" alt="BAAC 2005–2025 visualization" class="home-news-thumb">
                         <div class="home-news-body">
@@ -336,6 +354,23 @@
 
         <section id="news">
             <h2>News</h2>
+
+            <article class="news-article-card" style="margin-bottom: 1.5rem;">
+                <div class="news-article-header">
+                    <span class="news-card-date">2026-12-19</span>
+                    <h3 style="margin: 0.4rem 0 0 0;">Exploring Anthracene with Quantum Monte Carlo (TurboRVB)</h3>
+                    <p class="news-article-subtitle">A quick interactive 3D viewer for molecular orbitals and QMC-relaxed bond lengths.</p>
+                </div>
+                <img src="images/anthracene_qmc.webp" alt="Exploring Anthracene with Quantum Monte Carlo (TurboRVB)" class="news-article-img">
+                <div class="news-article-body">
+                    <p><a href="anthracene-qmc/index.html" style="font-weight: 600;">Open the interactive 3D explorer &rarr;</a></p>
+                    <p>Fourteen years ago, I began my PhD thesis with this highly carcinogenic molecule named anthracene. It took me a large part of my first year to learn from Michele Casula how to optimize it using <strong>TurboRVB</strong>, the Quantum Monte Carlo code he developed with Sandro Sorella and colleagues.</p>
+                    <p>It took me one night to properly supervise Gemini Hydrogen on Antigravity so that, from an initial uniform geometry and a minimal electronic basis (2s2p on carbons, 1s on hydrogens, standard pseudopotentials), we retrieve an equilibrium molecular geometry very close to the one we published together (a study started by <span class="ref-tooltip" tabindex="0" data-tooltip="N. Dupuy, S. Bouaouli, F. Mauri, S. Sorella, and M. Casula, &quot;Vertical and adiabatic excitations in anthracene from quantum Monte Carlo: Constrained energy minimization for structural and electronic excited-state properties in the JAGP ansatz&quot;, J. Chem. Phys. (2015).">Samira Bouaouli</span>) — on a modest two-year-old mini PC!</p>
+                    <p>You're invited to explore its geometry and orbitals using a light interactive explorer without any external dependencies.</p>
+                    <p>To Michele, thank you so much!</p>
+                    <p style="margin-bottom: 0; font-size: 0.9em; opacity: 0.85;"><em>Note: This text is provisional, as many more developers deserve credit.</em></p>
+                </div>
+            </article>
 
             <article class="news-article-card" style="margin-bottom: 1.5rem;">
                 <div class="news-article-header">

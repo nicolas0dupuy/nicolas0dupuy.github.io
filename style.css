@@ -1619,3 +1619,37 @@ img {
         margin-left: 0;
     }
 }
+
+.ref-tooltip {
+    position: relative;
+    text-decoration: underline dotted;
+    cursor: help;
+}
+
+.ref-tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 340px;
+    padding: 0.55rem 0.75rem;
+    background: #1a1f29;
+    color: #e8eaed;
+    border: 1px solid #4a5568;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    white-space: normal;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+    z-index: 100;
+}
+
+.ref-tooltip:hover::after,
+.ref-tooltip:focus::after {
+    opacity: 1;
+}
