@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nicolas Dupuy</title>
-    <link rel="stylesheet" href="../style.css?v=20261215-2">
+    <link rel="stylesheet" href="../style.css?v=20261219-1">
 </head>
 <body>
     <nav class="sidebar">
@@ -16,6 +16,7 @@
             <li><a href="#services">Teenused</a></li>
             <li><a href="#about">Minust</a></li>
             <li><a href="#news">Uudised</a></li>
+            <li><a href="../anthracene-qmc/index.html">Anthracene QMC</a></li>
             <li><a href="../sudoku-3d/index.html">Sudoku 3D</a></li>
             <li><a href="../helsinki-tallinn/index.html">Helsingi või Tallinn</a></li>
             <li><a href="../baac/index.html">BAAC (2005–2025)</a></li>
@@ -69,6 +70,14 @@
             <div class="intro-cadre">
                 <h2>Projektid &amp; prototüübid</h2>
                 <div class="home-project-list">
+                    <a href="../anthracene-qmc/index.html" class="home-project-card">
+                        <div>
+                            <strong>Anthracene QMC (TurboRVB) — Interaktiivne 3D-uurija</strong>
+                            <div class="home-project-desc">Molekulaarsete orbiitide ja QMC-tasandatud sidinimmõõtude arvutamine Anthracene (C<sub>14</sub>H<sub>10</sub>) jaoks TurboRVB abil, puhta HTML/Canvas-i kaudu ilma välise sõltumatusteta.</div>
+                        </div>
+                        <span class="home-project-arrow">&rarr;</span>
+                    </a>
+
                     <a href="../baac/index.html" class="home-project-card">
                         <div>
                             <strong>BAAC (2005–2025) — Avalike andmete statistiline analüüs</strong>
@@ -98,6 +107,15 @@
             <div class="intro-cadre">
                 <h2>Viimased uudised</h2>
                 <div class="home-news-grid">
+                    <a href="#news" class="home-news-item" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                        <img src="../images/anthracene_qmc.webp" alt="Anthracene kvantmonte Carlo-meetodil (TurboRVB)" class="home-news-thumb">
+                        <div class="home-news-body">
+                            <span class="home-news-date">2026-12-19</span>
+                            <h3>Anthracene kvantmonte Carlo-meetodil (TurboRVB)</h3>
+                            <p>Kiire interaktiivne 3D-vaataja molekulaarsetele orbiitidele ja QMC-tasandatud geomeetriale.</p>
+                        </div>
+                    </a>
+
                     <a href="#news" class="home-news-item" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
                         <img src="../images/baac_2005_2025.webp" alt="BAAC 2005–2025" class="home-news-thumb">
                         <div class="home-news-body">
@@ -318,6 +336,23 @@
 
         <section id="news">
             <h2>Uudised</h2>
+
+            <article class="news-article-card" style="margin-bottom: 1.5rem;">
+                <div class="news-article-header">
+                    <span class="news-card-date">2026-12-19</span>
+                    <h3 style="margin: 0.4rem 0 0 0;">Anthracene uurimine kvantmonte Carlo-meetodil (TurboRVB)</h3>
+                    <p class="news-article-subtitle">Kiire interaktiivne 3D-vaataja molekulaarsetele orbiitidele ja QMC-tasandatud sidinimmõõtudele.</p>
+                </div>
+                <img src="../images/anthracene_qmc.webp" alt="Anthracene uurimine kvantmonte Carlo-meetodil (TurboRVB)" class="news-article-img">
+                <div class="news-article-body">
+                    <p><a href="../anthracene-qmc/index.html" style="font-weight: 600;">Ava interaktiivne 3D-uurija &rarr;</a></p>
+                    <p>Kümne nelja aasta eest alustasin oma doktoritööd selle väga vähki tekitava molekuliga, Anthracene. Mul läks palju aega, et õppida Michele Casula käsitsema seda <strong>TurboRVB</strong>-ga, mis on kvantmonte Carlo-meetod, mille ta arendas Sandro Sorella ja kolleegidega.</p>
+                    <p>Mul läks üks öht, et õpetada Gemini Hydrogen Antigravity-le, et saaksime, lähtudes ühest ühtlasest geomeetriast ja minimaalsest elektronilisest alusest (2s2p süsinikutel, 1s vesinikutel, standardsetest pseudopotentsiaalidest), saada tasakaalustatud molekulaarset geomeetriat, mis on väga lähedane sellele, mida me koos avaldasime (uuring, mida alustas <span class="ref-tooltip" tabindex="0" data-tooltip="N. Dupuy, S. Bouaouli, F. Mauri, S. Sorella, and M. Casula, &quot;Vertical and adiabatic excitations in anthracene from quantum Monte Carlo: Constrained energy minimization for structural and electronic excited-state properties in the JAGP ansatz&quot;, J. Chem. Phys. (2015).">Samira Bouaouli</span>) — vähesel kahe-aastasel mini-arvutil!</p>
+                    <p>Sa oled kutseal, selle geomeetria ja orbiitide uurimiseks, kasutades lihtsat interaktiivset uurijat ilma välise sõltumatusteta.</p>
+                    <p>Michele, aitäh!</p>
+                    <p style="margin-bottom: 0; font-size: 0.9em; opacity: 0.85;"><em>Märk: See tekst on ajutine, sest paljud teised arendajad väärivad tunnust.</em></p>
+                </div>
+            </article>
 
             <article class="news-article-card" style="margin-bottom: 1.5rem;">
                 <div class="news-article-header">

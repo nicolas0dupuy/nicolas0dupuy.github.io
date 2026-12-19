@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nicolas Dupuy</title>
-    <link rel="stylesheet" href="../style.css?v=20261215-2">
+    <link rel="stylesheet" href="../style.css?v=20261219-1">
 </head>
 <body>
     <nav class="sidebar">
@@ -16,6 +16,7 @@
             <li><a href="#services">Tjänster</a></li>
             <li><a href="#about">Om mig</a></li>
             <li><a href="#news">Nyheter</a></li>
+            <li><a href="../anthracene-qmc/index.html">Anthracen QMC</a></li>
             <li><a href="../sudoku-3d/index.html">Sudoku 3D</a></li>
             <li><a href="../helsinki-tallinn/index.html">Helsingfors eller Tallinn</a></li>
             <li><a href="../baac/index.html">BAAC (2005–2025)</a></li>
@@ -69,6 +70,14 @@
             <div class="intro-cadre">
                 <h2>Projekt &amp; prototyper</h2>
                 <div class="home-project-list">
+                    <a href="../anthracene-qmc/index.html" class="home-project-card">
+                        <div>
+                            <strong>Anthracen QMC (TurboRVB) — Interaktiv 3D-utforskare</strong>
+                            <div class="home-project-desc">3D-molekylära orbitaler och QMC-avslappnade bindningslängder för antracen (C<sub>14</sub>H<sub>10</sub>) beräknade med TurboRVB, i ren HTML/Canvas med inga externa beroenden.</div>
+                        </div>
+                        <span class="home-project-arrow">&rarr;</span>
+                    </a>
+
                     <a href="../baac/index.html" class="home-project-card">
                         <div>
                             <strong>BAAC (2005–2025) — Statistisk analys av offentliga data</strong>
@@ -98,6 +107,15 @@
             <div class="intro-cadre">
                 <h2>Senaste nytt</h2>
                 <div class="home-news-grid">
+                    <a href="#news" class="home-news-item" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                        <img src="../images/anthracene_qmc.webp" alt="Antracen i Quantum Monte Carlo (TurboRVB)" class="home-news-thumb">
+                        <div class="home-news-body">
+                            <span class="home-news-date">2026-12-19</span>
+                            <h3>Antracen i Quantum Monte Carlo (TurboRVB)</h3>
+                            <p>Snabb interaktiv 3D-vy för molekylära orbitaler och QMC-avslappnad geometri.</p>
+                        </div>
+                    </a>
+
                     <a href="#news" class="home-news-item" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
                         <img src="../images/baac_2005_2025.webp" alt="BAAC 2005–2025" class="home-news-thumb">
                         <div class="home-news-body">
@@ -318,6 +336,23 @@
 
         <section id="news">
             <h2>Nyheter</h2>
+
+            <article class="news-article-card" style="margin-bottom: 1.5rem;">
+                <div class="news-article-header">
+                    <span class="news-card-date">2026-12-19</span>
+                    <h3 style="margin: 0.4rem 0 0 0;">Utforska antracen med Quantum Monte Carlo (TurboRVB)</h3>
+                    <p class="news-article-subtitle">En snabb interaktiv 3D-vy för molekylära orbitaler och QMC-avslappnade bindningslängder.</p>
+                </div>
+                <img src="../images/anthracene_qmc.webp" alt="Utforska antracen med Quantum Monte Carlo (TurboRVB)" class="news-article-img">
+                <div class="news-article-body">
+                    <p><a href="../anthracene-qmc/index.html" style="font-weight: 600;">Öppna den interaktiva 3D-utforskaren &rarr;</a></p>
+                    <p>För fjorton år sedan började jag min doktoranduppsats med denna mycket karcinogena molekyl som heter antracen. Det tog mig en stor del av mitt första år att lära mig av Michele Casula hur man optimerade den med <strong>TurboRVB</strong>, Quantum Monte Carlo-koden som han utvecklat med Sandro Sorella och kollegor.</p>
+                    <p>Det tog mig en natt att korrekt övervaka Gemini Hydrogen på Antigravity så att, från en initial uniform geometri och en minimal elektronisk bas (2s2p på kol, 1s på väte, standardpseudopotentialer), kunde vi hämta en jämvikt molekylär geometri mycket nära den vi publicerade tillsammans (en studie som startades av <span class="ref-tooltip" tabindex="0" data-tooltip="N. Dupuy, S. Bouaouli, F. Mauri, S. Sorella, and M. Casula, &quot;Vertical and adiabatic excitations in anthracene from quantum Monte Carlo: Constrained energy minimization for structural and electronic excited-state properties in the JAGP ansatz&quot;, J. Chem. Phys. (2015).">Samira Bouaouli</span>) — på en modest tvåårig mini-PC!</p>
+                    <p>Du är välkommen att utforska dess geometri och orbitaler med en lätt interaktiv utforskare utan några externa beroenden.</p>
+                    <p>Till Michele, tack så mycket!</p>
+                    <p style="margin-bottom: 0; font-size: 0.9em; opacity: 0.85;"><em>Notera: Den här texten är provisorisk, eftersom många fler utvecklare förtjänar erkännande.</em></p>
+                </div>
+            </article>
 
             <article class="news-article-card" style="margin-bottom: 1.5rem;">
                 <div class="news-article-header">

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nicolas Dupuy</title>
-    <link rel="stylesheet" href="../style.css?v=20261215-2">
+    <link rel="stylesheet" href="../style.css?v=20261219-1">
 </head>
 <body>
     <nav class="sidebar">
@@ -16,6 +16,7 @@
             <li><a href="#services">Služby</a></li>
             <li><a href="#about">O mně</a></li>
             <li><a href="#news">Aktuality</a></li>
+            <li><a href="../anthracene-qmc/index.html">Anthracen QMC</a></li>
             <li><a href="../sudoku-3d/index.html">Sudoku 3D</a></li>
             <li><a href="../helsinki-tallinn/index.html">Helsinky nebo Tallinn</a></li>
             <li><a href="../baac/index.html">BAAC (2005–2025)</a></li>
@@ -69,6 +70,14 @@
             <div class="intro-cadre">
                 <h2>Vybrané projekty &amp; ukázky</h2>
                 <div class="home-project-list">
+                    <a href="../anthracene-qmc/index.html" class="home-project-card">
+                        <div>
+                            <strong>Anthracen QMC (TurboRVB) — Interaktivní 3D prohlížeč</strong>
+                            <div class="home-project-desc">3D molekulární orbitály a délky vazeb QMC-relaxované pro antracen (C<sub>14</sub>H<sub>10</sub>) vypočítané pomocí TurboRVB, v čistém HTML/Canvas bez externích závislostí.</div>
+                        </div>
+                        <span class="home-project-arrow">&rarr;</span>
+                    </a>
+
                     <a href="../baac/index.html" class="home-project-card">
                         <div>
                             <strong>BAAC (2005–2025) — Statistická analýza veřejných dat</strong>
@@ -98,6 +107,15 @@
             <div class="intro-cadre">
                 <h2>Nejnovější aktuality</h2>
                 <div class="home-news-grid">
+                    <a href="#news" class="home-news-item" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                        <img src="../images/anthracene_qmc.webp" alt="Antracen v kvantové Monte Carlo (TurboRVB)" class="home-news-thumb">
+                        <div class="home-news-body">
+                            <span class="home-news-date">2026-12-19</span>
+                            <h3>Antracen v kvantové Monte Carlo (TurboRVB)</h3>
+                            <p>Rychý interaktivní 3D prohlížeč pro molekulární orbitály a QMC-relaxovanou geometrii.</p>
+                        </div>
+                    </a>
+
                     <a href="#news" class="home-news-item" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
                         <img src="../images/baac_2005_2025.webp" alt="BAAC 2005–2025" class="home-news-thumb">
                         <div class="home-news-body">
@@ -318,6 +336,23 @@
 
         <section id="news">
             <h2>Aktuality</h2>
+
+            <article class="news-article-card" style="margin-bottom: 1.5rem;">
+                <div class="news-article-header">
+                    <span class="news-card-date">2026-12-19</span>
+                    <h3 style="margin: 0.4rem 0 0 0;">Prozkoumávání antracenu pomocí kvantové Monte Carlo (TurboRVB)</h3>
+                    <p class="news-article-subtitle">Rychý interaktivní 3D prohlížeč pro molekulární orbitály a QMC-relaxované délky vazeb.</p>
+                </div>
+                <img src="../images/anthracene_qmc.webp" alt="Prozkoumávání antracenu pomocí kvantové Monte Carlo (TurboRVB)" class="news-article-img">
+                <div class="news-article-body">
+                    <p><a href="../anthracene-qmc/index.html" style="font-weight: 600;">Otevřete interaktivní 3D prohlížeč &rarr;</a></p>
+                    <p>Před čtrnácti lety jsem začal svou doktorskou práci s touto vysoce karcinogenní molekulou, antracenem. Trvalo mi velkou část mého prvního roku, než jsem se naučil od Michele Casula, jak ji optimalizovat pomocí <strong>TurboRVB</strong>, kódu kvantové Monte Carlo, který vyvinul se Sandro Sorella a kolegy.</p>
+                    <p>Trvalo mi jednu noc, abych správně dohlédl na Gemini Hydrogen na Antigravity, aby, z počáteční uniformní geometrie a minimální elektronové základny (2s2p na uhlíkách, 1s na vodíkových atomech, standardní pseudopotentiály), jsme získali rovnovážnou molekulární geometrii velmi blízko té, kterou jsme publikovali společně (studie zahájená společně s <span class="ref-tooltip" tabindex="0" data-tooltip="N. Dupuy, S. Bouaouli, F. Mauri, S. Sorella, and M. Casula, &quot;Vertical and adiabatic excitations in anthracene from quantum Monte Carlo: Constrained energy minimization for structural and electronic excited-state properties in the JAGP ansatz&quot;, J. Chem. Phys. (2015).">Samira Bouaouli</span>) — na modestním dvouletém mini PC!</p>
+                    <p>Jste pozváni k prozkoumání jeho geometrie a orbitál pomocí lehkého interaktivního prohlížeče bez jakýchkoli externích závislostí.</p>
+                    <p>Pro Michele, moc vám děkuji!</p>
+                    <p style="margin-bottom: 0; font-size: 0.9em; opacity: 0.85;"><em>Poznámka: Tento text je dočasný, protože mnoho dalších vývojářů si zaslouží uznání.</em></p>
+                </div>
+            </article>
 
             <article class="news-article-card" style="margin-bottom: 1.5rem;">
                 <div class="news-article-header">

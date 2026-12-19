@@ -96,7 +96,7 @@
   .legend { display: flex; gap: 14px; font-size: 0.78rem; color: var(--muted); }
   .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
   .canvas-wrap { position: relative; width: 100%; height: 100%; background: radial-gradient(circle at 50% 45%, #131c31 0%, #090d16 75%); }
-  canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+  canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
   canvas:active { cursor: grabbing; }
   #tooltip {
     position: absolute;
@@ -201,7 +201,7 @@ const I18N = {
     btnReset: "3D View",
     btnTop: "Top (XY)",
     btnSide: "Side (XZ)",
-    hint: "Drag: rotate • Scroll: zoom • Hover a bond: length & JAGP reference",
+    hint: "Drag: rotate • Scroll/Pinch: zoom • Hover/Tap a bond: length & JAGP reference",
     ttLen: "Length",
     ttRef: "JAGP (2015) ref",
     langBtn: "FR",
@@ -226,7 +226,7 @@ const I18N = {
     btnReset: "Vue 3D",
     btnTop: "Dessus (XY)",
     btnSide: "Profil (XZ)",
-    hint: "Glisser : pivoter • Molette : zoomer • Survoler une liaison : longueur & référence JAGP",
+    hint: "Glisser : pivoter • Molette/Pincer : zoomer • Survoler/Toucher une liaison : longueur & référence JAGP",
     ttLen: "Longueur",
     ttRef: "Réf. JAGP (2015)",
     langBtn: "EN",
@@ -518,27 +518,13 @@ function render() {
   }
 }
 
-let dragging = false, lastX = 0, lastY = 0;
-canvas.addEventListener("pointerdown", e => {
-  dragging = true;
-  lastX = e.clientX;
-  lastY = e.clientY;
-  canvas.setPointerCapture(e.pointerId);
-});
-canvas.addEventListener("pointerup", () => { dragging = false; });
-canvas.addEventListener("pointermove", e => {
-  if (dragging) {
-    rotY += (e.clientX - lastX) * 0.008;
-    rotX += (e.clientY - lastY) * 0.008;
-    lastX = e.clientX;
-    lastY = e.clientY;
-    tooltip.style.display = "none";
-    render();
-    return;
-  }
+const activePointers = new Map();
+let lastX = 0, lastY = 0, movedDist = 0, pinchDist = null;
+
+function pickBond(clientX, clientY, maxDist) {
   const rect = canvas.getBoundingClientRect();
-  const mx = e.clientX - rect.left, my = e.clientY - rect.top;
-  let best = null, bestD = 11;
+  const mx = clientX - rect.left, my = clientY - rect.top;
+  let best = null, bestD = maxDist;
   for (const sb of screenBonds) {
     const vx = sb.x2 - sb.x1, vy = sb.y2 - sb.y1;
     const len2 = vx * vx + vy * vy || 1;
@@ -546,25 +532,96 @@ canvas.addEventListener("pointermove", e => {
     const d = Math.hypot(mx - (sb.x1 + t * vx), my - (sb.y1 + t * vy));
     if (d < bestD) { bestD = d; best = sb; }
   }
+  return { best, mx, my, rect };
+}
+
+function showBondTooltip(best, mx, my, rect) {
   if (best !== hoveredBond) {
     hoveredBond = best;
     render();
   }
-  if (best) {
-    const curLen = bondLength(useRelaxed ? DATA.relaxedAtoms : DATA.uniformAtoms, best.i, best.j);
-    const uniLen = bondLength(DATA.uniformAtoms, best.i, best.j);
-    const delta = curLen - uniLen;
-    const t = I18N[lang];
-    tooltip.innerHTML =
-      `<b>${best.cls}</b><br>` +
-      `${t.ttLen}: <b>${curLen.toFixed(4)} Å</b> (${delta >= 0 ? "+" : ""}${delta.toFixed(4)} Å)<br>` +
-      `<span style="color:var(--muted)">${t.ttRef}: ${best.ref}</span>`;
-    tooltip.style.left = `${mx + 14}px`;
-    tooltip.style.top = `${my + 14}px`;
-    tooltip.style.display = "block";
-  } else {
+  if (!best) {
     tooltip.style.display = "none";
+    return;
   }
+  const curLen = bondLength(useRelaxed ? DATA.relaxedAtoms : DATA.uniformAtoms, best.i, best.j);
+  const uniLen = bondLength(DATA.uniformAtoms, best.i, best.j);
+  const delta = curLen - uniLen;
+  const t = I18N[lang];
+  tooltip.innerHTML =
+    `<b>${best.cls}</b><br>` +
+    `${t.ttLen}: <b>${curLen.toFixed(4)} Å</b> (${delta >= 0 ? "+" : ""}${delta.toFixed(4)} Å)<br>` +
+    `<span style="color:var(--muted)">${t.ttRef}: ${best.ref}</span>`;
+  tooltip.style.display = "block";
+  const tw = tooltip.offsetWidth || 220;
+  const th = tooltip.offsetHeight || 70;
+  const left = Math.max(8, Math.min(rect.width - tw - 8, mx + 14));
+  const top = Math.max(8, Math.min(rect.height - th - 8, my - th - 10 > 8 ? my - th - 10 : my + 14));
+  tooltip.style.left = `${left}px`;
+  tooltip.style.top = `${top}px`;
+}
+
+canvas.addEventListener("pointerdown", e => {
+  activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  canvas.setPointerCapture(e.pointerId);
+  if (activePointers.size === 1) {
+    lastX = e.clientX;
+    lastY = e.clientY;
+    movedDist = 0;
+    pinchDist = null;
+  } else if (activePointers.size === 2) {
+    const [p1, p2] = [...activePointers.values()];
+    pinchDist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+    movedDist = 999;
+  }
+});
+
+function handlePointerEnd(e) {
+  const wasSingle = activePointers.size === 1 && activePointers.has(e.pointerId);
+  activePointers.delete(e.pointerId);
+  if (activePointers.size < 2) pinchDist = null;
+  if (activePointers.size === 1) {
+    const [rem] = activePointers.values();
+    lastX = rem.x;
+    lastY = rem.y;
+  }
+  if (wasSingle && movedDist < 8) {
+    const radius = e.pointerType === "touch" ? 24 : 11;
+    const { best, mx, my, rect } = pickBond(e.clientX, e.clientY, radius);
+    showBondTooltip(best, mx, my, rect);
+  }
+}
+
+canvas.addEventListener("pointerup", handlePointerEnd);
+canvas.addEventListener("pointercancel", handlePointerEnd);
+
+canvas.addEventListener("pointermove", e => {
+  if (activePointers.has(e.pointerId)) {
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (activePointers.size === 2) {
+      const [p1, p2] = [...activePointers.values()];
+      const d = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+      if (pinchDist && d > 0) {
+        zoom = Math.max(25, Math.min(150, zoom * (d / pinchDist)));
+        tooltip.style.display = "none";
+        render();
+      }
+      pinchDist = d;
+      return;
+    }
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    movedDist += Math.hypot(dx, dy);
+    rotY += dx * 0.008;
+    rotX += dy * 0.008;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    if (movedDist >= 8) tooltip.style.display = "none";
+    render();
+    return;
+  }
+  if (e.pointerType === "touch") return;
+  const { best, mx, my, rect } = pickBond(e.clientX, e.clientY, 11);
+  showBondTooltip(best, mx, my, rect);
 });
 
 canvas.addEventListener("wheel", e => {

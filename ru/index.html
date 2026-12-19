@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nicolas Dupuy</title>
-    <link rel="stylesheet" href="../style.css?v=20261215-2">
+    <link rel="stylesheet" href="../style.css?v=20261219-1">
 </head>
 <body>
     <nav class="sidebar">
@@ -16,6 +16,7 @@
             <li><a href="#services">Услуги</a></li>
             <li><a href="#about">Обо мне</a></li>
             <li><a href="#news">Новости</a></li>
+            <li><a href="../anthracene-qmc/index.html">Anthracene QMC</a></li>
             <li><a href="../sudoku-3d/index.html">Sudoku 3D</a></li>
             <li><a href="../helsinki-tallinn/index.html">Хельсинки или Таллин</a></li>
             <li><a href="../baac/index.html">BAAC (2005–2025)</a></li>
@@ -69,6 +70,14 @@
             <div class="intro-cadre">
                 <h2>Проекты и демонстраторы</h2>
                 <div class="home-project-list">
+                    <a href="../anthracene-qmc/index.html" class="home-project-card">
+                        <div>
+                            <strong>Anthracene QMC (TurboRVB) — Интерактивный 3D-навигатор</strong>
+                            <div class="home-project-desc">3D молекулярные орбитали и длины связей, рассчитанные методом QMC для антрацена (C<sub>14</sub>H<sub>10</sub>), с использованием TurboRVB, в чистом HTML/Canvas без внешних зависимостей.</div>
+                        </div>
+                        <span class="home-project-arrow">&rarr;</span>
+                    </a>
+
                     <a href="../baac/index.html" class="home-project-card">
                         <div>
                             <strong>BAAC (2005–2025) — Статистический анализ открытых данных</strong>
@@ -98,6 +107,15 @@
             <div class="intro-cadre">
                 <h2>Последние новости</h2>
                 <div class="home-news-grid">
+                    <a href="#news" class="home-news-item" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
+                        <img src="../images/anthracene_qmc.webp" alt="Антрацен в квантовом методе Монте-Карло (TurboRVB)" class="home-news-thumb">
+                        <div class="home-news-body">
+                            <span class="home-news-date">2026-12-19</span>
+                            <h3>Антрацен в квантовом методе Монте-Карло (TurboRVB)</h3>
+                            <p>Быстрый интерактивный 3D-навигатор для молекулярных орбиталей и геометрии, рассчитанной методом QMC.</p>
+                        </div>
+                    </a>
+
                     <a href="#news" class="home-news-item" onclick="document.querySelector('.nav-links a[href=\'#news\']').click(); return false;">
                         <img src="../images/baac_2005_2025.webp" alt="BAAC 2005–2025" class="home-news-thumb">
                         <div class="home-news-body">
@@ -318,6 +336,23 @@
 
         <section id="news">
             <h2>Новости</h2>
+
+            <article class="news-article-card" style="margin-bottom: 1.5rem;">
+                <div class="news-article-header">
+                    <span class="news-card-date">2026-12-19</span>
+                    <h3 style="margin: 0.4rem 0 0 0;">Исследование антрацена методом квантового Монте-Карло (TurboRVB)</h3>
+                    <p class="news-article-subtitle">Быстрый интерактивный 3D-навигатор для молекулярных орбиталей и длин связей, рассчитанных методом QMC.</p>
+                </div>
+                <img src="../images/anthracene_qmc.webp" alt="Исследование антрацена методом квантового Монте-Карло (TurboRVB)" class="news-article-img">
+                <div class="news-article-body">
+                    <p><a href="../anthracene-qmc/index.html" style="font-weight: 600;">Открыть интерактивный 3D-навигатор &rarr;</a></p>
+                    <p>Четырнадцать лет назад я начал свою докторскую работу с этой высококанцерогенной молекулой, антраценом. Мне потребовалось значительная часть моего первого года, чтобы научиться оптимизировать ее с помощью <strong>TurboRVB</strong>, кода квантового Монте-Карло, разработанного Мишелем Касулой, Сандро Сореллой и их коллегами.</p>
+                    <p>Мне потребовалась одна ночь, чтобы правильно контролировать Gemini Hydrogen в Antigravity, чтобы, начиная с равномерной геометрии и минимальной электронной базы (2s2p на углеродах, 1s на водородах, стандартные псевдопотенциалы), мы получили равновесную молекулярную геометрию, очень близкую к той, которую мы опубликовали вместе (исследование, начатое <span class="ref-tooltip" tabindex="0" data-tooltip="N. Dupuy, S. Bouaouli, F. Mauri, S. Sorella, and M. Casula, &quot;Vertical and adiabatic excitations in anthracene from quantum Monte Carlo: Constrained energy minimization for structural and electronic excited-state properties in the JAGP ansatz&quot;, J. Chem. Phys. (2015).">Samira Bouaouli</span>) — на скромном двухлетнем мини-компьютере!</p>
+                    <p>Приглашаем вас исследовать его геометрию и орбитали с помощью легкого интерактивного навигатора без каких-либо внешних зависимостей.</p>
+                    <p>Мишелю, огромное спасибо!</p>
+                    <p style="margin-bottom: 0; font-size: 0.9em; opacity: 0.85;"><em>Примечание: Этот текст является предварительным, поскольку многие другие разработчики заслуживают признания.</em></p>
+                </div>
+            </article>
 
             <article class="news-article-card" style="margin-bottom: 1.5rem;">
                 <div class="news-article-header">
